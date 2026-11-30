@@ -1950,14 +1950,23 @@ export const getEventBySlug = async (slug) => {
 };
 
 // Create event — multipart FormData
+// export const createEvent = async (data) => {
+//   const res = await api.post('/events', data);
+//   return res.data.data || res.data;
+// };
 export const createEvent = async (data) => {
-  const res = await api.post('/events', data);
+  const res = await api.post("/events", data, { timeout: 120_000 });
   return res.data.data || res.data;
 };
 
+
 // Update event — multipart FormData or JSON
+// export const updateEvent = async (id, data) => {
+//   const res = await api.put(`/events/${id}`, data);
+//   return res.data.data || res.data;
+// };
 export const updateEvent = async (id, data) => {
-  const res = await api.put(`/events/${id}`, data);
+  const res = await api.put(`/events/${id}`, data, { timeout: 120_000 });
   return res.data.data || res.data;
 };
 
