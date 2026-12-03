@@ -9219,13 +9219,22 @@ function fetchEventResource(resource, signal) {
   return fetch(url, { signal });
 }
 
+function resolvePresentationExtension(resource) {
+  const candidates = [resource?.fileName, resource?.publicId];
+  for (const candidate of candidates) {
+    const match = /\.(pdf|pptx?)$/i.exec(String(candidate || "").trim());
+    if (match) return `.${match[1].toLowerCase()}`;
+  }
+  return resource?.type === "presentation" ? ".pptx" : ".pdf";
+}
+
 async function sendAllEventPdfs(event, res) {
-  const pdfs = (event.eventContent?.resources || []).filter(
-    (item) => item.type === "pdf" && item.publicId
+  const presentations = (event.eventContent?.resources || []).filter(
+    (item) => ["pdf", "presentation"].includes(item.type) && item.publicId
   );
 
-  if (!pdfs.length) {
-    return res.status(404).json({ success: false, message: "No PDFs are available for this event." });
+  if (!presentations.length) {
+    return res.status(404).json({ success: false, message: "No presentations are available for this event." });
   }
 
   const directory = await fs.mkdtemp(join(tmpdir(), "aia-event-pdfs-"));
@@ -9238,11 +9247,11 @@ async function sendAllEventPdfs(event, res) {
   res.once("close", onClose);
 
   try {
-    for (const [index, resource] of pdfs.entries()) {
+    for (const [index, resource] of presentations.entries()) {
       const response = await fetchEventResource(resource, abort.signal);
       if (!response.ok || !response.body) {
         await response.body?.cancel();
-        return res.status(502).json({ success: false, message: "Unable to retrieve all event PDFs." });
+        return res.status(502).json({ success: false, message: "Unable to retrieve all event presentations." });
       }
 
       const path = join(directory, String(index));
@@ -9250,22 +9259,31 @@ async function sendAllEventPdfs(event, res) {
         signal: abort.signal,
       });
 
+      const extension = resolvePresentationExtension(resource);
       const title = (resource.fileName || resource.title || "presentation")
-        .replace(/\.pdf$/i, "")
+        .replace(/\.(pdf|pptx?)$/i, "")
         .replace(/[^a-zA-Z0-9 ._-]/g, "_")
         .trim()
         .slice(0, 120) || "presentation";
       const input = createReadStream(path);
       inputStreams.push(input);
-      zip.file(`${String(index + 1).padStart(2, "0")}-${title}.pdf`, input);
+      zip.file(`${String(index + 1).padStart(2, "0")}-${title}${extension}`, input);
     }
 
     const slug = (event.slug || String(event._id)).replace(/[^a-zA-Z0-9-]/g, "-");
     res.type("application/zip");
     res.attachment(`${slug}-presentations.zip`);
-    await pipeline(zip.generateNodeStream({ streamFiles: true, compression: "STORE" }), res, {
-      signal: abort.signal,
-    });
+    await pipeline(
+      zip.generateNodeStream({
+        streamFiles: true,
+        compression: "DEFLATE",
+        compressionOptions: { level: 1 },
+      }),
+      res,
+      {
+        signal: abort.signal,
+      }
+    );
   } finally {
     res.removeListener("close", onClose);
     for (const input of inputStreams) input.destroy();

@@ -75,7 +75,9 @@ export default function EventDownloadSections({
     return <SummaryCards title="Event Highlights" entries={highlights} />;
   }
 
-  const hasPdfs = resources.some((item) => item.type === "pdf");
+  const hasPdfs = resources.some((item) =>
+    ["pdf", "presentation"].includes(item.type)
+  );
 
   function getYouTubeVideoId(value) {
   try {
@@ -267,7 +269,7 @@ function VideoRecordingCard({ video }) {
     <span className="flex-1 text-left">
       Presentations (All Sessions)
       <span className="block text-xs font-normal text-slate-600">
-        ZIP · All PDFs
+        ZIP · All Presentations
       </span>
     </span>
     <Download size={18} aria-hidden="true" />

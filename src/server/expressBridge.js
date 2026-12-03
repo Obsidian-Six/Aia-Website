@@ -64,10 +64,82 @@ function getExpressApp() {
   return globalForExpress.__aiaExpressApp;
 }
 
-function createNodeResponse() {
+function createNodeResponse(method) {
   const emitter = new EventEmitter();
   const headersMap = new Map();
-  const chunks = [];
+  let streamController = null;
+  let streamClosed = false;
+  let committed = false;
+  let resolveResponse;
+  let rejectResponse;
+
+  const readyPromise = new Promise((resolve, reject) => {
+    resolveResponse = resolve;
+    rejectResponse = reject;
+  });
+
+  const buildHeaders = () => {
+    const headers = new Headers();
+    for (const [key, entry] of headersMap.entries()) {
+      if (Array.isArray(entry.value)) {
+        for (const item of entry.value) {
+          headers.append(key, String(item));
+        }
+      } else if (entry.value !== undefined) {
+        headers.set(key, String(entry.value));
+      }
+    }
+    return headers;
+  };
+
+  const commitResponse = () => {
+    if (committed) return;
+    committed = true;
+    res.headersSent = true;
+
+    const headers = buildHeaders();
+    const noBodyStatuses = [101, 204, 205, 304];
+
+    if (noBodyStatuses.includes(res.statusCode) || method === "HEAD") {
+      streamClosed = true;
+      resolveResponse(
+        new Response(null, {
+          status: res.statusCode,
+          statusText: res.statusMessage,
+          headers,
+        })
+      );
+      return;
+    }
+
+    const stream = new ReadableStream({
+      start(controller) {
+        streamController = controller;
+      },
+      cancel() {
+        streamClosed = true;
+        res.destroy();
+      },
+    });
+
+    resolveResponse(
+      new Response(stream, {
+        status: res.statusCode,
+        statusText: res.statusMessage,
+        headers,
+      })
+    );
+  };
+
+  const enqueueChunk = (chunk, enc) => {
+    if (chunk === null || chunk === undefined || streamClosed || !streamController) {
+      return;
+    }
+    const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, enc);
+    if (buf.length > 0) {
+      streamController.enqueue(new Uint8Array(buf));
+    }
+  };
 
   const res = {
     statusCode: 200,
@@ -75,8 +147,11 @@ function createNodeResponse() {
     headersSent: false,
     writable: true,
     writableEnded: false,
+    writableFinished: false,
     finished: false,
     locals: {},
+    readyPromise,
+    rejectResponse,
 
     on: (...args) => {
       emitter.on(...args);
@@ -147,18 +222,31 @@ function createNodeResponse() {
           if (v !== undefined) res.setHeader(k, v);
         }
       }
-      res.headersSent = true;
+      commitResponse();
       return res;
     },
     flushHeaders() {
-      res.headersSent = true;
+      commitResponse();
     },
     cork() {},
     uncork() {},
-    destroy() {
+    destroy(err) {
       res.writable = false;
       res.writableEnded = true;
+      res.writableFinished = true;
       res.finished = true;
+      if (!committed && err) {
+        committed = true;
+        rejectResponse(err);
+      } else if (streamController && !streamClosed) {
+        streamClosed = true;
+        try {
+          if (err) streamController.error(err);
+          else streamController.close();
+        } catch {
+          // Stream may already be closed by the consumer.
+        }
+      }
       emitter.emit("close");
       return res;
     },
@@ -169,10 +257,8 @@ function createNodeResponse() {
         cb = encoding;
         enc = "utf8";
       }
-      res.headersSent = true;
-      if (chunk !== null && chunk !== undefined) {
-        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, enc));
-      }
+      commitResponse();
+      enqueueChunk(chunk, enc);
       if (typeof cb === "function") cb();
       return true;
     },
@@ -187,41 +273,24 @@ function createNodeResponse() {
         cb = encoding;
         enc = "utf8";
       }
-      res.headersSent = true;
-      if (data !== null && data !== undefined) {
-        chunks.push(Buffer.isBuffer(data) ? data : Buffer.from(data, enc));
+      commitResponse();
+      enqueueChunk(data, enc);
+      if (streamController && !streamClosed) {
+        streamClosed = true;
+        try {
+          streamController.close();
+        } catch {
+          // Stream already closed.
+        }
       }
       res.writable = false;
       res.writableEnded = true;
+      res.writableFinished = true;
       res.finished = true;
       if (typeof cb === "function") cb();
       emitter.emit("finish");
       emitter.emit("close");
       return res;
-    },
-    toWebResponse(method) {
-      const headers = new Headers();
-      for (const [key, entry] of headersMap.entries()) {
-        if (Array.isArray(entry.value)) {
-          for (const item of entry.value) {
-            headers.append(key, String(item));
-          }
-        } else if (entry.value !== undefined) {
-          headers.set(key, String(entry.value));
-        }
-      }
-
-      const noBodyStatuses = [101, 204, 205, 304];
-      const body =
-        noBodyStatuses.includes(res.statusCode) || method === "HEAD"
-          ? null
-          : Buffer.concat(chunks);
-
-      return new Response(body, {
-        status: res.statusCode,
-        statusText: res.statusMessage,
-        headers,
-      });
     },
   };
 
@@ -269,40 +338,36 @@ export async function handleExpressRequest(nextRequest) {
 
   const app = getExpressApp();
   const nodeReq = buildNodeRequest(nextRequest);
-  const nodeRes = createNodeResponse();
+  const nodeRes = createNodeResponse(nextRequest.method);
 
-  await new Promise((resolve, reject) => {
-    nodeRes.on("finish", resolve);
-    nodeRes.on("close", resolve);
-    nodeRes.on("error", reject);
-
-    app(nodeReq, nodeRes, (err) => {
-      if (err) {
-        if (!nodeRes.headersSent) {
-          nodeRes.statusCode = err.status || 500;
-          nodeRes.setHeader("Content-Type", "application/json");
-          nodeRes.end(
-            JSON.stringify({
-              success: false,
-              message: err.message || "Internal server error.",
-            })
-          );
-        }
-        return;
-      }
-
-      if (!nodeRes.headersSent && !nodeRes.finished) {
-        nodeRes.statusCode = 404;
+  app(nodeReq, nodeRes, (err) => {
+    if (err) {
+      if (!nodeRes.headersSent) {
+        nodeRes.statusCode = err.status || 500;
         nodeRes.setHeader("Content-Type", "application/json");
         nodeRes.end(
           JSON.stringify({
             success: false,
-            message: `API route not found: ${nextRequest.method} ${nodeReq.url}`,
+            message: err.message || "Internal server error.",
           })
         );
+      } else {
+        nodeRes.destroy(err);
       }
-    });
+      return;
+    }
+
+    if (!nodeRes.headersSent && !nodeRes.finished) {
+      nodeRes.statusCode = 404;
+      nodeRes.setHeader("Content-Type", "application/json");
+      nodeRes.end(
+        JSON.stringify({
+          success: false,
+          message: `API route not found: ${nextRequest.method} ${nodeReq.url}`,
+        })
+      );
+    }
   });
 
-  return nodeRes.toWebResponse(nextRequest.method);
+  return nodeRes.readyPromise;
 }
