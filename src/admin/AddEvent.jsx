@@ -881,7 +881,7 @@ export default function AddEvent({
         contentSections: (detailPage.contentSections || []).map((section) => ({ ...section })),
       };
 
-      appendEventSections(formData, eventSections);
+      await appendEventSections(formData, eventSections);
       appendEventContent(formData, eventContent);
       formData.append("detailPage", JSON.stringify(detailPayload));
 
@@ -1208,7 +1208,7 @@ export default function AddEvent({
               </p>
             </div>
 
-            {/* BROCHURE PDF */}
+            {/* BROCHURE PDF (temporarily hidden; unused on frontend)
             <div className="space-y-3 rounded-xl border border-gray-200 p-4">
               <div>
                 <FieldLabel>Event Brochure (PDF)</FieldLabel>
@@ -1267,6 +1267,7 @@ export default function AddEvent({
                 </p>
               )}
             </div>
+            */}
           </div>
         </section>
 

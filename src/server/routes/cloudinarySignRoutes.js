@@ -2,9 +2,14 @@ import { Router } from "express";
 import cloudinary from "../config/cloudinary.js";
 import { adminAuth } from "../middleware/adminAuth.js";
 
+const AUTHENTICATED_RAW_FOLDERS = new Set([
+  "AIA-Project-Assets/Events/Gallery-PDFs",
+]);
+
 const ALLOWED_FOLDERS = new Set([
   "AIA-Project-Assets/Home-Banner",
   "AIA-Project-Assets/Conversations/Audio",
+  ...AUTHENTICATED_RAW_FOLDERS,
 ]);
 
 const router = Router();
@@ -31,10 +36,18 @@ router.post("/", adminAuth, (req, res) => {
     }
 
     const timestamp = Math.round(Date.now() / 1000);
-    const paramsToSign = {
-      folder,
-      timestamp,
-    };
+    const isAuthenticatedRaw = AUTHENTICATED_RAW_FOLDERS.has(folder);
+    const paramsToSign = isAuthenticatedRaw
+      ? {
+          access_mode: "authenticated",
+          folder,
+          timestamp,
+          type: "authenticated",
+        }
+      : {
+          folder,
+          timestamp,
+        };
 
     const signature = cloudinary.utils.api_sign_request(
       paramsToSign,
@@ -48,6 +61,9 @@ router.post("/", adminAuth, (req, res) => {
       apiKey,
       cloudName,
       folder,
+      ...(isAuthenticatedRaw
+        ? { type: "authenticated", accessMode: "authenticated" }
+        : {}),
     });
   } catch (error) {
     console.error("Cloudinary sign error:", error);

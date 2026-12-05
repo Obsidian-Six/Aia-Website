@@ -7717,10 +7717,10 @@ import { pipeline } from "node:stream/promises";
 import JSZip from "jszip";
 import { Event } from "../models/Event.js";
 import cloudinary from "../config/cloudinary.js";
-import uploadToCloudinary from "../utils/uploadToCloudinary.js";
+import uploadToCloudinary, { isValidCloudinaryAssetUrl } from "../utils/uploadToCloudinary.js";
 import { hasBrochureAccess } from "../utils/brochureAccess.js";
 
-import { isEventSectionImage, isEventResource, eventResourceType } from "../config/eventUpload.js";
+import { isEventSectionImage, isEventResource, isGalleryCardPdf, eventResourceType } from "../config/eventUpload.js";
 
 import { eventTemplate } from "../utils/eventStage.js";
 
@@ -8274,11 +8274,19 @@ function eventSectionImageIds(sections) {
     .filter(Boolean);
 }
 
-async function readEventSections(req, previous, uploadedIds) {
+function eventSectionPdfIds(sections) {
+  const galleryCards = (sections?.gallery || []).flatMap((group) => group.cards);
+  return galleryCards.map((card) => card.pdfPublicId).filter(Boolean);
+}
+
+async function readEventSections(req, previous, uploadedIds, uploadedPdfIds = []) {
   const raw = req.body.eventSections;
   const sectionFiles = (req.files || []).filter((file) => isEventSectionImage(file.fieldname));
+  const sectionPdfFiles = (req.files || []).filter((file) => isGalleryCardPdf(file.fieldname));
   if (raw === undefined) {
-    if (sectionFiles.length) throw invalid("Event section images require matching card data.");
+    if (sectionFiles.length || sectionPdfFiles.length) {
+      throw invalid("Event section uploads require matching card data.");
+    }
     return undefined;
   }
 
@@ -8301,18 +8309,63 @@ async function readEventSections(req, previous, uploadedIds) {
     images.set(file.fieldname, file);
   }
 
+  const pdfFiles = new Map();
+  const allowedPdfMimes = new Set([
+    "",
+    "application/pdf",
+    "application/x-pdf",
+    "application/acrobat",
+    "applications/vnd.pdf",
+    "text/pdf",
+    "text/x-pdf",
+    "application/octet-stream",
+  ]);
+  for (const file of sectionPdfFiles) {
+    const extension = file.originalname?.split(".").pop()?.toLowerCase();
+    const mime = String(file.mimetype || "").toLowerCase();
+    if (
+      pdfFiles.has(file.fieldname) ||
+      !allowedPdfMimes.has(mime) ||
+      extension !== "pdf" ||
+      file.size > MAX_BROCHURE_SIZE
+    ) {
+      throw invalid("Each gallery card PDF must be a PDF file of up to 20 MB.");
+    }
+    pdfFiles.set(file.fieldname, file);
+  }
+
   const previousCards = [...(previous?.speakers || []), ...(previous?.gallery || []).flatMap((group) => group.cards)];
   const existingImages = new Map(previousCards.map((card) => [card.imageUrl, card.imagePublicId]));
+  const previousGalleryCards = (previous?.gallery || []).flatMap((group) => group.cards || []);
+  const existingCardsById = new Map(
+    previousGalleryCards
+      .filter((card) => card?._id != null)
+      .map((card) => [String(card._id), card])
+  );
+  const existingCardsByImage = new Map(
+    previousGalleryCards
+      .filter((card) => card?.imageUrl)
+      .map((card) => [card.imageUrl, card])
+  );
+
   const pendingUploads = [];
-  function normalizeCard(inputCard, field, folder) {
+  const pendingPdfUploads = [];
+  function normalizeCard(inputCard, field, folder, pdfField = null) {
     const file = images.get(field);
+    const pdfFile = pdfField ? pdfFiles.get(pdfField) : null;
     const name = trim(inputCard?.name);
     const imageUrl = trim(inputCard?.imageUrl);
     if (!name || (!file && !existingImages.has(imageUrl))) {
       throw invalid("Each speaker and gallery card needs a name and image.");
     }
 
+    const oldCard =
+      (inputCard?._id ? existingCardsById.get(String(inputCard._id)) : null) ||
+      existingCardsByImage.get(imageUrl) ||
+      null;
+
     const card = {
+      ...(oldCard?._id ? { _id: oldCard._id } : {}),
       name,
       subtitle: trim(inputCard.subtitle),
       description: trim(inputCard.description),
@@ -8320,11 +8373,36 @@ async function readEventSections(req, previous, uploadedIds) {
       url: asHttpUrl(inputCard.url),
       imageUrl: existingImages.has(imageUrl) ? imageUrl : "",
       imagePublicId: existingImages.get(imageUrl),
+      pdfPublicId: "",
+      pdfFileName: "",
+      hasPdf: false,
     };
     if (file) {
       pendingUploads.push({ file, card, folder });
       images.delete(field);
     }
+
+    if (pdfField) {
+      const hasDirectPdf = Boolean(inputCard?.directPdfUrl || inputCard?.directPdfPublicId);
+      if (pdfFile) {
+        pendingPdfUploads.push({ file: pdfFile, card });
+        pdfFiles.delete(pdfField);
+      } else if (hasDirectPdf) {
+        if (!isValidCloudinaryAssetUrl(inputCard.directPdfUrl, inputCard.directPdfPublicId)) {
+          throw invalid("Invalid direct gallery PDF upload payload.");
+        }
+        const directPublicId = trim(inputCard.directPdfPublicId);
+        uploadedPdfIds.push(directPublicId);
+        card.pdfPublicId = directPublicId;
+        card.pdfFileName = trim(inputCard.pdfFileName) || `${name}.pdf`;
+        card.hasPdf = true;
+      } else if (!inputCard?.removePdf && oldCard?.pdfPublicId) {
+        card.pdfPublicId = oldCard.pdfPublicId;
+        card.pdfFileName = oldCard.pdfFileName || "";
+        card.hasPdf = true;
+      }
+    }
+
     return card;
   }
 
@@ -8336,10 +8414,18 @@ async function readEventSections(req, previous, uploadedIds) {
     return {
       heading: trim(group.heading),
       description: trim(group.description),
-      cards: group.cards.map((card, cardIndex) => normalizeCard(card, `galleryImage_${index}_${cardIndex}`, galleryFolder)),
+      cards: group.cards.map((card, cardIndex) =>
+        normalizeCard(
+          card,
+          `galleryImage_${index}_${cardIndex}`,
+          galleryFolder,
+          `galleryPdf_${index}_${cardIndex}`
+        )
+      ),
     };
   });
   if (images.size) throw invalid("An uploaded image does not have a matching card.");
+  if (pdfFiles.size) throw invalid("An uploaded PDF does not have a matching gallery card.");
 
   for (const { file, card, folder } of pendingUploads) {
     const result = await uploadToCloudinary(file.path, folder, {
@@ -8349,6 +8435,23 @@ async function readEventSections(req, previous, uploadedIds) {
     card.imageUrl = result.url;
     card.imagePublicId = result.publicId;
   }
+
+  for (const { file, card } of pendingPdfUploads) {
+    const result = await cloudinary.uploader.upload(file.path, {
+      resource_type: "raw",
+      type: "authenticated",
+      access_mode: "authenticated",
+      folder: `${EVENT_FOLDER}/Gallery-PDFs`,
+      use_filename: true,
+      unique_filename: true,
+      overwrite: false,
+    });
+    uploadedPdfIds.push(result.public_id);
+    card.pdfPublicId = result.public_id;
+    card.pdfFileName = file.originalname;
+    card.hasPdf = true;
+  }
+
   return { format: input.format ?? "", speakers, gallery };
 }
 
@@ -8500,16 +8603,48 @@ async function readEventContent(req, previous, uploadedIds) {
   };
 }
 
+function sanitizeSectionCards(cards = [], groupIndex = null) {
+  return cards.map(({ pdfPublicId: _pdfPublicId, ...card }, cardIndex) => ({
+    ...card,
+    hasPdf: Boolean(card.hasPdf || _pdfPublicId),
+    ...(groupIndex !== null
+      ? {
+          downloadId:
+            card._id != null ? String(card._id) : `gallery-${groupIndex}-${cardIndex}`,
+        }
+      : {}),
+  }));
+}
+
 function publicEvent(event) {
-  const { eventContent, ...data } = event;
-  if (!eventContent) return data;
+  const { eventContent, eventSections, ...data } = event;
+  const sanitizedSections = eventSections
+    ? {
+        ...eventSections,
+        speakers: sanitizeSectionCards(eventSections.speakers || []),
+        gallery: (eventSections.gallery || []).map((group, groupIndex) => ({
+          ...group,
+          cards: sanitizeSectionCards(group.cards || [], groupIndex),
+        })),
+      }
+    : undefined;
+
+  if (!eventContent) {
+    return sanitizedSections !== undefined
+      ? { ...data, eventSections: sanitizedSections }
+      : data;
+  }
 
   const { resources, ...content } = eventContent;
   return {
     ...data,
+    ...(sanitizedSections !== undefined ? { eventSections: sanitizedSections } : {}),
     eventContent: {
       ...content,
-      resources: (resources || []).map(({ publicId: _publicId, ...resource }) => resource),
+      resources: (resources || []).map(({ publicId: _publicId, ...resource }, index) => ({
+        ...resource,
+        downloadId: resource._id != null ? String(resource._id) : `resource-${index}`,
+      })),
     },
   };
 }
@@ -8618,6 +8753,7 @@ export const createEvent = async (req, res) => {
   let uploadedDetail = [];
   let uploadedBrochure = null;
   const uploadedSectionIds = [];
+  const uploadedSectionPdfIds = [];
   const uploadedResourceIds = [];
   let saved = false;
 
@@ -8685,7 +8821,7 @@ export const createEvent = async (req, res) => {
     }
 
     const detailPage = cleanDetailPage(req.body.detailPage);
-    const eventSections = await readEventSections(req, undefined, uploadedSectionIds);
+    const eventSections = await readEventSections(req, undefined, uploadedSectionIds, uploadedSectionPdfIds);
     const eventContent = await readEventContent(req, undefined, uploadedResourceIds);
 
     uploadedCard = await uploadFile(
@@ -8746,7 +8882,7 @@ export const createEvent = async (req, res) => {
   } catch (error) {
     if (!saved) {
       await Promise.all(uploadedSectionIds.map(deleteCloudinaryImage));
-      await Promise.all(uploadedResourceIds.map(deleteEventBrochure));
+      await Promise.all([...uploadedSectionPdfIds, ...uploadedResourceIds].map(deleteEventBrochure));
     }
 
     if (!saved && uploadedCard?.publicId) {
@@ -8788,6 +8924,7 @@ export const updateEvent = async (req, res) => {
   let uploadedDetail = [];
   let uploadedBrochure = null;
   const uploadedSectionIds = [];
+  const uploadedSectionPdfIds = [];
   const uploadedResourceIds = [];
   let saved = false;
 
@@ -8877,7 +9014,8 @@ export const updateEvent = async (req, res) => {
         : cleanDetailPage(oldDetailPage);
 
     const oldSectionImageIds = new Set(eventSectionImageIds(event.eventSections));
-    const eventSections = await readEventSections(req, event.eventSections, uploadedSectionIds);
+    const oldSectionPdfIds = new Set(eventSectionPdfIds(event.eventSections));
+    const eventSections = await readEventSections(req, event.eventSections, uploadedSectionIds, uploadedSectionPdfIds);
     const oldResourceIds = new Set(resourceIds(event.eventContent));
     const eventContent = await readEventContent(req, event.eventContent, uploadedResourceIds);
 
@@ -8978,6 +9116,12 @@ export const updateEvent = async (req, res) => {
         (publicId) => !retainedImageIds.has(publicId)
       );
       await Promise.all(removedSectionImageIds.map(deleteCloudinaryImage));
+
+      const retainedPdfIds = new Set(eventSectionPdfIds(event.eventSections));
+      const removedSectionPdfIds = [...oldSectionPdfIds].filter(
+        (publicId) => !retainedPdfIds.has(publicId)
+      );
+      await Promise.all(removedSectionPdfIds.map(deleteEventBrochure));
     }
 
     if (eventContent?.resources !== undefined) {
@@ -9010,7 +9154,7 @@ export const updateEvent = async (req, res) => {
   } catch (error) {
     if (!saved) {
       await Promise.all(uploadedSectionIds.map(deleteCloudinaryImage));
-      await Promise.all(uploadedResourceIds.map(deleteEventBrochure));
+      await Promise.all([...uploadedSectionPdfIds, ...uploadedResourceIds].map(deleteEventBrochure));
     }
 
     if (!saved && uploadedCard?.publicId) {
@@ -9082,7 +9226,10 @@ export const deleteEvent = async (req, res) => {
 
     const brochurePublicId = event.brochurePublicId;
 
-    const resources = new Set(resourceIds(event.eventContent));
+    const resources = new Set([
+      ...resourceIds(event.eventContent),
+      ...eventSectionPdfIds(event.eventSections),
+    ]);
     await event.deleteOne();
     await Promise.all([...resources].map(deleteEventBrochure));
 
@@ -9323,18 +9470,52 @@ export const downloadEventContent = async (req, res) => {
 
     if (document === "all-pdfs") return await sendAllEventPdfs(event, res);
 
-    const resource = event.eventContent?.resources?.find((item) => String(item._id) === document);
-    if (!resource?.publicId || !["pdf", "presentation"].includes(resource.type)) {
+    const resourceMatch = /^resource-(\d+)$/.exec(document);
+    const resource = resourceMatch
+      ? event.eventContent?.resources?.[Number(resourceMatch[1])]
+      : event.eventContent?.resources?.find(
+          (item) => item?._id != null && String(item._id) === document
+        );
+    if (resource?.publicId && ["pdf", "presentation"].includes(resource.type)) {
+      const response = await fetchEventResource(resource);
+      if (!response.ok || !response.body) {
+        await response.body?.cancel();
+        return res.status(502).json({ success: false, message: "Unable to retrieve the event resource." });
+      }
+      const extension = resolvePresentationExtension(resource);
+      const baseName = (resource.fileName || resource.title || "event-resource").replace(/[^a-zA-Z0-9 ._-]/g, "_");
+      const safeFileName = /\.(pdf|pptx?)$/i.test(baseName) ? baseName : `${baseName}${extension}`;
+      const mimeMap = {
+        ".pdf": "application/pdf",
+        ".ppt": "application/vnd.ms-powerpoint",
+        ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      };
+      res.type(mimeMap[extension] || "application/octet-stream");
+      res.attachment(safeFileName);
+      return await pipeline(Readable.fromWeb(response.body), res);
+    }
+
+    const galleryMatch = /^gallery-(\d+)-(\d+)$/.exec(document);
+    const galleryCard = galleryMatch
+      ? event.eventSections?.gallery?.[Number(galleryMatch[1])]?.cards?.[Number(galleryMatch[2])]
+      : (event.eventSections?.gallery || [])
+          .flatMap((group) => group.cards || [])
+          .find((card) => card?._id != null && String(card._id) === document);
+
+    if (!galleryCard?.pdfPublicId) {
       return res.status(404).json({ success: false, message: "Resource not found." });
     }
 
-    
-    const response = await fetchEventResource(resource);
-    if (!response.ok) {
-      return res.status(502).json({ success: false, message: "Unable to retrieve the event resource." });
+    const response = await fetchEventResource({ publicId: galleryCard.pdfPublicId });
+    if (!response.ok || !response.body) {
+      await response.body?.cancel();
+      return res.status(502).json({ success: false, message: "Unable to retrieve the gallery card PDF." });
     }
-    const safeFileName = (resource.fileName || "event-resource").replace(/[^a-zA-Z0-9 ._-]/g, "_");
-    return res.attachment(safeFileName).send(Buffer.from(await response.arrayBuffer()));
+    const rawPdfName = galleryCard.pdfFileName || `${galleryCard.name || "gallery-document"}.pdf`;
+    const safeFileName = rawPdfName.replace(/[^a-zA-Z0-9 ._-]/g, "_");
+    res.type("application/pdf");
+    res.attachment(/\.pdf$/i.test(safeFileName) ? safeFileName : `${safeFileName}.pdf`);
+    return await pipeline(Readable.fromWeb(response.body), res);
   } catch (error) {
     if (res.destroyed || res.headersSent) return;
     console.error("Download event content error:", error.message);

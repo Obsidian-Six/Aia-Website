@@ -52,6 +52,9 @@ const cardSchema = new Schema({
   url: { type: String, trim: true },
   imageUrl: { type: String, required: true },
   imagePublicId: String,
+  pdfPublicId: { type: String, default: "" },
+  pdfFileName: { type: String, trim: true, default: "" },
+  hasPdf: { type: Boolean, default: false },
 });
 const eventSectionsSchema = new Schema({
   format: { type: String, enum: ["", "conference", "workshop"], default: "" },

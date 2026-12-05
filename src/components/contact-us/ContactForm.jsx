@@ -36,6 +36,7 @@ const INDUSTRY_SEGMENT_OPTIONS = [
   "Solar Energy Equipment",
   "Textile",
   "Wind Energy Equipment",
+  "Warehousing and Intra plant Logistics"
 ];
 
 const TECHNOLOGY_STREAM_OPTIONS = [

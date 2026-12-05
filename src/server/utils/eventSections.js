@@ -11,6 +11,9 @@ const cardSchema = new Schema({
   url: { type: String, trim: true },
   imageUrl: { type: String, required: true },
   imagePublicId: String,
+  pdfPublicId: { type: String, default: "" },
+  pdfFileName: { type: String, trim: true, default: "" },
+  hasPdf: { type: Boolean, default: false },
 });
 
 export const eventSectionsSchema = new Schema(

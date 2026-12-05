@@ -317,9 +317,20 @@ const storage = multer.diskStorage({
 
 const imageMimes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif"]);
+const pdfMimes = new Set([
+  "",
+  "application/pdf",
+  "application/x-pdf",
+  "application/acrobat",
+  "applications/vnd.pdf",
+  "text/pdf",
+  "text/x-pdf",
+  "application/octet-stream",
+]);
 const badUpload = (message) => Object.assign(new Error(message), { status: 400 });
 
 export const isEventResource = (field) => /^eventResource_\d+$/.test(field);
+export const isGalleryCardPdf = (field) => /^galleryPdf_\d+_\d+$/.test(field);
 
 export function eventResourceType(file) {
   const extension = path.extname(file.originalname).toLowerCase();
@@ -335,6 +346,13 @@ const fileFilter = (_req, file, cb) => {
   if (isEventResource(file.fieldname)) {
     if (eventResourceType(file)) return cb(null, true);
     return cb(badUpload("Event resources must be PDF, PPT or PPTX files."));
+  }
+
+  if (isGalleryCardPdf(file.fieldname)) {
+    if (extension === ".pdf" && pdfMimes.has(String(file.mimetype || "").toLowerCase())) {
+      return cb(null, true);
+    }
+    return cb(badUpload("Gallery card file must be a PDF."));
   }
 
   if (file.fieldname === "brochurePdf") {
@@ -358,7 +376,7 @@ const upload = multer({
   storage,
   fileFilter,
   limits: {
-    files: 32,
+    files: 80,
     fileSize: 20 * 1024 * 1024,
     fieldSize: 20 * 1024 * 1024,
   },

@@ -161,6 +161,7 @@
 //   );
 // }
 import React, { useEffect, useState } from "react";
+import { Download } from "lucide-react";
 import { eventEndTime, eventTemplate } from "@/server/utils/eventStage";
 import OptimizedImage from "@/components/common/OptimizedImage";
 
@@ -185,33 +186,40 @@ function photoUrl(value, width) {
   return src;
 }
 
-function EventCard({ card, speaker }) {
+function EventCard({ card, speaker, onDownloadPdf }) {
   const href = webUrl(card.url);
   const src = photoUrl(card.imageUrl, speaker ? 640 : 1200);
-  const Tag = href ? "a" : "article";
-  return (
-    <Tag
-      href={href}
-      target={href ? "_blank" : undefined}
-      rel={href ? "noopener noreferrer" : undefined}
-      className={`group block min-w-0 overflow-hidden rounded-lg ${href ? "hover:text-[#C9452E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E25238]" : ""}`}
-    >
-      {src && (
-        <OptimizedImage
-          src={src}
-          sizes={
-            speaker
-              ? "(min-width: 1024px) 270px, 50vw"
-              : "(min-width: 1024px) 570px, (min-width: 640px) 50vw, 100vw"
-          }
-          alt={card.imageAlt || ""}
-          loading="lazy"
-          decoding="async"
-          className={`w-full rounded-lg bg-slate-100 object-cover ${speaker ? "aspect-[4/3] object-top" : "aspect-video"}`}
-        />
-      )}
+  const showPdfButton = Boolean(
+    !speaker && card.hasPdf && (card.downloadId || card._id) && onDownloadPdf
+  );
+
+  const linkProps = href
+    ? {
+        href,
+        target: "_blank",
+        rel: "noopener noreferrer",
+      }
+    : {};
+
+  const imageNode = src && (
+    <OptimizedImage
+      src={src}
+      sizes={
+        speaker
+          ? "(min-width: 1024px) 270px, 50vw"
+          : "(min-width: 1024px) 570px, (min-width: 640px) 50vw, 100vw"
+      }
+      alt={card.imageAlt || ""}
+      loading="lazy"
+      decoding="async"
+      className={`w-full rounded-lg bg-slate-100 object-cover ${speaker ? "aspect-[4/3] object-top" : "aspect-video"}`}
+    />
+  );
+
+  const textNode = (
+    <>
       <h4
-        className={`mt-3 break-words text-sm font-bold ${href ? "underline underline-offset-2" : ""}`}
+        className={`${showPdfButton ? "" : "mt-3 "}break-words text-sm font-bold ${href ? "underline underline-offset-2" : ""}`}
       >
         {card.name}
       </h4>
@@ -227,6 +235,50 @@ function EventCard({ card, speaker }) {
           {card.description}
         </p>
       )}
+    </>
+  );
+
+  if (showPdfButton) {
+    const TextTag = href ? "a" : "div";
+    const ImageTag = href ? "a" : "div";
+
+    return (
+      <article className="group block min-w-0 overflow-hidden rounded-lg">
+        <ImageTag
+          {...linkProps}
+          className={`block ${href ? "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E25238]" : ""}`}
+        >
+          {imageNode}
+        </ImageTag>
+        <div className="mt-3 flex items-start justify-between gap-3">
+          <TextTag
+            {...linkProps}
+            className={`min-w-0 flex-1 ${href ? "hover:text-[#C9452E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E25238]" : ""}`}
+          >
+            {textNode}
+          </TextTag>
+          <button
+            type="button"
+            onClick={() => onDownloadPdf(card)}
+            aria-label={`Download PDF for ${card.name || "gallery item"}`}
+            title={card.pdfFileName ? `Download ${card.pdfFileName}` : "Download PDF"}
+            className="print:hidden inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#F5C8C1] bg-white text-[#C9452E] transition hover:bg-[#FFF1EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E25238]"
+          >
+            <Download size={17} aria-hidden="true" />
+          </button>
+        </div>
+      </article>
+    );
+  }
+
+  const Tag = href ? "a" : "article";
+  return (
+    <Tag
+      {...linkProps}
+      className={`group block min-w-0 overflow-hidden rounded-lg ${href ? "hover:text-[#C9452E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E25238]" : ""}`}
+    >
+      {imageNode}
+      {textNode}
     </Tag>
   );
 }
@@ -253,6 +305,7 @@ export function useEventTemplate(event) {
 export default function EventTemplateSections({
   event,
   template: selectedTemplate,
+  onDownloadGalleryPdf,
 }) {
   const automaticTemplate = useEventTemplate(event);
   const template = selectedTemplate || automaticTemplate;
@@ -309,7 +362,11 @@ export default function EventTemplateSections({
                     className={`mt-5 grid gap-6 sm:grid-cols-2 ${workshop ? "" : "lg:grid-cols-3"}`}
                   >
                     {group.cards.map((card, cardIndex) => (
-                      <EventCard key={card._id || cardIndex} card={card} />
+                      <EventCard
+                        key={card._id || cardIndex}
+                        card={card}
+                        onDownloadPdf={onDownloadGalleryPdf}
+                      />
                     ))}
                   </div>
                 </div>

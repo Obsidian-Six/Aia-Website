@@ -37,6 +37,7 @@ const categoryOptions = {
     "Solar Energy Equipment",
     "Textile",
     "Wind Energy Equipment",
+    "Warehousing and Intra plant Logistics",
     "OTHER (Custom)",
   ],
 

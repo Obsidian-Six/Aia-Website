@@ -199,6 +199,7 @@ const footerLinks = [
     title: "Contact Us",
     links: [
       { label: "Connect with AIA", href: "/contact-us" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
       // { label: "Support", href: "/contact-us#support" },
       // { label: "General Inquiries", href: "/contact-us#inquiries" },
       // { label: "General Inquiries", href: "/learn-more#enquiry-form" },
@@ -296,10 +297,19 @@ export default function Footer() {
 
         {/* Bottom Footer */}
         <div className="flex flex-col-reverse items-center justify-between gap-6 py-6 sm:flex-row sm:py-7">
-          {/* Copyright */}
-          <p className="text-center text-xs font-normal tracking-wide text-white/85 sm:text-left">
-            © AIA . All Rights Reserved 2026
-          </p>
+          {/* Copyright & Legal */}
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-xs font-normal tracking-wide text-white/85 sm:justify-start sm:text-left">
+            <p>© AIA . All Rights Reserved 2026</p>
+            <span aria-hidden="true" className="text-white/40">
+              |
+            </span>
+            <Link
+              href="/privacy-policy"
+              className="text-white/85 transition-colors duration-300 hover:text-white hover:underline underline-offset-2"
+            >
+              Privacy Policy
+            </Link>
+          </div>
 
           {/* Social & Scroll Top */}
           <div className="flex items-center gap-3">

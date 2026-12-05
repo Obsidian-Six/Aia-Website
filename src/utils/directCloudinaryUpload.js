@@ -27,6 +27,12 @@ export async function uploadMediaDirectToCloudinary({
   formData.append("timestamp", String(signData.timestamp));
   formData.append("signature", signData.signature);
   formData.append("folder", signData.folder);
+  if (signData.type) {
+    formData.append("type", signData.type);
+  }
+  if (signData.accessMode) {
+    formData.append("access_mode", signData.accessMode);
+  }
 
   const uploadRes = await fetch(
     `https://api.cloudinary.com/v1_1/${encodeURIComponent(signData.cloudName)}/${resourceType}/upload`,

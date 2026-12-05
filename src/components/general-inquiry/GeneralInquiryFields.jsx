@@ -25,7 +25,7 @@ const categoryData = {
     "Packaging Machinery", "Plastics", "Printing Machinery",
     "Process Equipment", "Production Machinery", "Pulp & Paper",
     "Railway Equipment", "Rubber", "Solar Energy Equipment",
-    "Textile", "Wind Energy Equipment", "OTHER (Custom)",
+    "Textile", "Wind Energy Equipment","Warehousing and Intra plant Logistics","OTHER (Custom)",
   ],
   "Technology Stream": [
     "3D Printing", "3D Simulation Software", "Advanced Logic Control",

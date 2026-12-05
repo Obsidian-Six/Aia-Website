@@ -173,10 +173,21 @@
 
 import React, { useEffect, useState } from "react";
 import OptimizedImage from "@/components/common/OptimizedImage";
+import {
+  SERVERLESS_SAFE_FILE_BYTES,
+  uploadMediaDirectToCloudinary,
+} from "../utils/directCloudinaryUpload";
+
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(/\/+$/, "");
+const getAdminToken = () =>
+  sessionStorage.getItem("aia_admin_token") ||
+  localStorage.getItem("aia_admin_token") ||
+  localStorage.getItem("token") ||
+  localStorage.getItem("adminToken");
 
 const inputClass = "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-[#E25238]";
 const action = "rounded-lg border px-3 py-2 text-sm font-semibold text-[#E25238]";
-const emptyCard = () => ({ key: crypto.randomUUID(), name: "", subtitle: "", description: "", imageAlt: "", url: "", imageUrl: "" });
+const emptyCard = () => ({ key: crypto.randomUUID(), name: "", subtitle: "", description: "", imageAlt: "", url: "", imageUrl: "", pdfFileName: "", hasPdf: false });
 
 function ImagePreview({ file, imageUrl }) {
   const [preview, setPreview] = useState("");
@@ -234,6 +245,58 @@ function CardFields({ card, update, remove, gallery }) {
       </label>
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <ImagePreview file={card.file} imageUrl={card.imageUrl} />
+      {gallery && (
+        <div className="space-y-2">
+          <label className="block space-y-1 text-sm font-medium">
+            <span>Gallery PDF (optional)</span>
+            <input
+              className="block w-full text-sm"
+              type="file"
+              accept="application/pdf,.pdf"
+              onChange={(event) => {
+                const pdfFile = event.target.files[0];
+                event.target.value = "";
+                if (!pdfFile) return;
+                if (
+                  (pdfFile.type !== "application/pdf" && !/\.pdf$/i.test(pdfFile.name)) ||
+                  pdfFile.size > 20 * 1024 * 1024
+                ) {
+                  setError("Choose a PDF file of up to 20 MB.");
+                  return;
+                }
+                setError("");
+                update({
+                  pdfFile,
+                  pdfFileName: pdfFile.name,
+                  removePdf: false,
+                  hasPdf: true,
+                });
+              }}
+            />
+          </label>
+          {(card.pdfFile || (card.hasPdf && !card.removePdf)) && (
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700">
+              <span className="truncate font-medium">
+                {card.pdfFile?.name || card.pdfFileName || "Uploaded PDF"}
+              </span>
+              <button
+                type="button"
+                className="shrink-0 font-semibold text-[#C9452E] hover:underline"
+                onClick={() =>
+                  update({
+                    pdfFile: null,
+                    pdfFileName: "",
+                    removePdf: true,
+                    hasPdf: false,
+                  })
+                }
+              >
+                Remove PDF
+              </button>
+            </div>
+          )}
+        </div>
+      )}
       <button type="button" className={action} onClick={remove}>Remove card</button>
     </div>
   );
@@ -257,35 +320,101 @@ function CardList({ cards, onChange, gallery = false }) {
 export function loadEventSections(sections = {}) {
   sections = sections || {};
   const withKey = (item) => ({ ...item, key: item._id || crypto.randomUUID() });
+  const withCardKey = (item) => ({
+    ...withKey(item),
+    hasPdf: Boolean(item.hasPdf || item.pdfPublicId),
+  });
   return {
     format: sections.format || "",
     speakers: (sections.speakers || []).map(withKey),
     gallery: (sections.gallery || []).map((group) => ({
       ...withKey(group),
-      cards: (group.cards || []).map(withKey),
+      cards: (group.cards || []).map(withCardKey),
     })),
   };
 }
 
-export function appendEventSections(formData, sections) {
-  const saveCard = ({ file, name, subtitle, description, imageAlt, imageUrl, url, imagePublicId }, field) => {
+export async function appendEventSections(formData, sections) {
+  const saveCard = async (
+    {
+      _id,
+      file,
+      pdfFile,
+      removePdf,
+      pdfFileName,
+      name,
+      subtitle,
+      description,
+      imageAlt,
+      imageUrl,
+      url,
+      imagePublicId,
+    },
+    field,
+    pdfField = null
+  ) => {
     if (!name?.trim() || (!file && !imageUrl)) {
       throw new Error("Each speaker and gallery card needs a name and image.");
     }
     if (file) formData.append(field, file);
-    return { name, subtitle, description, imageAlt, imageUrl, url, imagePublicId };
-  };
-  const speakers = sections.speakers.map((card, index) => saveCard(card, `speakerImage_${index}`));
-  const gallery = sections.gallery.map((group, index) => {
-    if (!group.heading.trim() || !group.cards.length) {
-      throw new Error("Each gallery session needs a heading and at least one card.");
-    }
-    return {
-      heading: group.heading,
-      description: group.description,
-      cards: group.cards.map((card, cardIndex) => saveCard(card, `galleryImage_${index}_${cardIndex}`)),
+
+    const payload = {
+      ...(_id ? { _id } : {}),
+      name,
+      subtitle,
+      description,
+      imageAlt,
+      imageUrl,
+      url,
+      imagePublicId,
     };
-  });
+
+    if (pdfField) {
+      if (pdfFile) {
+        if (pdfFile.size > SERVERLESS_SAFE_FILE_BYTES) {
+          const uploaded = await uploadMediaDirectToCloudinary({
+            file: pdfFile,
+            folder: "AIA-Project-Assets/Events/Gallery-PDFs",
+            resourceType: "raw",
+            apiBaseUrl: API_URL,
+            token: getAdminToken(),
+          });
+          payload.directPdfUrl = uploaded.url;
+          payload.directPdfPublicId = uploaded.publicId;
+          payload.pdfFileName = uploaded.originalName;
+        } else {
+          formData.append(pdfField, pdfFile);
+          payload.pdfFileName = pdfFile.name;
+        }
+      } else if (removePdf) {
+        payload.removePdf = true;
+      } else if (pdfFileName) {
+        payload.pdfFileName = pdfFileName;
+      }
+    }
+
+    return payload;
+  };
+
+  const speakers = await Promise.all(
+    sections.speakers.map((card, index) => saveCard(card, `speakerImage_${index}`))
+  );
+  const gallery = await Promise.all(
+    sections.gallery.map(async (group, index) => {
+      if (!group.heading.trim() || !group.cards.length) {
+        throw new Error("Each gallery session needs a heading and at least one card.");
+      }
+      return {
+        heading: group.heading,
+        description: group.description,
+        cards: await Promise.all(
+          group.cards.map((card, cardIndex) =>
+            saveCard(card, `galleryImage_${index}_${cardIndex}`, `galleryPdf_${index}_${cardIndex}`)
+          )
+        ),
+      };
+    })
+  );
 
   formData.append("eventSections", JSON.stringify({ format: sections.format, speakers, gallery }));
 }

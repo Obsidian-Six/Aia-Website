@@ -60,7 +60,8 @@ export default function EventDownloadSections({
   event,
   isUpcoming,
   onPrintDetails = printPage,
-  onDownloadAllPdfs
+  onDownloadAllPdfs,
+  onDownloadResource,
 }) {
   if (!event) return null;
 
@@ -75,9 +76,18 @@ export default function EventDownloadSections({
     return <SummaryCards title="Event Highlights" entries={highlights} />;
   }
 
-  const hasPdfs = resources.some((item) =>
+  const downloadableResources = resources.filter((item) =>
     ["pdf", "presentation"].includes(item.type)
   );
+  const hasPdfs = downloadableResources.length > 0;
+
+  const getResourceFormatLabel = (item) => {
+    const fileName = String(item?.fileName || "").toLowerCase();
+    if (fileName.endsWith(".pptx")) return "PPTX";
+    if (fileName.endsWith(".ppt")) return "PPT";
+    if (fileName.endsWith(".pdf") || item?.type === "pdf") return "PDF";
+    return "PPTX";
+  };
 
   function getYouTubeVideoId(value) {
   try {
@@ -276,6 +286,47 @@ function VideoRecordingCard({ video }) {
   </button>
 )}
         </div>
+
+        {downloadableResources.length > 0 && (
+          <div className="mt-8">
+            <h3 className="text-base font-bold text-[#263247] sm:text-lg">
+              Individual Presentations & Resources
+            </h3>
+            <p className="mt-1 text-xs text-slate-600 sm:text-sm">
+              Download individual session PDFs and presentations.
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {downloadableResources.map((item, index) => {
+                const format = getResourceFormatLabel(item);
+                return (
+                  <button
+                    key={item.downloadId || item._id || index}
+                    type="button"
+                    onClick={() => onDownloadResource?.(item, index)}
+                    className="group flex min-h-11 items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 text-left transition hover:border-[#F5C8C1] hover:bg-[#FFF8F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E25238]"
+                  >
+                    <span className="inline-flex h-9 w-11 shrink-0 items-center justify-center rounded-md bg-[#FFF1EE] text-xs font-bold text-[#C9452E]">
+                      {format}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-semibold text-[#263247] group-hover:text-[#C9452E]">
+                        {item.title || item.fileName || `Presentation ${index + 1}`}
+                      </span>
+                      <span className="block truncate text-xs text-slate-500">
+                        {item.fileName || `${format} Document`}
+                      </span>
+                    </span>
+                    <Download
+                      size={18}
+                      className="shrink-0 text-[#C9452E]"
+                      aria-hidden="true"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </Section>
         </div>
     </>

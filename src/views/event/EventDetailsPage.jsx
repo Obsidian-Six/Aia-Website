@@ -6,8 +6,6 @@ import { useParams } from "next/navigation";
 
 import { getEventBySlug } from "../../services/api";
 
-import TextToSpeech from "../../components/common/TextToSpeech";
-
 import EventIntroductionSection from "../../components/event/EventIntroductionSection";
 import EventAgendaSection from "../../components/event/EventAgendaSection";
 import DynamicContentSection from "../../components/DynamicContentSection";
@@ -295,6 +293,14 @@ export default function EventDetailsPage() {
   const runDownload = async (action) => {
     if (action === "zip") {
       window.location.assign(eventDownloadUrl(event._id, "all-pdfs"));
+      return;
+    }
+    if (action?.type === "gallery-pdf" && action.cardId) {
+      window.location.assign(eventDownloadUrl(event._id, action.cardId));
+      return;
+    }
+    if (action?.type === "resource" && action.resourceId) {
+      window.location.assign(eventDownloadUrl(event._id, action.resourceId));
       return;
     }
     return handlePrint();
@@ -613,12 +619,6 @@ export default function EventDetailsPage() {
         </section>
 
         {/* ======================================
-            REUSABLE TEXT TO SPEECH
-        ====================================== */}
-
-        <div data-event-print-hide className="print:hidden"><TextToSpeech contentRef={contentRef} title="Listen to this event" /></div>
-
-        {/* ======================================
             INTRODUCTION SECTION
         ====================================== */}
 
@@ -668,7 +668,13 @@ export default function EventDetailsPage() {
         )}
 
         {/* // Existing page JSX, after Agenda */}
-        <EventTemplateSections event={event} template={template} />
+        <EventTemplateSections
+          event={event}
+          template={template}
+          onDownloadGalleryPdf={(card) =>
+            requestDownload({ type: "gallery-pdf", cardId: card.downloadId || card._id })
+          }
+        />
         {downloadError && <p role="alert" data-event-print-hide className="px-5 py-3 text-sm text-red-700 print:hidden">{downloadError}</p>}
         <EventDownloadSections
           key={event._id}
@@ -676,6 +682,14 @@ export default function EventDetailsPage() {
           isUpcoming={isUpcoming}
           onPrintDetails={() => requestDownload("report")}
           onDownloadAllPdfs={() => requestDownload("zip")}
+          onDownloadResource={(item, index) =>
+            requestDownload({
+              type: "resource",
+              resourceId:
+                item.downloadId ||
+                (item._id != null ? String(item._id) : `resource-${index}`),
+            })
+          }
         />
 
         {/* ======================================

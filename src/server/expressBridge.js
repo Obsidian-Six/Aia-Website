@@ -58,6 +58,9 @@ function createExpressApp() {
 }
 
 function getExpressApp() {
+  if (process.env.NODE_ENV !== "production") {
+    return createExpressApp();
+  }
   if (!globalForExpress.__aiaExpressApp) {
     globalForExpress.__aiaExpressApp = createExpressApp();
   }
