@@ -262,6 +262,7 @@ import { PillarFootprint } from "../models/PillarFootprint.js";
 import FormSubmission from "../models/FormSubmission.js";
 import { setBrochureAccessCookie } from "../utils/brochureAccess.js";
 import { syncPendingGoogleSheets } from "../utils/googleSheetsWorker.js";
+import { sendFormThankYouEmail } from "../utils/emailService.js";
 
 import fs from "fs/promises";
 import path from "path";
@@ -459,10 +460,22 @@ export const createBrochureEnquiry = async (req, res) => {
 
     // Grant shared access only after successful save
     setBrochureAccessCookie(res);
-    await syncPendingGoogleSheets({
-      formType: "brochure-enquiry",
-      recordId: submission._id,
-    });
+    await Promise.allSettled([
+      syncPendingGoogleSheets({
+        formType: "brochure-enquiry",
+        recordId: submission._id,
+      }),
+      sendFormThankYouEmail({
+        formType: "brochure-enquiry",
+        data: {
+          name: normalizedName,
+          email: normalizedEmail,
+          resourceTitle,
+          resourceType,
+        },
+        sourcePage: resourceType,
+      }),
+    ]);
 
     return res.status(201).json({
       success: true,

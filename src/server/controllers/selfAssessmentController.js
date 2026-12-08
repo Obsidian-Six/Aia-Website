@@ -424,6 +424,7 @@ import mongoose from "mongoose";
 import SelfAssessmentConfig from "../models/SelfAssessmentConfig.js";
 import SelfAssessmentSubmission from "../models/SelfAssessmentSubmission.js";
 import { syncPendingGoogleSheets } from "../utils/googleSheetsWorker.js";
+import { sendFormThankYouEmail } from "../utils/emailService.js";
 
 const DEFAULT_FUNCTION_OPTIONS = [
   "Plant Operations",
@@ -714,10 +715,17 @@ export const submitSelfAssessment = async (req, res) => {
       },
     });
 
-    await syncPendingGoogleSheets({
-      formType: "self-assessment",
-      recordId: submission._id,
-    });
+    await Promise.allSettled([
+      syncPendingGoogleSheets({
+        formType: "self-assessment",
+        recordId: submission._id,
+      }),
+      sendFormThankYouEmail({
+        formType: "self-assessment",
+        data: { participant: submission.participant },
+        sourcePage: "/manufacturers-self-assessment",
+      }),
+    ]);
 
     return res.status(201).json({
       success: true,

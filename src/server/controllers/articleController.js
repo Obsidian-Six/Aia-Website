@@ -1421,6 +1421,7 @@ import { ArticleFeedback } from "../models/ArticleFeedback.js";
 import cloudinary from "../config/cloudinary.js";
 import uploadToCloudinary from "../utils/uploadToCloudinary.js";
 import { syncPendingGoogleSheets } from "../utils/googleSheetsWorker.js";
+import { sendFormThankYouEmail } from "../utils/emailService.js";
 import { cachedFetch, invalidatePublicCache } from "../utils/publicCache.js";
 
 const PUBLIC_ARTICLE_FIELDS =
@@ -2205,10 +2206,17 @@ export const registerArticleReader = async (req, res) => {
 
     // Generate access cookie only after both saves succeed
     setReaderCookie(res, reader);
-    await syncPendingGoogleSheets({
-      formType: "article-reader",
-      recordId: readerSubmission._id,
-    });
+    await Promise.allSettled([
+      syncPendingGoogleSheets({
+        formType: "article-reader",
+        recordId: readerSubmission._id,
+      }),
+      sendFormThankYouEmail({
+        formType: "article-reader",
+        data: { name, email, company, phone },
+        sourcePage: readerSubmission.sourcePage,
+      }),
+    ]);
 
     return res.status(201).json({
       success: true,

@@ -2,6 +2,7 @@
 
 import Enquiry from "../models/Enquiry.js";
 import FormSubmission from "../models/FormSubmission.js";
+import { sendFormThankYouEmail } from "../utils/emailService.js";
 
 
 // =====================================================
@@ -345,34 +346,53 @@ const {
     // SAVE FORM SUBMISSION
     // =================================================
 
-await FormSubmission.create({
-  formType: "general-inquiry",
+    try {
+      await FormSubmission.create({
+        formType: "general-inquiry",
 
-  sourcePage:
-    typeof sourcePage === "string" && sourcePage.trim()
-      ? sourcePage.trim()
-      : req.headers.referer || "",
+        sourcePage:
+          typeof sourcePage === "string" && sourcePage.trim()
+            ? sourcePage.trim()
+            : req.headers.referer || "",
 
-  data: {
-    category: category.trim(),
-    selectedOption: selectedOption.trim(),
-    customOption: normalizedCustomOption,
+        data: {
+          category: category.trim(),
+          selectedOption: selectedOption.trim(),
+          customOption: normalizedCustomOption,
 
-    // Existing admin compatibility
-    ecosystem: category.trim(),
+          // Existing admin compatibility
+          ecosystem: category.trim(),
 
-    manufacturingSector: isCustomOption
-      ? normalizedCustomOption
-      : selectedOption.trim(),
+          manufacturingSector: isCustomOption
+            ? normalizedCustomOption
+            : selectedOption.trim(),
 
-    fullName: normalizedName,
-    email: normalizedEmail,
-    companyName: normalizedCompanyName,
-    website: normalizedWebsite,
-    phoneNumber: normalizedPhone,
-    message: normalizedMessage,
-  },
-});
+          fullName: normalizedName,
+          email: normalizedEmail,
+          companyName: normalizedCompanyName,
+          website: normalizedWebsite,
+          phoneNumber: normalizedPhone,
+          message: normalizedMessage,
+        },
+      });
+    } catch (submissionErr) {
+      console.warn("General inquiry FormSubmission log skipped:", submissionErr.message);
+    }
+
+    await sendFormThankYouEmail({
+      formType: "general-inquiry",
+      data: {
+        fullName: normalizedName,
+        email: normalizedEmail,
+        selectedOption: isCustomOption
+          ? normalizedCustomOption
+          : selectedOption.trim(),
+      },
+      sourcePage:
+        typeof sourcePage === "string" && sourcePage.trim()
+          ? sourcePage.trim()
+          : req.headers.referer || "",
+    });
     // =================================================
     // SUCCESS RESPONSE
     // =================================================

@@ -9,6 +9,7 @@ import {
   setBrochureAccessCookie,
 } from "../utils/brochureAccess.js";
 import { syncPendingGoogleSheets } from "../utils/googleSheetsWorker.js";
+import { sendFormThankYouEmail } from "../utils/emailService.js";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -149,12 +150,19 @@ export const createFormSubmission = async (req, res) => {
       }),
     });
 
-    if (syncEnabledForms.includes(formType)) {
-      await syncPendingGoogleSheets({
+    await Promise.allSettled([
+      syncEnabledForms.includes(formType)
+        ? syncPendingGoogleSheets({
+            formType,
+            recordId: submission._id,
+          })
+        : Promise.resolve(),
+      sendFormThankYouEmail({
         formType,
-        recordId: submission._id,
-      });
-    }
+        data,
+        sourcePage: submission.sourcePage,
+      }),
+    ]);
 
     return res.status(201).json({
       success: true,
@@ -222,10 +230,17 @@ export const createBrochureEnquiry = async (req, res) => {
     });
 
     setBrochureAccessCookie(res);
-    await syncPendingGoogleSheets({
-      formType: "brochure-enquiry",
-      recordId: submission._id,
-    });
+    await Promise.allSettled([
+      syncPendingGoogleSheets({
+        formType: "brochure-enquiry",
+        recordId: submission._id,
+      }),
+      sendFormThankYouEmail({
+        formType: "brochure-enquiry",
+        data,
+        sourcePage,
+      }),
+    ]);
 
     return res.status(201).json({
       success: true,
