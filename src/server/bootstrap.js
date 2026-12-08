@@ -11,6 +11,19 @@ const globalForBootstrap = globalThis;
 
 async function seedInitialData() {
   try {
+    const counts = await Promise.all([
+      Banner.estimatedDocumentCount(),
+      Service.estimatedDocumentCount(),
+      Initiative.estimatedDocumentCount(),
+      PillarFootprint.estimatedDocumentCount(),
+      CampusEvent.estimatedDocumentCount(),
+      Publication.estimatedDocumentCount(),
+    ]);
+
+    if (counts.every((count) => count > 0)) {
+      return;
+    }
+
     const bannerCount = await Banner.countDocuments();
     if (bannerCount === 0) {
       await Banner.create([

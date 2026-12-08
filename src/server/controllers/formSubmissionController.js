@@ -150,7 +150,10 @@ export const createFormSubmission = async (req, res) => {
     });
 
     if (syncEnabledForms.includes(formType)) {
-      await syncPendingGoogleSheets();
+      await syncPendingGoogleSheets({
+        formType,
+        recordId: submission._id,
+      });
     }
 
     return res.status(201).json({
@@ -219,7 +222,10 @@ export const createBrochureEnquiry = async (req, res) => {
     });
 
     setBrochureAccessCookie(res);
-    await syncPendingGoogleSheets();
+    await syncPendingGoogleSheets({
+      formType: "brochure-enquiry",
+      recordId: submission._id,
+    });
 
     return res.status(201).json({
       success: true,

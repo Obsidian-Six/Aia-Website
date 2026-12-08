@@ -6,6 +6,7 @@ import { isValidCloudinaryAssetUrl } from "../utils/uploadToCloudinary.js";
 import fs from "fs";
 import path from "path";
 import { uploadsDir } from "../config/uploadPaths.js";
+import { cachedFetch, invalidatePublicCache } from "../utils/publicCache.js";
 
 // ==========================================
 // UPLOAD VIDEO TO CLOUDINARY
@@ -162,9 +163,23 @@ const cleanupNewVideo = async (uploadedVideo) => {
 
 export const getBanners = async (req, res) => {
   try {
-    const banners = await Banner.find().sort({
-      createdAt: -1,
-    });
+    if (req.query.active === "true") {
+      const banners = await cachedFetch("banners:active", 60_000, () =>
+        Banner.find({ isActive: true })
+          .sort({ createdAt: -1 })
+          .lean()
+          .maxTimeMS(20000)
+      );
+
+      return res.json({
+        success: true,
+        data: banners,
+      });
+    }
+
+    const banners = await Banner.find()
+      .sort({ createdAt: -1 })
+      .lean();
 
     return res.json({
       success: true,
@@ -238,6 +253,7 @@ export const createBanner = async (req, res) => {
       { _id: { $ne: banner._id } },
       { $set: { isActive: false } }
     );
+    invalidatePublicCache("banners:");
 
     return res.status(201).json({
       success: true,
@@ -329,6 +345,7 @@ export const updateBanner = async (req, res) => {
 
     // Save database first
     await banner.save();
+    invalidatePublicCache("banners:");
 
     // Delete old video only after successful DB save
     if (uploadedVideo) {
@@ -377,6 +394,7 @@ export const deleteBanner = async (req, res) => {
 
     // Delete database record first
     await banner.deleteOne();
+    invalidatePublicCache("banners:");
 
     // Then delete video from Cloudinary or old local storage
     await deleteBannerVideo(banner);

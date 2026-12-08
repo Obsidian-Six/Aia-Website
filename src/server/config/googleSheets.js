@@ -1,6 +1,23 @@
 import { google } from "googleapis";
 
-const SPREADSHEET_ID = process.env.GOOGLE_SHEET_ID;
+const getSpreadsheetId = () =>
+  String(process.env.GOOGLE_SHEET_ID || "").trim();
+
+const normalizePrivateKey = (rawKey = "") => {
+  let key = String(rawKey || "").trim();
+
+  if (
+    (key.startsWith('"') && key.endsWith('"')) ||
+    (key.startsWith("'") && key.endsWith("'"))
+  ) {
+    key = key.slice(1, -1).trim();
+  }
+
+  return key
+    .replace(/\\r\\n/g, "\n")
+    .replace(/\\n/g, "\n")
+    .replace(/\r\n/g, "\n");
+};
 
 const SHEETS = {
   "contact-us": {
@@ -109,21 +126,22 @@ const SHEETS = {
 };
 
 let sheetsClient;
+let cachedAuthSignature = "";
 
 const getSheetsClient = () => {
-  if (sheetsClient) return sheetsClient;
+  const spreadsheetId = getSpreadsheetId();
+  const email = String(process.env.GOOGLE_CLIENT_EMAIL || "").trim();
+  const privateKey = normalizePrivateKey(process.env.GOOGLE_PRIVATE_KEY);
 
-  const email = process.env.GOOGLE_CLIENT_EMAIL;
-
-  const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(
-    /\\n/g,
-    "\n"
-  );
-
-  if (!SPREADSHEET_ID || !email || !privateKey) {
+  if (!spreadsheetId || !email || !privateKey) {
     throw new Error(
       "Google Sheets environment variables are missing."
     );
+  }
+
+  const signature = `${email}::${privateKey.length}::${privateKey.slice(0, 40)}::${privateKey.slice(-32)}`;
+  if (sheetsClient && cachedAuthSignature === signature) {
+    return sheetsClient;
   }
 
   const auth = new google.auth.JWT({
@@ -138,6 +156,7 @@ const getSheetsClient = () => {
     version: "v4",
     auth,
   });
+  cachedAuthSignature = signature;
 
   return sheetsClient;
 };
@@ -145,9 +164,9 @@ const getSheetsClient = () => {
 const escapeSheetTitle = (title) =>
   `'${title.replace(/'/g, "''")}'`;
 
-const ensureSheetTabs = async (sheets) => {
+const ensureSheetTabs = async (sheets, spreadsheetId) => {
   const spreadsheet = await sheets.spreadsheets.get({
-    spreadsheetId: SPREADSHEET_ID,
+    spreadsheetId,
   });
 
   const existingTitles = new Set(
@@ -170,31 +189,33 @@ const ensureSheetTabs = async (sheets) => {
 
   if (requests.length) {
     await sheets.spreadsheets.batchUpdate({
-      spreadsheetId: SPREADSHEET_ID,
+      spreadsheetId,
       requestBody: {
         requests,
       },
     });
   }
 
-  // Update headers without changing existing submission rows.
-  for (const config of Object.values(SHEETS)) {
-    await sheets.spreadsheets.values.update({
-      spreadsheetId: SPREADSHEET_ID,
-      range: `${escapeSheetTitle(config.title)}!A1`,
+  // Update all tab headers in one batched request without touching existing rows.
+  await sheets.spreadsheets.values.batchUpdate({
+    spreadsheetId,
+    requestBody: {
       valueInputOption: "RAW",
-      requestBody: {
+      data: Object.values(SHEETS).map((config) => ({
+        range: `${escapeSheetTitle(config.title)}!A1`,
         values: [config.headers],
-      },
-    });
-  }
+      })),
+    },
+  });
 };
 
 let initializationPromise;
+let initializedSpreadsheetId = "";
 
-const initializeSheets = async (sheets) => {
-  if (!initializationPromise) {
-    initializationPromise = ensureSheetTabs(sheets).catch(
+const initializeSheets = async (sheets, spreadsheetId) => {
+  if (!initializationPromise || initializedSpreadsheetId !== spreadsheetId) {
+    initializedSpreadsheetId = spreadsheetId;
+    initializationPromise = ensureSheetTabs(sheets, spreadsheetId).catch(
       (error) => {
         initializationPromise = null;
         throw error;
@@ -369,17 +390,26 @@ export const appendSubmissionToGoogleSheet = async (
     );
   }
 
+  const spreadsheetId = getSpreadsheetId();
   const sheets = getSheetsClient();
 
-  await initializeSheets(sheets);
+  await initializeSheets(sheets, spreadsheetId);
 
   const sheetRange = `${escapeSheetTitle(config.title)}!A:A`;
 
   // Prevent duplicate rows using MongoDB submission ID.
-  const existingRows = await sheets.spreadsheets.values.get({
-    spreadsheetId: SPREADSHEET_ID,
-    range: sheetRange,
-  });
+  let existingRows;
+  try {
+    existingRows = await sheets.spreadsheets.values.get({
+      spreadsheetId,
+      range: sheetRange,
+    });
+  } catch (error) {
+    if (error?.code === 400 || error?.code === 404) {
+      initializationPromise = null;
+    }
+    throw error;
+  }
 
   const existingIds = existingRows.data.values || [];
 
@@ -399,7 +429,7 @@ export const appendSubmissionToGoogleSheet = async (
   const row = buildRow(formType, record);
 
   await sheets.spreadsheets.values.append({
-    spreadsheetId: SPREADSHEET_ID,
+    spreadsheetId,
     range: `${escapeSheetTitle(config.title)}!A1`,
     valueInputOption: "RAW",
     insertDataOption: "INSERT_ROWS",

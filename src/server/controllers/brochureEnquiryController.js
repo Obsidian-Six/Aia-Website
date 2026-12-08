@@ -459,7 +459,10 @@ export const createBrochureEnquiry = async (req, res) => {
 
     // Grant shared access only after successful save
     setBrochureAccessCookie(res);
-    await syncPendingGoogleSheets();
+    await syncPendingGoogleSheets({
+      formType: "brochure-enquiry",
+      recordId: submission._id,
+    });
 
     return res.status(201).json({
       success: true,

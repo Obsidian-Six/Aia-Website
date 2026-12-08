@@ -714,7 +714,10 @@ export const submitSelfAssessment = async (req, res) => {
       },
     });
 
-    await syncPendingGoogleSheets();
+    await syncPendingGoogleSheets({
+      formType: "self-assessment",
+      recordId: submission._id,
+    });
 
     return res.status(201).json({
       success: true,

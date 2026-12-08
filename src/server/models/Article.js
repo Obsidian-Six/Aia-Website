@@ -240,6 +240,9 @@ const articleSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+articleSchema.index({ isActive: 1, order: 1, createdAt: -1 });
+articleSchema.index({ order: 1, createdAt: -1 });
+
 export const Article =
   mongoose.models.Article ||
   mongoose.model("Article", articleSchema);

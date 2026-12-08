@@ -7723,6 +7723,7 @@ import { hasBrochureAccess } from "../utils/brochureAccess.js";
 import { isEventSectionImage, isEventResource, isGalleryCardPdf, eventResourceType } from "../config/eventUpload.js";
 
 import { eventTemplate } from "../utils/eventStage.js";
+import { cachedFetch, invalidatePublicCache } from "../utils/publicCache.js";
 
 const EVENT_FOLDER = "AIA-Project-Assets/Events";
 const MAX_BROCHURE_SIZE = 20 * 1024 * 1024;
@@ -8681,13 +8682,19 @@ const getAllPublicIds = (event) => {
 
 export const getEvents = async (_req, res) => {
   try {
-    const events = await Event.find({ isActive: true, status: { $ne: "draft" } })
-      .sort({ order: 1, createdAt: -1 })
-      .lean();
+    const data = await cachedFetch("events:public", 60_000, async () => {
+      const events = await Event.find({ isActive: true, status: { $ne: "draft" } })
+        .select("-detailPage -eventSections -eventContent -brochurePublicId")
+        .sort({ order: 1, createdAt: -1 })
+        .lean()
+        .maxTimeMS(20000);
+
+      return events.map(publicEvent);
+    });
 
     return res.json({
       success: true,
-      data: events.map(publicEvent),
+      data,
     });
   } catch (error) {
     return res.status(500).json({
@@ -8904,6 +8911,7 @@ export const createEvent = async (req, res) => {
     });
 
     saved = true;
+    invalidatePublicCache("events:");
 
     return res.status(201).json({
       success: true,
@@ -9213,6 +9221,8 @@ export const updateEvent = async (req, res) => {
       await deleteEventBrochure(oldBrochurePublicId);
     }
 
+    invalidatePublicCache("events:");
+
     return res.json({
       success: true,
       data: event,
@@ -9300,6 +9310,7 @@ export const deleteEvent = async (req, res) => {
       ...eventSectionPdfIds(event.eventSections),
     ]);
     await event.deleteOne();
+    invalidatePublicCache("events:");
     await Promise.all([...resources].map(deleteEventBrochure));
 
     await Promise.all(

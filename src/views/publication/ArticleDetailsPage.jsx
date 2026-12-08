@@ -428,12 +428,18 @@ export default function ArticleDetailsPage() {
       setReaderRegistered(false);
 
       try {
-        const [articleResponse, allArticles] = await Promise.all([
+        const [articleResult, allArticlesResult] = await Promise.allSettled([
           getArticleBySlug(slug),
           getArticles(),
         ]);
 
         if (!mounted) return;
+
+        if (articleResult.status === "rejected") {
+          throw articleResult.reason;
+        }
+
+        const articleResponse = articleResult.value;
 
         if (!articleResponse?.article) {
           setNotFound(true);
@@ -441,7 +447,13 @@ export default function ArticleDetailsPage() {
         }
 
         applyArticleResponse(articleResponse);
-        setArticles(allArticles || []);
+
+        if (allArticlesResult.status === "fulfilled") {
+          setArticles(allArticlesResult.value || []);
+        } else {
+          console.error("Related articles error:", allArticlesResult.reason);
+          setArticles([]);
+        }
       } catch (error) {
         console.error("Article detail error:", error);
 

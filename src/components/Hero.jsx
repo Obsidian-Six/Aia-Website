@@ -848,7 +848,7 @@ export default function Hero({ onBecomeMemberClick }) {
 
     const fetchHero = async () => {
       try {
-        const response = await fetch(`${API_URL}/banners`, {
+        const response = await fetch(`${API_URL}/banners?active=true`, {
           signal: controller.signal,
         });
 

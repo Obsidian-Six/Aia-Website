@@ -186,9 +186,16 @@ import { appendSubmissionToGoogleSheet } from "../config/googleSheets.js";
 
 const POLL_INTERVAL = 10 * 1000;
 const STALE_PROCESSING_TIME = 5 * 60 * 1000;
+const SYNC_FORM_TYPES = [
+  "contact-us",
+  "aia-membership",
+  "brochure-enquiry",
+  "article-reader",
+];
 
 let workerStarted = false;
-let workerRunning = false;
+let activeWorkerPromise = null;
+let rerunRequested = false;
 let timer = null;
 
 // Retry delay:
@@ -205,7 +212,7 @@ const getRetryDelay = (attempts) => {
   return delay;
 };
 
-// Claim one pending/failed/stale record atomically.
+// Claim one pending/failed/stale record atomically, prioritizing fresh pending items.
 const claimNextRecord = async (Model, extraFilter = {}) => {
   const now = new Date();
 
@@ -213,10 +220,25 @@ const claimNextRecord = async (Model, extraFilter = {}) => {
     now.getTime() - STALE_PROCESSING_TIME
   );
 
+  const update = {
+    $set: {
+      "googleSheetsSync.status": "processing",
+      "googleSheetsSync.lastAttemptAt": now,
+      "googleSheetsSync.lastError": "",
+    },
+    $inc: {
+      "googleSheetsSync.attempts": 1,
+    },
+  };
+
+  const options = {
+    returnDocument: "after",
+    sort: { createdAt: 1 },
+  };
+
   return Model.findOneAndUpdate(
     {
       ...extraFilter,
-
       $or: [
         {
           "googleSheetsSync.status": "pending",
@@ -231,37 +253,37 @@ const claimNextRecord = async (Model, extraFilter = {}) => {
         },
       ],
     },
+    update,
+    options
+  );
+};
 
+// Claim a specific record immediately by ID for low-latency form submission sync.
+const claimRecordById = async (Model, recordId) => {
+  if (!recordId) return null;
+
+  return Model.findOneAndUpdate(
+    {
+      _id: recordId,
+      "googleSheetsSync.status": { $in: ["pending", "failed"] },
+    },
     {
       $set: {
         "googleSheetsSync.status": "processing",
-        "googleSheetsSync.lastAttemptAt": now,
+        "googleSheetsSync.lastAttemptAt": new Date(),
         "googleSheetsSync.lastError": "",
       },
-
       $inc: {
         "googleSheetsSync.attempts": 1,
       },
     },
-
     {
-      new: true,
-      sort: { createdAt: 1 },
+      returnDocument: "after",
     }
   );
 };
 
-// Process one record and update its sync status.
-const syncOneRecord = async (
-  Model,
-  formType,
-  extraFilter = {}
-) => {
-  const record = await claimNextRecord(
-    Model,
-    extraFilter
-  );
-
+const syncClaimedRecord = async (formType, record) => {
   if (!record) return false;
 
   console.log(
@@ -318,75 +340,119 @@ const syncOneRecord = async (
   return true;
 };
 
+// Process one queued record across the collection.
+const syncOneRecord = async (
+  Model,
+  defaultFormType = "",
+  extraFilter = {}
+) => {
+  const record = await claimNextRecord(
+    Model,
+    extraFilter
+  );
+
+  if (!record) return false;
+
+  const formType = record.formType || defaultFormType;
+  return syncClaimedRecord(formType, record);
+};
+
+const getModelForFormType = (formType) => {
+  if (formType === "article-feedback") return ArticleFeedback;
+  if (formType === "self-assessment") return SelfAssessmentSubmission;
+  if (SYNC_FORM_TYPES.includes(formType)) return FormSubmission;
+  return null;
+};
+
+const syncTargetRecord = async (formType, recordId) => {
+  const Model = getModelForFormType(formType);
+  if (!Model || !recordId) return false;
+
+  const record = await claimRecordById(Model, recordId);
+  if (!record) return false;
+
+  return syncClaimedRecord(record.formType || formType, record);
+};
+
 // Main background worker.
-const runWorker = async () => {
-  if (workerRunning) return;
-
-  workerRunning = true;
-
-  try {
-    let hasMore = true;
-
-    while (hasMore) {
-      hasMore = false;
-
-      // 1. Existing website form submissions.
-      // These four form types retain their existing workflow.
-      for (const formType of [
-        "contact-us",
-        "aia-membership",
-        "brochure-enquiry",
-        "article-reader",
-      ]) {
-        const synced = await syncOneRecord(
-          FormSubmission,
-          formType,
-          { formType }
-        );
-
-        if (synced) {
-          hasMore = true;
-        }
-      }
-
-      // 2. Article feedback.
-      // Article feedback goes to Google Sheets only.
-      const feedbackSynced = await syncOneRecord(
-        ArticleFeedback,
-        "article-feedback"
-      );
-
-      if (feedbackSynced) {
-        hasMore = true;
-      }
-
-      // 3. Self-Assessment submissions.
-      // Separate MongoDB collection and separate Google Sheets tab.
-      const assessmentSynced = await syncOneRecord(
-        SelfAssessmentSubmission,
-        "self-assessment"
-      );
-
-      if (assessmentSynced) {
-        hasMore = true;
-      }
-    }
-  } catch (error) {
-    console.error(
-      "[Google Sheets] Worker error:",
-      error
-    );
-  } finally {
-    workerRunning = false;
+const runWorker = () => {
+  if (activeWorkerPromise) {
+    rerunRequested = true;
+    return activeWorkerPromise;
   }
+
+  activeWorkerPromise = (async () => {
+    try {
+      do {
+        rerunRequested = false;
+        let hasMore = true;
+
+        while (hasMore) {
+          hasMore = false;
+
+          // 1. Existing website form submissions (1 query across all 4 types).
+          const formSynced = await syncOneRecord(
+            FormSubmission,
+            "",
+            { formType: { $in: SYNC_FORM_TYPES } }
+          );
+
+          if (formSynced) {
+            hasMore = true;
+          }
+
+          // 2. Article feedback (goes to Google Sheets only).
+          const feedbackSynced = await syncOneRecord(
+            ArticleFeedback,
+            "article-feedback"
+          );
+
+          if (feedbackSynced) {
+            hasMore = true;
+          }
+
+          // 3. Self-Assessment submissions.
+          const assessmentSynced = await syncOneRecord(
+            SelfAssessmentSubmission,
+            "self-assessment"
+          );
+
+          if (assessmentSynced) {
+            hasMore = true;
+          }
+        }
+      } while (rerunRequested);
+    } catch (error) {
+      console.error(
+        "[Google Sheets] Worker error:",
+        error
+      );
+    } finally {
+      activeWorkerPromise = null;
+    }
+  })();
+
+  return activeWorkerPromise;
 };
 
 // Trigger an immediate sync pass (used on serverless after form submissions or cron)
-export const syncPendingGoogleSheets = async ({ maxWaitMs = 4500 } = {}) => {
+export const syncPendingGoogleSheets = async ({
+  maxWaitMs = 8500,
+  formType = "",
+  recordId = null,
+} = {}) => {
   try {
     await connectDB();
+
+    const syncWork = async () => {
+      if (formType && recordId) {
+        await syncTargetRecord(formType, recordId);
+      }
+      await runWorker();
+    };
+
     await Promise.race([
-      runWorker(),
+      syncWork(),
       new Promise((resolve) => setTimeout(resolve, maxWaitMs)),
     ]);
   } catch (error) {

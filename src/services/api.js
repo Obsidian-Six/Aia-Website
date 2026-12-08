@@ -1666,7 +1666,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 25000,
+  timeout: 45000,
   withCredentials: true,
 });
 
@@ -2349,6 +2349,7 @@ export const deleteArticle = async (id) => {
 export const getNews = async (admin = false) => {
   const res = await api.get('/news', {
     params: admin ? { admin: 'true' } : {},
+    timeout: 60000,
   });
 
   return res.data.data || [];

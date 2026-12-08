@@ -4,6 +4,7 @@ import fs from "fs/promises";
 import { News } from "../models/News.js";
 import cloudinary from "../config/cloudinary.js";
 import uploadToCloudinary from "../utils/uploadToCloudinary.js";
+import { cachedFetch, invalidatePublicCache } from "../utils/publicCache.js";
 
 const NEWS_FOLDER = "AIA-Project-Assets/News";
 
@@ -396,17 +397,35 @@ const validateRequiredFields = (payload) => {
 
 export const getNews = async (req, res) => {
   try {
-    const filter =
-      req.query.admin === "true"
-        ? {}
-        : { isActive: { $ne: false } };
+    const isAdmin = req.query.admin === "true";
 
-    const news = await News.find(filter)
-      .sort({
-        order: 1,
-        createdAt: -1,
-      })
-      .lean();
+    if (isAdmin) {
+      const news = await News.find({})
+        .sort({
+          order: 1,
+          createdAt: -1,
+        })
+        .lean()
+        .maxTimeMS(20000);
+
+      return res.json({
+        success: true,
+        data: news,
+      });
+    }
+
+    const news = await cachedFetch("news:public", 60_000, () =>
+      News.find({ isActive: { $ne: false } })
+        .select(
+          "-introductionParagraphs -contentBlocks -closingParagraphs -closingBullets -introduction -sections -closingContent"
+        )
+        .sort({
+          order: 1,
+          createdAt: -1,
+        })
+        .lean()
+        .maxTimeMS(20000)
+    );
 
     return res.json({
       success: true,
@@ -527,6 +546,8 @@ export const createNews = async (req, res) => {
     //   "News created successfully:",
     //   news._id
     // );
+
+    invalidatePublicCache("news:");
 
     return res.status(201).json({
       success: true,
@@ -687,6 +708,7 @@ export const updateNews = async (req, res) => {
     Object.assign(news, payload);
 
     await news.save();
+    invalidatePublicCache("news:");
 
     // Find remaining Cloudinary image references.
     const newPublicIds = collectNewsPublicIds(news);
@@ -758,6 +780,7 @@ export const deleteNews = async (req, res) => {
     const publicIds = collectNewsPublicIds(news);
 
     await news.deleteOne();
+    invalidatePublicCache("news:");
 
     await Promise.all(
       publicIds.map(deleteCloudinaryImage)

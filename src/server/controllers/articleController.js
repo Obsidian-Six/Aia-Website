@@ -1421,6 +1421,10 @@ import { ArticleFeedback } from "../models/ArticleFeedback.js";
 import cloudinary from "../config/cloudinary.js";
 import uploadToCloudinary from "../utils/uploadToCloudinary.js";
 import { syncPendingGoogleSheets } from "../utils/googleSheetsWorker.js";
+import { cachedFetch, invalidatePublicCache } from "../utils/publicCache.js";
+
+const PUBLIC_ARTICLE_FIELDS =
+  "_id title slug image imageAlt category categoryLink link isWordRestricted isSpecial detailHeroTitle detailHeroDescription detailTitle detailSubtitle author publishedAt order isActive createdAt updatedAt";
 
 import {
   getArticleSegment,
@@ -1898,25 +1902,39 @@ export const getArticles = async (req, res) => {
   const startTime = Date.now();
 
   try {
-   const isAdmin = req.adminAuthenticated === true;
+    const isAdmin = req.adminAuthenticated === true;
 
-    const filter = isAdmin
-      ? {}
-      : { isActive: { $ne: false } };
+    if (isAdmin) {
+      const articles = await Article.find({})
+        .sort({
+          order: 1,
+          createdAt: -1,
+        })
+        .lean()
+        .maxTimeMS(20000);
 
-    const articles = await Article.find(filter)
-      .sort({
-        order: 1,
-        createdAt: -1,
-      })
-      .lean()
-      .maxTimeMS(15000);
+      return res.json({
+        success: true,
+        data: articles,
+      });
+    }
+
+    const data = await cachedFetch("articles:public", 60_000, async () => {
+      const articles = await Article.find({ isActive: { $ne: false } })
+        .select(PUBLIC_ARTICLE_FIELDS)
+        .sort({
+          order: 1,
+          createdAt: -1,
+        })
+        .lean()
+        .maxTimeMS(20000);
+
+      return articles.map(getPublicArticleMetadata);
+    });
 
     return res.json({
       success: true,
-      data: isAdmin
-        ? articles
-        : articles.map(getPublicArticleMetadata),
+      data,
     });
   } catch (error) {
     console.error("Get articles error:", error.message);
@@ -2167,7 +2185,7 @@ export const registerArticleReader = async (req, res) => {
     });
 
     // Save registration in CMS + Google Sheets queue
-    await FormSubmission.create({
+    const readerSubmission = await FormSubmission.create({
       formType: "article-reader",
       sourcePage: String(
         req.body.sourcePage || "article-reader-registration"
@@ -2187,7 +2205,10 @@ export const registerArticleReader = async (req, res) => {
 
     // Generate access cookie only after both saves succeed
     setReaderCookie(res, reader);
-    await syncPendingGoogleSheets();
+    await syncPendingGoogleSheets({
+      formType: "article-reader",
+      recordId: readerSubmission._id,
+    });
 
     return res.status(201).json({
       success: true,
@@ -2295,7 +2316,7 @@ export const submitArticleFeedback = async (req, res) => {
       `${frontendUrl}/publication/articles/${articleSlug}`;
 
     // Save feedback and queue Google Sheets sync
-    await ArticleFeedback.create({
+    const feedbackRecord = await ArticleFeedback.create({
       article: article._id,
       articleTitle: article.title,
       articleSlug,
@@ -2310,7 +2331,10 @@ export const submitArticleFeedback = async (req, res) => {
       },
     });
 
-    await syncPendingGoogleSheets();
+    await syncPendingGoogleSheets({
+      formType: "article-feedback",
+      recordId: feedbackRecord._id,
+    });
 
     return res.status(201).json({
       success: true,
@@ -2394,6 +2418,7 @@ export const createArticle = async (req, res) => {
     }
 
     const article = await Article.create(payload);
+    invalidatePublicCache("articles:");
 
     return res.status(201).json({
       success: true,
@@ -2534,6 +2559,7 @@ export const updateArticle = async (req, res) => {
     Object.assign(article, payload);
 
     await article.save();
+    invalidatePublicCache("articles:");
 
     const newPublicIds =
       collectArticlePublicIds(article);
@@ -2599,6 +2625,7 @@ export const deleteArticle = async (req, res) => {
       collectArticlePublicIds(article);
 
     await article.deleteOne();
+    invalidatePublicCache("articles:");
 
     await Promise.all(
       publicIds.map(deleteCloudinaryImage)

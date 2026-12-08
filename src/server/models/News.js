@@ -278,6 +278,9 @@ const newsSchema = new mongoose.Schema(
   }
 );
 
+newsSchema.index({ isActive: 1, order: 1, createdAt: -1 });
+newsSchema.index({ order: 1, createdAt: -1 });
+
 export const News =
   mongoose.models.News ||
   mongoose.model("News", newsSchema);
