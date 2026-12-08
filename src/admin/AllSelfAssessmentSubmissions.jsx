@@ -330,12 +330,12 @@ function AllSelfAssessmentSubmissions() {
         <div>
           <div className="mb-2 flex items-center gap-2 text-[#E25238]">
             <ClipboardList size={19} />
-            <span className="text-xs font-bold uppercase tracking-[0.15em]">
+            <span className="text-xs font-semibold uppercase tracking-[0.15em]">
               AIA CMS / Submissions
             </span>
           </div>
 
-          <h1 className="text-2xl font-bold text-[#202938]">
+          <h1 className="text-2xl font-semibold text-[#202938]">
             Self-Assessment Submissions
           </h1>
 
@@ -384,7 +384,7 @@ function AllSelfAssessmentSubmissions() {
           <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
             Total Submissions
           </p>
-          <p className="mt-2 text-3xl font-bold text-[#202938]">
+          <p className="mt-2 text-3xl font-semibold text-[#202938]">
             {submissions.length}
           </p>
         </div>
@@ -393,7 +393,7 @@ function AllSelfAssessmentSubmissions() {
           <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
             New Submissions
           </p>
-          <p className="mt-2 text-3xl font-bold text-[#E25238]">
+          <p className="mt-2 text-3xl font-semibold text-[#E25238]">
             {submissions.filter((item) => item.status === "new").length}
           </p>
         </div>
@@ -402,7 +402,7 @@ function AllSelfAssessmentSubmissions() {
           <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
             Contacted
           </p>
-          <p className="mt-2 text-3xl font-bold text-blue-600">
+          <p className="mt-2 text-3xl font-semibold text-blue-600">
             {submissions.filter((item) => item.status === "contacted").length}
           </p>
         </div>
@@ -412,7 +412,7 @@ function AllSelfAssessmentSubmissions() {
       <section className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">
         <div className="flex flex-col justify-between gap-3 border-b border-gray-100 p-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="font-bold text-[#202938]">
+            <h2 className="font-semibold text-[#202938]">
               All Participants
             </h2>
             <p className="mt-1 text-xs text-gray-500">
@@ -457,7 +457,7 @@ function AllSelfAssessmentSubmissions() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[850px] text-left">
               <thead className="bg-gray-50">
-                <tr className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
+                <tr className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
                   <th className="px-5 py-3">Participant</th>
                   <th className="px-5 py-3">Company</th>
                   <th className="px-5 py-3">Function</th>
@@ -557,16 +557,16 @@ function AllSelfAssessmentSubmissions() {
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-6">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-[#E25238]">
+                <p className="text-[10px] font-semibold uppercase tracking-widest text-[#E25238]">
                   AIA / Assessment Record
                 </p>
-                <h2 className="mt-1 text-lg font-black text-slate-800">
+                <h2 className="mt-1 text-lg font-semibold text-slate-800">
                   Submission Details
                 </h2>
                 {selectedSubmission && (
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     <span
-                      className={`inline-flex rounded-full border px-3 py-1 text-xs font-bold capitalize ${getStatusStyle(
+                      className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold capitalize ${getStatusStyle(
                         selectedSubmission.status
                       )}`}
                     >
@@ -603,7 +603,7 @@ function AllSelfAssessmentSubmissions() {
                   <section>
                     <div className="mb-3 flex items-center gap-2">
                       <FileText className="h-4 w-4 text-[#E25238]" />
-                      <h3 className="font-bold text-slate-800">
+                      <h3 className="font-semibold text-slate-800">
                         Submission Metadata
                       </h3>
                     </div>
@@ -638,7 +638,7 @@ function AllSelfAssessmentSubmissions() {
                           Submission Status
                         </p>
                         <span
-                          className={`inline-flex rounded-full border px-3 py-1 text-xs font-bold capitalize ${getStatusStyle(
+                          className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold capitalize ${getStatusStyle(
                             selectedSubmission.status
                           )}`}
                         >
@@ -651,7 +651,7 @@ function AllSelfAssessmentSubmissions() {
                           Google Sheets Sync
                         </p>
                         <span
-                          className={`inline-flex rounded-full px-3 py-1 text-xs font-bold capitalize ${getSyncStatusStyle(
+                          className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold capitalize ${getSyncStatusStyle(
                             selectedSubmission.googleSheetsSync?.status
                           )}`}
                         >
@@ -674,7 +674,7 @@ function AllSelfAssessmentSubmissions() {
                   <section>
                     <div className="mb-3 flex items-center gap-2">
                       <UserRound className="h-4 w-4 text-[#E25238]" />
-                      <h3 className="font-bold text-slate-800">
+                      <h3 className="font-semibold text-slate-800">
                         Participant Information
                       </h3>
                     </div>
@@ -720,7 +720,7 @@ function AllSelfAssessmentSubmissions() {
                             key={field.label}
                             className="min-w-0 rounded-xl border border-slate-200 p-3.5"
                           >
-                            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-400">
+                            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
                               {field.label}
                             </p>
                             <p className="flex items-center gap-2 break-words text-sm font-medium text-slate-700">
@@ -741,7 +741,7 @@ function AllSelfAssessmentSubmissions() {
                   <section>
                     <div className="mb-3 flex items-center gap-2">
                       <ClipboardCheck className="h-4 w-4 text-[#E25238]" />
-                      <h3 className="font-bold text-slate-800">
+                      <h3 className="font-semibold text-slate-800">
                         Manufacturing Self-Assessment Responses
                       </h3>
                       <span className="ml-auto text-xs text-slate-500">
@@ -766,17 +766,17 @@ function AllSelfAssessmentSubmissions() {
                           >
                             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                               <div>
-                                <p className="text-[11px] font-bold uppercase tracking-wider text-[#E25238]">
+                                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#E25238]">
                                   Section{" "}
                                   {response.sectionNumber || index + 1}
                                 </p>
-                                <h4 className="mt-1 font-bold text-slate-800">
+                                <h4 className="mt-1 font-semibold text-slate-800">
                                   {response.sectionTitle ||
                                     `Assessment Section ${index + 1}`}
                                 </h4>
                               </div>
 
-                              <span className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-green-100 bg-green-50 px-3 py-1.5 text-xs font-bold text-green-700">
+                              <span className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-green-100 bg-green-50 px-3 py-1.5 text-xs font-semibold text-green-700">
                                 <CheckCircle2 size={14} />
                                 Answer Submitted
                               </span>
@@ -792,7 +792,7 @@ function AllSelfAssessmentSubmissions() {
                             </div>
 
                             <div className="mt-3 rounded-lg border border-[#E25238]/10 bg-[#E25238]/5 p-3">
-                              <p className="mb-1 text-xs font-bold text-[#C7432B]">
+                              <p className="mb-1 text-xs font-semibold text-[#C7432B]">
                                 Selected Answer
                               </p>
                               <p className="text-sm font-semibold text-slate-800">
@@ -809,14 +809,14 @@ function AllSelfAssessmentSubmissions() {
                   <section>
                     <div className="mb-3 flex items-center gap-2">
                       <Video className="h-4 w-4 text-[#E25238]" />
-                      <h3 className="font-bold text-slate-800">
+                      <h3 className="font-semibold text-slate-800">
                         Source Video
                       </h3>
                     </div>
 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div className="rounded-xl border border-slate-200 p-3.5">
-                        <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-400">
+                        <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
                           Video Title
                         </p>
                         <p className="text-sm font-semibold text-slate-700">
@@ -825,7 +825,7 @@ function AllSelfAssessmentSubmissions() {
                       </div>
 
                       <div className="rounded-xl border border-slate-200 p-3.5">
-                        <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-400">
+                        <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
                           Video ID
                         </p>
                         <p className="break-all text-sm font-medium text-slate-700">
@@ -875,14 +875,13 @@ function AllSelfAssessmentSubmissions() {
                             item.value
                           )
                         }
-                        className={`rounded-xl border px-3 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-40 ${
-                          selectedSubmission.status === item.value
-                            ? "border-slate-200 bg-slate-200 text-slate-500"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-[#E25238] hover:text-[#E25238]"
-                        }`}
+                        className={`rounded-xl border px-3 py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-40 ${selectedSubmission.status === item.value
+                          ? "border-slate-200 bg-slate-200 text-slate-500"
+                          : "border-slate-200 bg-white text-slate-700 hover:border-[#E25238] hover:text-[#E25238]"
+                          }`}
                       >
                         {actionLoading &&
-                        selectedSubmission.status !== item.value
+                          selectedSubmission.status !== item.value
                           ? item.label
                           : item.label}
                       </button>

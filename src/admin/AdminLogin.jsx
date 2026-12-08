@@ -52,7 +52,7 @@ export default function AdminLogin() {
               <ShieldCheck className="w-9 h-9 text-white" />
             </div>
 
-            <h1 className="text-2xl font-black text-white mt-5">
+            <h1 className="text-2xl font-semibold text-white mt-5">
               AIA Command CMS
             </h1>
 
@@ -63,7 +63,7 @@ export default function AdminLogin() {
 
           <form onSubmit={handleSubmit} className="p-7 sm:p-9">
             <div className="mb-7">
-              <h2 className="text-xl font-bold text-[#172B40]">
+              <h2 className="text-xl font-semibold text-[#172B40]">
                 Admin Login
               </h2>
               <p className="text-sm text-gray-500 mt-1">
@@ -133,7 +133,7 @@ export default function AdminLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-12 rounded-xl bg-[#E25238] hover:bg-[#c9432d] disabled:opacity-60 text-white font-bold flex items-center justify-center gap-2 transition"
+              className="w-full h-12 rounded-xl bg-[#E25238] hover:bg-[#c9432d] disabled:opacity-60 text-white font-semibold flex items-center justify-center gap-2 transition"
             >
               {loading ? (
                 <>

@@ -29,7 +29,7 @@ export default function ThankYouModal({ onClose }) {
 
         <h2
           id="membership-success-title"
-          className="mt-5 text-xl font-bold text-[#263247] sm:text-2xl"
+          className="mt-5 text-xl font-semibold text-[#263247] sm:text-2xl"
         >
           Thank You for Applying to AIA!
         </h2>

@@ -10,7 +10,7 @@ export default function AddAboutContent({ onContentAdded, onNavigate }) {
   const [stat1, setStat1] = useState('250+')
   const [stat2, setStat2] = useState('90%')
   const [stat3, setStat3] = useState('17+')
-  
+
   const [selectedFile, setSelectedFile] = useState(null)
   const [previewUrl, setPreviewUrl] = useState('')
   const [loading, setLoading] = useState(false)
@@ -96,26 +96,26 @@ export default function AddAboutContent({ onContentAdded, onNavigate }) {
 
   return (
     <div className="w-full text-left space-y-6">
-      
+
       {/* Title */}
       <div className="text-center pb-2">
-        <h2 className="text-2xl sm:text-3xl font-black text-[#1E293B] tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-semibold text-[#1E293B] tracking-tight">
           Add About Content
         </h2>
       </div>
 
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
         <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* Left Column: Image Upload Box */}
           <div className="lg:col-span-5 space-y-4">
-            
+
             {/* Box Header */}
             <div className="bg-[#F4F8FF] px-4 py-3 rounded-xl border border-gray-100 flex items-center gap-2.5">
               <div className="w-7 h-7 rounded-lg bg-[#E0EDFF] text-[#2563EB] flex items-center justify-center shrink-0 shadow-xs">
                 <ImageIcon className="w-4 h-4" />
               </div>
-              <h3 className="text-xs sm:text-sm font-bold text-[#1E293B]">
+              <h3 className="text-xs sm:text-sm font-semibold text-[#1E293B]">
                 Upload About Content Images (Max 1)
               </h3>
             </div>
@@ -179,10 +179,10 @@ export default function AddAboutContent({ onContentAdded, onNavigate }) {
 
           {/* Right Column: Title, Description, Stats & Submit Button */}
           <div className="lg:col-span-7 space-y-5">
-            
+
             {/* Title */}
             <div>
-              <label className="block text-xs font-bold text-gray-800 mb-1.5">
+              <label className="block text-xs font-semibold text-gray-800 mb-1.5">
                 Title
               </label>
               <input
@@ -197,7 +197,7 @@ export default function AddAboutContent({ onContentAdded, onNavigate }) {
 
             {/* Description */}
             <div>
-              <label className="block text-xs font-bold text-gray-800 mb-1.5">
+              <label className="block text-xs font-semibold text-gray-800 mb-1.5">
                 Description
               </label>
               <textarea
@@ -213,7 +213,7 @@ export default function AddAboutContent({ onContentAdded, onNavigate }) {
             {/* 3 Metrics Row */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1 truncate">
+                <label className="block text-xs font-semibold text-gray-700 mb-1 truncate">
                   Number of Members
                 </label>
                 <input
@@ -225,7 +225,7 @@ export default function AddAboutContent({ onContentAdded, onNavigate }) {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1 truncate">
+                <label className="block text-xs font-semibold text-gray-700 mb-1 truncate">
                   Adoption Rate %
                 </label>
                 <input
@@ -237,7 +237,7 @@ export default function AddAboutContent({ onContentAdded, onNavigate }) {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1 truncate">
+                <label className="block text-xs font-semibold text-gray-700 mb-1 truncate">
                   Years of Excellence
                 </label>
                 <input
@@ -269,7 +269,7 @@ export default function AddAboutContent({ onContentAdded, onNavigate }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto px-10 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-sm shadow-md transition disabled:opacity-50 active:scale-95"
+                className="w-full sm:w-auto px-10 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm shadow-md transition disabled:opacity-50 active:scale-95"
               >
                 {loading ? (
                   <span className="flex items-center gap-2">

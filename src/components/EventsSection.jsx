@@ -60,7 +60,7 @@ const EventCard = ({ event }) => {
         )}
 
         {event.date && (
-          <span className="absolute bottom-3 right-3 rounded-md bg-[#E87568] px-3 py-2 text-[10px] font-bold text-white">
+          <span className="absolute bottom-3 right-3 rounded-md bg-[#E87568] px-3 py-2 text-[10px] font-semibold text-white">
             {event.date}
           </span>
         )}
@@ -74,7 +74,7 @@ const EventCard = ({ event }) => {
           {normalizeCategory(event.category)}
         </span>
 
-        <h3 className="mb-3 line-clamp-2 text-base font-bold leading-snug text-[#202B3D] sm:text-lg">
+        <h3 className="mb-3 line-clamp-2 text-base font-semibold leading-snug text-[#202B3D] sm:text-lg">
           {event.title}
         </h3>
 
@@ -292,11 +292,10 @@ export default function EventsSection() {
                 key={category}
                 type="button"
                 onClick={() => changeCategory(category)}
-                className={`shrink-0 rounded-md border border-dashed px-3 py-2 text-[11px] font-semibold transition-all duration-300 sm:text-xs ${
-                  activeCategory === category
+                className={`shrink-0 rounded-md border border-dashed px-3 py-2 text-[11px] font-semibold transition-all duration-300 sm:text-xs ${activeCategory === category
                     ? "border-[#E87568] bg-[#E87568] text-white"
                     : "border-[#E87568]/50 bg-white text-[#263244] hover:bg-[#FFF2EF]"
-                }`}
+                  }`}
               >
                 {category}
               </button>
@@ -375,7 +374,7 @@ export default function EventsSection() {
           <div className="mt-5 flex items-center justify-between">
 
             <div className="flex items-center gap-1 text-sm text-[#263244]">
-              <span className="font-bold">
+              <span className="font-semibold">
                 {pageNumber(displayedCurrent)}
               </span>
 

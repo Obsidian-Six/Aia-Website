@@ -79,7 +79,7 @@
 
 //   return (
 //     <section id="ecosystem" className="py-24 bg-white font-sans relative overflow-hidden text-left">
-      
+
 //       {/* Background Micro-Grid Texture */}
 //       <div 
 //         className="absolute inset-0 opacity-40 pointer-events-none bg-repeat bg-[length:360px_360px]"
@@ -90,10 +90,10 @@
 //       <div className="absolute -bottom-10 -left-10 w-[450px] h-[450px] bg-[#FDF0EE]/60 rounded-full blur-3xl pointer-events-none"></div>
 
 //       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        
+
 //         {/* Header with Centered Heading and Far-Right Carousel Arrows */}
 //         <div className="relative flex items-center justify-center mb-16">
-//           <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-[#1F2937] tracking-tight text-center">
+//           <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-[#1F2937] tracking-tight text-center">
 //             Automation Ecosystem
 //           </h2>
 
@@ -186,7 +186,7 @@ export default function AutomationEcosystem({
 
         {/* Dynamic Heading */}
         {title && (
-          <h2 className="mb-5 text-4xl font-black tracking-tight text-[#1F2937] sm:mb-5 sm:text-5xl lg:text-[56px]">
+          <h2 className="mb-5 text-4xl font-semibold tracking-tight text-[#1F2937] sm:mb-5 sm:text-5xl lg:text-[56px]">
             {title}
           </h2>
         )}
@@ -203,11 +203,10 @@ export default function AutomationEcosystem({
           {items.map((item, index) => (
             <div
               key={item.id || index}
-              className={`overflow-hidden rounded-2xl shadow-sm transition-transform duration-300 hover:scale-105 hover:shadow-xl ${
-                staggered && index % 4 >= 1 && index % 4 <= 2
+              className={`overflow-hidden rounded-2xl shadow-sm transition-transform duration-300 hover:scale-105 hover:shadow-xl ${staggered && index % 4 >= 1 && index % 4 <= 2
                   ? ""
                   : ""
-              }`}
+                }`}
             >
               <OptimizedImage
                 src={item.image}

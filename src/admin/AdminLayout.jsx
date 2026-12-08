@@ -223,9 +223,9 @@
 //               </div>
 //               {!sidebarCollapsed && (
 //                 <div className="truncate">
-//                   <h1 className="text-sm font-black text-white tracking-tight leading-tight flex items-center gap-1.5">
+//                   <h1 className="text-sm font-semibold text-white tracking-tight leading-tight flex items-center gap-1.5">
 //                     <span className="text-black">AIA Command</span>
-//                     <span className="text-[10px] bg-red-500/20 text-[#FF6B55] px-1.5 py-0.5 rounded font-bold border border-red-500/30">
+//                     <span className="text-[10px] bg-red-500/20 text-[#FF6B55] px-1.5 py-0.5 rounded font-semibold border border-red-500/30">
 //                       CMS
 //                     </span>
 //                   </h1>
@@ -329,7 +329,7 @@
 //                     onClick={() => handleNavigate("add-banner")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-banner"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -340,7 +340,7 @@
 //                     onClick={() => handleNavigate("all-banners")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-banners"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -351,7 +351,7 @@
 //                     onClick={() => handleNavigate("add-service")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-service"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -362,7 +362,7 @@
 //                     onClick={() => handleNavigate("all-services")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-services"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -374,7 +374,7 @@
 //                     onClick={() => handleNavigate("add-what-aia")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-what-aia"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -385,7 +385,7 @@
 //                     onClick={() => handleNavigate("all-what-aia")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-what-aia"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -396,7 +396,7 @@
 //                     onClick={() => handleNavigate("slider-cms")}
 //                     className={`w-full rounded-lg px-2.5 py-1.5 text-left text-xs transition ${
 //                       currentTab === "slider-cms"
-//                         ? "bg-white/10 font-bold text-[#FF6B55]"
+//                         ? "bg-white/10 font-semibold text-[#FF6B55]"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -414,7 +414,7 @@
 //                     onClick={() => handleNavigate("home-features-cms")}
 //                     className={`w-full rounded-lg px-3 py-2 text-left text-xs transition ${
 //                       currentTab === "home-features-cms"
-//                         ? "bg-white/10 font-bold text-[#FF6B55]"
+//                         ? "bg-white/10 font-semibold text-[#FF6B55]"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -425,7 +425,7 @@
 //                     onClick={() => handleNavigate("iafsm-features-cms")}
 //                     className={`w-full rounded-lg px-3 py-2 text-left text-xs transition ${
 //                       currentTab === "iafsm-features-cms"
-//                         ? "bg-white/10 font-bold text-[#FF6B55]"
+//                         ? "bg-white/10 font-semibold text-[#FF6B55]"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -458,7 +458,7 @@
 //               </button>
 
 //                <div className="pt-1.5 pb-1 border-t border-white/10">
-//                     <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+//                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
 //                       Aims & Objectives
 //                     </span>
 //                   </div>
@@ -467,7 +467,7 @@
 //                 <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
 //                   <button
 //                     onClick={() => handleNavigate("add-member")}
-//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-member" ? "text-[#FF6B55] font-bold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
+//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-member" ? "text-[#FF6B55] font-semibold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
 //                   >
 //                     Add Member
 //                   </button>
@@ -477,7 +477,7 @@
 //                 <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
 //                   <button
 //                     onClick={() => handleNavigate("membership-slider-cms")}
-//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "membership-slider-cms" ? "text-[#FF6B55] font-bold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
+//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "membership-slider-cms" ? "text-[#FF6B55] font-semibold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
 //                   >
 //                     Slider CMS
 //                   </button>
@@ -487,7 +487,7 @@
 //                 <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
 //                   <button
 //                     onClick={() => handleNavigate("membership-why-join-cms")}
-//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "membership-why-join-cms" ? "text-[#FF6B55] font-bold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
+//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "membership-why-join-cms" ? "text-[#FF6B55] font-semibold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
 //                   >
 //                     Why Join CMS
 //                   </button>
@@ -524,7 +524,7 @@
 //                     onClick={() =>
 //                       handleNavigate("industry-insight-slider-cms")
 //                     }
-//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "industry-insight-slider-cms" ? "text-[#FF6B55] font-bold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
+//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "industry-insight-slider-cms" ? "text-[#FF6B55] font-semibold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
 //                   >
 //                     Slider CMS
 //                   </button>
@@ -534,7 +534,7 @@
 //                 <button
 //                   type="button"
 //                   onClick={() => handleNavigate("sticky-stack-industry-cms")}
-//                   className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "sticky-stack-industry-cms" ? "text-[#FF6B55] font-bold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
+//                   className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "sticky-stack-industry-cms" ? "text-[#FF6B55] font-semibold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
 //                 >
 //                   <span>Industry Insight Sticky Stack CMS</span>
 //                 </button>
@@ -566,7 +566,7 @@
 //                 <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
 //                   <button
 //                     onClick={() => handleNavigate("talent-connect-slider-cms")}
-//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "talent-connect-slider-cms" ? "text-[#FF6B55] font-bold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
+//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "talent-connect-slider-cms" ? "text-[#FF6B55] font-semibold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
 //                   >
 //                     Slider CMS
 //                   </button>
@@ -611,7 +611,7 @@
 //                     onClick={() => handleNavigate("about-aia-slider-cms")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "about-aia-slider-cms"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -621,7 +621,7 @@
 //                     onClick={() => handleNavigate("about-aia-slider-2-cms")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "about-aia-slider-2-cms"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -631,7 +631,7 @@
 //                     onClick={() => handleNavigate("add-about")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-about"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -643,7 +643,7 @@
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-about" ||
 //                       currentTab === "all-about-aia"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -654,7 +654,7 @@
 //                     onClick={() => handleNavigate("add-roadmap")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-roadmap"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -665,7 +665,7 @@
 //                     onClick={() => handleNavigate("all-roadmap")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-roadmap"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -674,7 +674,7 @@
 
 //                   <button
 //                     onClick={() => handleNavigate("about-aia-why-join-cms")}
-//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "membership-slider-cms" ? "text-[#FF6B55] font-bold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
+//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "membership-slider-cms" ? "text-[#FF6B55] font-semibold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
 //                   >
 //                     Why Join CMS
 //                   </button>
@@ -682,13 +682,13 @@
 //                   <button
 //                     type="button"
 //                     onClick={() => handleNavigate("sticky-stack-about-cms")}
-//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "sticky-stack-about-cms" ? "text-[#FF6B55] font-bold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
+//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "sticky-stack-about-cms" ? "text-[#FF6B55] font-semibold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
 //                   >
 //                     <span>About Sticky Stack CMS</span>
 //                   </button>
 
 //                   <div className="pt-1.5 pb-1 border-t border-white/10">
-//                     <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+//                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
 //                       Aims & Objectives
 //                     </span>
 //                   </div>
@@ -704,7 +704,7 @@
 //                   </button>
 
 //                   <div className="pt-1.5 pb-1 border-t border-white/10">
-//                     <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+//                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
 //                       Council Leadership
 //                     </span>
 //                   </div>
@@ -713,7 +713,7 @@
 //                     onClick={() => handleNavigate("add-council")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-council"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -724,7 +724,7 @@
 //                     onClick={() => handleNavigate("all-council")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-council"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -732,7 +732,7 @@
 //                   </button>
 
 //                   <div className="pt-1.5 pb-1 border-t border-white/10">
-//                     <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+//                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
 //                       Past Leadership
 //                     </span>
 //                   </div>
@@ -741,7 +741,7 @@
 //                     onClick={() => handleNavigate("add-past-president")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-past-president"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -752,7 +752,7 @@
 //                     onClick={() => handleNavigate("all-past-presidents")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-past-presidents"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -790,7 +790,7 @@
 //                     onClick={() => handleNavigate("add-event")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-event"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -801,7 +801,7 @@
 //                     onClick={() => handleNavigate("all-events")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-events"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -839,7 +839,7 @@
 //                     onClick={() => handleNavigate("add-initiative")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-initiative"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -850,7 +850,7 @@
 //                     onClick={() => handleNavigate("all-initiatives")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-initiatives"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -894,7 +894,7 @@
 //                     onClick={() => handleNavigate("add-campus-event")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-campus-event"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -906,7 +906,7 @@
 //                     onClick={() => handleNavigate("all-campus-events")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-campus-events"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -914,7 +914,7 @@
 //                   </button>
 
 //                   <div className="pt-1.5 pb-1 border-t border-white/10">
-//                     <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+//                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
 //                       Pillar Footprints
 //                     </span>
 //                   </div>
@@ -924,7 +924,7 @@
 //                     onClick={() => handleNavigate("add-pillar-footprint")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-pillar-footprint"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -936,7 +936,7 @@
 //                     onClick={() => handleNavigate("all-pillar-footprints")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-pillar-footprints"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -975,7 +975,7 @@
 //                     onClick={() => handleNavigate("add-publication")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-publication"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -987,7 +987,7 @@
 //                     onClick={() => handleNavigate("all-publications")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-publications"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -996,7 +996,7 @@
 
 //                   {/* Articles CMS */}
 //                   <div className="pt-2 mt-2 border-t border-white/10">
-//                     <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+//                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
 //                       Articles CMS
 //                     </span>
 //                   </div>
@@ -1005,7 +1005,7 @@
 //                     onClick={() => handleNavigate("add-article")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-article"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -1016,7 +1016,7 @@
 //                     onClick={() => handleNavigate("all-articles")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-articles"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -1025,7 +1025,7 @@
 
 //                   {/* News CMS */}
 //                   <div className="pt-2 mt-2 border-t border-white/10">
-//                     <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+//                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
 //                       News CMS
 //                     </span>
 //                   </div>
@@ -1034,7 +1034,7 @@
 //                     onClick={() => handleNavigate("add-news")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-news"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -1045,7 +1045,7 @@
 //                     onClick={() => handleNavigate("all-news")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-news"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -1061,7 +1061,7 @@
 //         <div className="p-4 border-t border-white/10">
 //           <button
 //             onClick={handleViewWebsite}
-//             className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-white bg-white/10 hover:bg-[#E25238] transition shadow-sm"
+//             className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-[#E25238] transition shadow-sm"
 //           >
 //             <Globe className="w-4 h-4 text-white shrink-0" />
 //             {!sidebarCollapsed && <span>View Live Website</span>}
@@ -1087,10 +1087,10 @@
 //               )}
 //             </button>
 //             <div className="flex items-center gap-2">
-//               <h1 className="text-base sm:text-lg font-black text-[#1E293B] tracking-tight">
+//               <h1 className="text-base sm:text-lg font-semibold text-[#1E293B] tracking-tight">
 //                 Admin Dashboard
 //               </h1>
-//               <span className="text-[11px] font-bold bg-green-100 text-green-700 px-2.5 py-0.5 rounded-full border border-green-200">
+//               <span className="text-[11px] font-semibold bg-green-100 text-green-700 px-2.5 py-0.5 rounded-full border border-green-200">
 //                 MongoDB Live
 //               </span>
 //             </div>
@@ -1099,7 +1099,7 @@
 //           <div className="flex items-center gap-4">
 //             <button
 //               onClick={handleViewWebsite}
-//               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition"
+//               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition"
 //             >
 //               <Globe className="w-3.5 h-3.5 text-[#E25238]" />
 //               <span className="hidden sm:inline">View Public Site</span>
@@ -1595,9 +1595,9 @@
 //               </div>
 //               {!sidebarCollapsed && (
 //                 <div className="truncate">
-//                   <h1 className="text-sm font-black text-white tracking-tight leading-tight flex items-center gap-1.5">
+//                   <h1 className="text-sm font-semibold text-white tracking-tight leading-tight flex items-center gap-1.5">
 //                     <span className="text-black">AIA Command</span>
-//                     <span className="text-[10px] bg-red-500/20 text-[#FF6B55] px-1.5 py-0.5 rounded font-bold border border-red-500/30">
+//                     <span className="text-[10px] bg-red-500/20 text-[#FF6B55] px-1.5 py-0.5 rounded font-semibold border border-red-500/30">
 //                       CMS
 //                     </span>
 //                   </h1>
@@ -1701,7 +1701,7 @@
 //                     onClick={() => handleNavigate("add-banner")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-banner"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -1712,7 +1712,7 @@
 //                     onClick={() => handleNavigate("all-banners")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-banners"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -1723,7 +1723,7 @@
 //                     onClick={() => handleNavigate("add-service")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-service"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -1734,7 +1734,7 @@
 //                     onClick={() => handleNavigate("all-services")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-services"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -1746,7 +1746,7 @@
 //                     onClick={() => handleNavigate("add-what-aia")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-what-aia"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -1757,7 +1757,7 @@
 //                     onClick={() => handleNavigate("all-what-aia")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-what-aia"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -1768,7 +1768,7 @@
 //                     onClick={() => handleNavigate("slider-cms")}
 //                     className={`w-full rounded-lg px-2.5 py-1.5 text-left text-xs transition ${
 //                       currentTab === "slider-cms"
-//                         ? "bg-white/10 font-bold text-[#FF6B55]"
+//                         ? "bg-white/10 font-semibold text-[#FF6B55]"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -1786,7 +1786,7 @@
 //                     onClick={() => handleNavigate("home-features-cms")}
 //                     className={`w-full rounded-lg px-3 py-2 text-left text-xs transition ${
 //                       currentTab === "home-features-cms"
-//                         ? "bg-white/10 font-bold text-[#FF6B55]"
+//                         ? "bg-white/10 font-semibold text-[#FF6B55]"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -1797,7 +1797,7 @@
 //                     onClick={() => handleNavigate("iafsm-features-cms")}
 //                     className={`w-full rounded-lg px-3 py-2 text-left text-xs transition ${
 //                       currentTab === "iafsm-features-cms"
-//                         ? "bg-white/10 font-bold text-[#FF6B55]"
+//                         ? "bg-white/10 font-semibold text-[#FF6B55]"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -1845,7 +1845,7 @@
 //                       }
 //                       className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                         ["add-member", "all-members"].includes(currentTab)
-//                           ? "text-[#FF6B55] font-bold bg-white/10"
+//                           ? "text-[#FF6B55] font-semibold bg-white/10"
 //                           : "text-gray-400 hover:text-[#FF6B55]"
 //                       }`}
 //                     >
@@ -1863,7 +1863,7 @@
 //                           onClick={() => handleNavigate("add-member")}
 //                           className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                             currentTab === "add-member"
-//                               ? "text-[#FF6B55] font-bold bg-white/10"
+//                               ? "text-[#FF6B55] font-semibold bg-white/10"
 //                               : "text-gray-400 hover:text-[#FF6B55]"
 //                           }`}
 //                         >
@@ -1874,7 +1874,7 @@
 //                           onClick={() => handleNavigate("all-members")}
 //                           className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                             currentTab === "all-members"
-//                               ? "text-[#FF6B55] font-bold bg-white/10"
+//                               ? "text-[#FF6B55] font-semibold bg-white/10"
 //                               : "text-gray-400 hover:text-[#FF6B55]"
 //                           }`}
 //                         >
@@ -1889,7 +1889,7 @@
 //                     onClick={() => handleNavigate("membership-slider-cms")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "membership-slider-cms"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -1900,7 +1900,7 @@
 //                     onClick={() => handleNavigate("membership-why-join-cms")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "membership-why-join-cms"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -1939,7 +1939,7 @@
 //                     onClick={() =>
 //                       handleNavigate("industry-insight-slider-cms")
 //                     }
-//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "industry-insight-slider-cms" ? "text-[#FF6B55] font-bold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
+//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "industry-insight-slider-cms" ? "text-[#FF6B55] font-semibold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
 //                   >
 //                     Slider CMS
 //                   </button>
@@ -1949,14 +1949,14 @@
 //                 <button
 //                   type="button"
 //                   onClick={() => handleNavigate("sticky-stack-industry-cms")}
-//                   className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "sticky-stack-industry-cms" ? "text-[#FF6B55] font-bold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
+//                   className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "sticky-stack-industry-cms" ? "text-[#FF6B55] font-semibold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
 //                 >
 //                   <span>Industry Insight Sticky Stack CMS</span>
 //                 </button>
 //               )}
 //               {/* Conversations CMS */}
 // <div className="pt-2 mt-2 border-t border-white/10">
-//   <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+//   <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
 //     Conversations CMS
 //   </span>
 // </div>
@@ -1965,7 +1965,7 @@
 //   onClick={() => handleNavigate("add-conversation")}
 //   className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //     currentTab === "add-conversation"
-//       ? "text-[#FF6B55] font-bold bg-white/10"
+//       ? "text-[#FF6B55] font-semibold bg-white/10"
 //       : "text-gray-400 hover:text-[#FF6B55]"
 //   }`}
 // >
@@ -1979,7 +1979,7 @@
 //   onClick={() => handleNavigate("all-conversations")}
 //   className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //     currentTab === "all-conversations"
-//       ? "text-[#FF6B55] font-bold bg-white/10"
+//       ? "text-[#FF6B55] font-semibold bg-white/10"
 //       : "text-gray-400 hover:text-[#FF6B55]"
 //   }`}
 // >
@@ -2012,7 +2012,7 @@
 //                 <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
 //                   <button
 //                     onClick={() => handleNavigate("talent-connect-slider-cms")}
-//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "talent-connect-slider-cms" ? "text-[#FF6B55] font-bold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
+//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "talent-connect-slider-cms" ? "text-[#FF6B55] font-semibold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
 //                   >
 //                     Slider CMS
 //                   </button>
@@ -2057,7 +2057,7 @@
 //                     onClick={() => handleNavigate("about-aia-slider-cms")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "about-aia-slider-cms"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2067,7 +2067,7 @@
 //                     onClick={() => handleNavigate("about-aia-slider-2-cms")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "about-aia-slider-2-cms"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2077,7 +2077,7 @@
 //                     onClick={() => handleNavigate("add-about")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-about"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2089,7 +2089,7 @@
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-about" ||
 //                       currentTab === "all-about-aia"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2100,7 +2100,7 @@
 //                     onClick={() => handleNavigate("add-roadmap")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-roadmap"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2111,7 +2111,7 @@
 //                     onClick={() => handleNavigate("all-roadmap")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-roadmap"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2120,7 +2120,7 @@
 
 //                   <button
 //                     onClick={() => handleNavigate("about-aia-why-join-cms")}
-//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "membership-slider-cms" ? "text-[#FF6B55] font-bold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
+//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "membership-slider-cms" ? "text-[#FF6B55] font-semibold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
 //                   >
 //                     Why Join CMS
 //                   </button>
@@ -2128,13 +2128,13 @@
 //                   <button
 //                     type="button"
 //                     onClick={() => handleNavigate("sticky-stack-about-cms")}
-//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "sticky-stack-about-cms" ? "text-[#FF6B55] font-bold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
+//                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "sticky-stack-about-cms" ? "text-[#FF6B55] font-semibold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
 //                   >
 //                     <span>About Sticky Stack CMS</span>
 //                   </button>
 
 //                   {/* <div className="pt-1.5 pb-1 border-t border-white/10">
-//                     <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+//                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
 //                       Aims & Objectives
 //                     </span>
 //                   </div>
@@ -2150,7 +2150,7 @@
 //                   </button> */}
 
 //                   <div className="pt-1.5 pb-1 border-t border-white/10">
-//                     <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+//                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
 //                       Council Leadership
 //                     </span>
 //                   </div>
@@ -2159,7 +2159,7 @@
 //                     onClick={() => handleNavigate("add-council")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-council"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2170,7 +2170,7 @@
 //                     onClick={() => handleNavigate("all-council")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-council"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2178,7 +2178,7 @@
 //                   </button>
 
 //                   <div className="pt-1.5 pb-1 border-t border-white/10">
-//                     <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+//                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
 //                       Past Leadership
 //                     </span>
 //                   </div>
@@ -2187,7 +2187,7 @@
 //                     onClick={() => handleNavigate("add-past-president")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-past-president"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2198,7 +2198,7 @@
 //                     onClick={() => handleNavigate("all-past-presidents")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-past-presidents"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2236,7 +2236,7 @@
 //                     onClick={() => handleNavigate("add-event")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-event"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2247,7 +2247,7 @@
 //                     onClick={() => handleNavigate("all-events")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-events"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2285,7 +2285,7 @@
 //                     onClick={() => handleNavigate("add-initiative")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-initiative"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2296,7 +2296,7 @@
 //                     onClick={() => handleNavigate("all-initiatives")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-initiatives"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2340,7 +2340,7 @@
 //                     onClick={() => handleNavigate("add-campus-event")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-campus-event"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2352,7 +2352,7 @@
 //                     onClick={() => handleNavigate("all-campus-events")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-campus-events"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2360,7 +2360,7 @@
 //                   </button>
 
 //                   <div className="pt-1.5 pb-1 border-t border-white/10">
-//                     <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+//                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
 //                       Pillar Footprints
 //                     </span>
 //                   </div>
@@ -2370,7 +2370,7 @@
 //                     onClick={() => handleNavigate("add-pillar-footprint")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-pillar-footprint"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2382,7 +2382,7 @@
 //                     onClick={() => handleNavigate("all-pillar-footprints")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-pillar-footprints"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2421,7 +2421,7 @@
 //                     onClick={() => handleNavigate("add-publication")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-publication"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2433,7 +2433,7 @@
 //                     onClick={() => handleNavigate("all-publications")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-publications"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2444,7 +2444,7 @@
 //   onClick={() => handleNavigate("all-entries")}
 //   className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //     currentTab === "all-entries"
-//       ? "text-[#FF6B55] font-bold bg-white/10"
+//       ? "text-[#FF6B55] font-semibold bg-white/10"
 //       : "text-gray-400 hover:text-[#FF6B55]"
 //   }`}
 // >
@@ -2453,7 +2453,7 @@
 
 //                   {/* Articles CMS */}
 //                   <div className="pt-2 mt-2 border-t border-white/10">
-//                     <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+//                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
 //                       Articles CMS
 //                     </span>
 //                   </div>
@@ -2462,7 +2462,7 @@
 //                     onClick={() => handleNavigate("add-article")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-article"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2473,7 +2473,7 @@
 //                     onClick={() => handleNavigate("all-articles")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-articles"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2482,7 +2482,7 @@
 
 //                   {/* News CMS */}
 //                   <div className="pt-2 mt-2 border-t border-white/10">
-//                     <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+//                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
 //                       News CMS
 //                     </span>
 //                   </div>
@@ -2491,7 +2491,7 @@
 //                     onClick={() => handleNavigate("add-news")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "add-news"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2502,7 +2502,7 @@
 //                     onClick={() => handleNavigate("all-news")}
 //                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
 //                       currentTab === "all-news"
-//                         ? "text-[#FF6B55] font-bold bg-white/10"
+//                         ? "text-[#FF6B55] font-semibold bg-white/10"
 //                         : "text-gray-400 hover:text-[#FF6B55]"
 //                     }`}
 //                   >
@@ -2518,7 +2518,7 @@
 //         <div className="p-4 border-t border-white/10">
 //           <button
 //             onClick={handleViewWebsite}
-//             className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-white bg-white/10 hover:bg-[#E25238] transition shadow-sm"
+//             className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-[#E25238] transition shadow-sm"
 //           >
 //             <Globe className="w-4 h-4 text-white shrink-0" />
 //             {!sidebarCollapsed && <span>View Live Website</span>}
@@ -2544,10 +2544,10 @@
 //               )}
 //             </button>
 //             <div className="flex items-center gap-2">
-//               <h1 className="text-base sm:text-lg font-black text-[#1E293B] tracking-tight">
+//               <h1 className="text-base sm:text-lg font-semibold text-[#1E293B] tracking-tight">
 //                 Admin Dashboard
 //               </h1>
-//               <span className="text-[11px] font-bold bg-green-100 text-green-700 px-2.5 py-0.5 rounded-full border border-green-200">
+//               <span className="text-[11px] font-semibold bg-green-100 text-green-700 px-2.5 py-0.5 rounded-full border border-green-200">
 //                 MongoDB Live
 //               </span>
 //             </div>
@@ -2556,7 +2556,7 @@
 //           <div className="flex items-center gap-4">
 //             <button
 //               onClick={handleViewWebsite}
-//               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition"
+//               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition"
 //             >
 //               <Globe className="w-3.5 h-3.5 text-[#E25238]" />
 //               <span className="hidden sm:inline">View Public Site</span>
@@ -2969,8 +2969,8 @@ export default function AdminLayout({ onExitAdmin }) {
         "home-features-cms",
         "iafsm-features-cms",
         "home-why-join-cms",
-         "manage-self-assessment",
-    "all-self-assessment-submissions",
+        "manage-self-assessment",
+        "all-self-assessment-submissions",
       ].includes(urlTab)
     ) {
       setHomeMenuOpen(true);
@@ -3107,8 +3107,8 @@ export default function AdminLayout({ onExitAdmin }) {
         "home-features-cms",
         "iafsm-features-cms",
         "home-why-join-cms",
-         "manage-self-assessment",
-    "all-self-assessment-submissions",
+        "manage-self-assessment",
+        "all-self-assessment-submissions",
       ].includes(tab)
     ) {
       setHomeMenuOpen(true);
@@ -3231,11 +3231,10 @@ export default function AdminLayout({ onExitAdmin }) {
       ========================================== */}
 
       <aside
-        className={`bg-[#F8FAFC] text-white border-r border-white/10 transition-all duration-300 z-40 flex flex-col justify-between ${sidebarWidthClass} fixed top-0 bottom-0 left-0 ${
-          mobileSidebarOpen
-            ? "translate-x-0"
-            : "-translate-x-full md:translate-x-0"
-        }`}
+        className={`bg-[#F8FAFC] text-white border-r border-white/10 transition-all duration-300 z-40 flex flex-col justify-between ${sidebarWidthClass} fixed top-0 bottom-0 left-0 ${mobileSidebarOpen
+          ? "translate-x-0"
+          : "-translate-x-full md:translate-x-0"
+          }`}
       >
         <div className="p-4 space-y-6 overflow-y-auto max-h-[calc(100vh-80px)]">
           {/* Brand Header */}
@@ -3247,9 +3246,9 @@ export default function AdminLayout({ onExitAdmin }) {
 
               {!sidebarCollapsed && (
                 <div className="truncate">
-                  <h1 className="text-sm font-black text-white tracking-tight leading-tight flex items-center gap-1.5">
+                  <h1 className="text-sm font-semibold text-white tracking-tight leading-tight flex items-center gap-1.5">
                     <span className="text-black">AIA Command</span>
-                    <span className="text-[10px] bg-red-500/20 text-[#FF6B55] px-1.5 py-0.5 rounded font-bold border border-red-500/30">
+                    <span className="text-[10px] bg-red-500/20 text-[#FF6B55] px-1.5 py-0.5 rounded font-semibold border border-red-500/30">
                       CMS
                     </span>
                   </h1>
@@ -3286,11 +3285,10 @@ export default function AdminLayout({ onExitAdmin }) {
             {/* Dashboard */}
             <button
               onClick={() => handleNavigate("dashboard")}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
-                currentTab === "dashboard"
-                  ? "bg-[#E25238] text-white shadow-md"
-                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
-              }`}
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${currentTab === "dashboard"
+                ? "bg-[#E25238] text-white shadow-md"
+                : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                }`}
             >
               <LayoutDashboard className="w-4 h-4 shrink-0" />
               {!sidebarCollapsed && <span>Dashboard</span>}
@@ -3299,11 +3297,10 @@ export default function AdminLayout({ onExitAdmin }) {
             {/* Form Submissions */}
             <button
               onClick={() => handleNavigate("form-submissions")}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
-                currentTab === "form-submissions"
-                  ? "bg-[#E25238] text-white shadow-md"
-                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
-              }`}
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${currentTab === "form-submissions"
+                ? "bg-[#E25238] text-white shadow-md"
+                : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                }`}
             >
               <Users className="w-4 h-4 shrink-0" />
               {!sidebarCollapsed && <span>Form Submissions</span>}
@@ -3312,11 +3309,10 @@ export default function AdminLayout({ onExitAdmin }) {
             {/* Page Hero CMS */}
             <button
               onClick={() => handleNavigate("page-hero-cms")}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
-                currentTab === "page-hero-cms"
-                  ? "bg-blue-600 text-white"
-                  : "text-gray-600 hover:bg-gray-100"
-              }`}
+              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${currentTab === "page-hero-cms"
+                ? "bg-blue-600 text-white"
+                : "text-gray-600 hover:bg-gray-100"
+                }`}
             >
               <ImageIcon size={20} />
               {!sidebarCollapsed && <span>Page Hero CMS</span>}
@@ -3329,18 +3325,17 @@ export default function AdminLayout({ onExitAdmin }) {
             <div>
               <button
                 onClick={() => setHomeMenuOpen(!homeMenuOpen)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
-                  [
-                    "add-banner",
-                    "all-banners",
-                    "add-service",
-                    "all-services",
-                    "add-what-aia",
-                    "all-what-aia",
-                  ].includes(currentTab)
-                    ? "text-[#FF6B55] bg-white/5"
-                    : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
-                }`}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${[
+                  "add-banner",
+                  "all-banners",
+                  "add-service",
+                  "all-services",
+                  "add-what-aia",
+                  "all-what-aia",
+                ].includes(currentTab)
+                  ? "text-[#FF6B55] bg-white/5"
+                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <HomeIcon className="w-4 h-4 shrink-0" />
@@ -3359,22 +3354,20 @@ export default function AdminLayout({ onExitAdmin }) {
                 <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
                   <button
                     onClick={() => handleNavigate("add-banner")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "add-banner"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-banner"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Add Home Banner
                   </button>
 
                   <button
                     onClick={() => handleNavigate("all-banners")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-banners"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-banners"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     All Banner Images
                   </button>
@@ -3382,18 +3375,17 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     type="button"
                     onClick={() => handleNavigate("all-smart-factory-videos")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-smart-factory-videos"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-smart-factory-videos"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Smart Factory Videos
                   </button>
                   {/* Manufacturers Self-Assessment CMS */}
 
                   <div className="pt-2 mt-2 border-t border-white/10">
-                    <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
                       Manufacturers Self-Assessment
                     </span>
                   </div>
@@ -3401,11 +3393,10 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     type="button"
                     onClick={() => handleNavigate("manage-self-assessment")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "manage-self-assessment"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "manage-self-assessment"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Manage Assessment
                   </button>
@@ -3415,66 +3406,60 @@ export default function AdminLayout({ onExitAdmin }) {
                     onClick={() =>
                       handleNavigate("all-self-assessment-submissions")
                     }
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-self-assessment-submissions"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-self-assessment-submissions"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     All Submissions
                   </button>
 
                   <button
                     onClick={() => handleNavigate("add-service")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "add-service"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-service"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Add Services
                   </button>
 
                   <button
                     onClick={() => handleNavigate("all-services")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-services"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-services"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     All Services
                   </button>
 
                   <button
                     onClick={() => handleNavigate("add-what-aia")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "add-what-aia"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-what-aia"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Add What AIA Does
                   </button>
 
                   <button
                     onClick={() => handleNavigate("all-what-aia")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-what-aia"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-what-aia"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     All What AIA Cards
                   </button>
 
                   <button
                     onClick={() => handleNavigate("slider-cms")}
-                    className={`w-full rounded-lg px-2.5 py-1.5 text-left text-xs transition ${
-                      currentTab === "slider-cms"
-                        ? "bg-white/10 font-bold text-[#FF6B55]"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full rounded-lg px-2.5 py-1.5 text-left text-xs transition ${currentTab === "slider-cms"
+                      ? "bg-white/10 font-semibold text-[#FF6B55]"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Slider CMS
                   </button>
@@ -3488,34 +3473,31 @@ export default function AdminLayout({ onExitAdmin }) {
 
                   <button
                     onClick={() => handleNavigate("home-features-cms")}
-                    className={`w-full rounded-lg px-3 py-2 text-left text-xs transition ${
-                      currentTab === "home-features-cms"
-                        ? "bg-white/10 font-bold text-[#FF6B55]"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full rounded-lg px-3 py-2 text-left text-xs transition ${currentTab === "home-features-cms"
+                      ? "bg-white/10 font-semibold text-[#FF6B55]"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Home Features CMS
                   </button>
 
                   <button
-  type="button"
-  onClick={() => handleNavigate("featured-highlights-cms")}
-  className={`w-full rounded-lg px-2.5 py-1.5 text-left text-xs transition ${
-    currentTab === "featured-highlights-cms"
-      ? "bg-white/10 font-bold text-[#FF6B55]"
-      : "text-gray-400 hover:text-[#FF6B55]"
-  }`}
->
-  Featured Highlights CMS
-</button>
+                    type="button"
+                    onClick={() => handleNavigate("featured-highlights-cms")}
+                    className={`w-full rounded-lg px-2.5 py-1.5 text-left text-xs transition ${currentTab === "featured-highlights-cms"
+                      ? "bg-white/10 font-semibold text-[#FF6B55]"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
+                  >
+                    Sponsored Highlights CMS
+                  </button>
 
                   <button
                     onClick={() => handleNavigate("iafsm-features-cms")}
-                    className={`w-full rounded-lg px-3 py-2 text-left text-xs transition ${
-                      currentTab === "iafsm-features-cms"
-                        ? "bg-white/10 font-bold text-[#FF6B55]"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full rounded-lg px-3 py-2 text-left text-xs transition ${currentTab === "iafsm-features-cms"
+                      ? "bg-white/10 font-semibold text-[#FF6B55]"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     IAFSM Features CMS
                   </button>
@@ -3530,16 +3512,15 @@ export default function AdminLayout({ onExitAdmin }) {
             <div>
               <button
                 onClick={() => setMembershipMenuOpen(!membershipMenuOpen)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
-                  [
-                    "add-member",
-                    "all-members",
-                    "membership-slider-cms",
-                    "membership-why-join-cms",
-                  ].includes(currentTab)
-                    ? "text-[#FF6B55] bg-white/5"
-                    : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
-                }`}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${[
+                  "add-member",
+                  "all-members",
+                  "membership-slider-cms",
+                  "membership-why-join-cms",
+                ].includes(currentTab)
+                  ? "text-[#FF6B55] bg-white/5"
+                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <Users className="w-4 h-4 shrink-0" />
@@ -3562,11 +3543,10 @@ export default function AdminLayout({ onExitAdmin }) {
                       onClick={() =>
                         setMembershipDirectoryOpen(!membershipDirectoryOpen)
                       }
-                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition ${
-                        ["add-member", "all-members"].includes(currentTab)
-                          ? "text-[#FF6B55] font-bold bg-white/10"
-                          : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
+                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition ${["add-member", "all-members"].includes(currentTab)
+                        ? "text-[#FF6B55] font-semibold bg-white/10"
+                        : "text-gray-400 hover:text-[#FF6B55]"
+                        }`}
                     >
                       <span>Membership Directory</span>
 
@@ -3581,22 +3561,20 @@ export default function AdminLayout({ onExitAdmin }) {
                       <div className="ml-3 mt-1 pl-3 space-y-1 border-l border-white/10">
                         <button
                           onClick={() => handleNavigate("add-member")}
-                          className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                            currentTab === "add-member"
-                              ? "text-[#FF6B55] font-bold bg-white/10"
-                              : "text-gray-400 hover:text-[#FF6B55]"
-                          }`}
+                          className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-member"
+                            ? "text-[#FF6B55] font-semibold bg-white/10"
+                            : "text-gray-400 hover:text-[#FF6B55]"
+                            }`}
                         >
                           Add Member
                         </button>
 
                         <button
                           onClick={() => handleNavigate("all-members")}
-                          className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                            currentTab === "all-members"
-                              ? "text-[#FF6B55] font-bold bg-white/10"
-                              : "text-gray-400 hover:text-[#FF6B55]"
-                          }`}
+                          className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-members"
+                            ? "text-[#FF6B55] font-semibold bg-white/10"
+                            : "text-gray-400 hover:text-[#FF6B55]"
+                            }`}
                         >
                           All Members
                         </button>
@@ -3606,22 +3584,20 @@ export default function AdminLayout({ onExitAdmin }) {
 
                   <button
                     onClick={() => handleNavigate("membership-slider-cms")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "membership-slider-cms"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "membership-slider-cms"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Slider CMS
                   </button>
 
                   <button
                     onClick={() => handleNavigate("membership-why-join-cms")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "membership-why-join-cms"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "membership-why-join-cms"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Why Join CMS
                   </button>
@@ -3658,7 +3634,7 @@ export default function AdminLayout({ onExitAdmin }) {
                  <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
                    <button
                      onClick={() => handleNavigate("aims-objectives-slider-cms")}
-                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "membership-slider-cms" ? "text-[#FF6B55] font-bold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
+                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "membership-slider-cms" ? "text-[#FF6B55] font-semibold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
                    >
                      Slider CMS
                    </button>
@@ -3674,16 +3650,15 @@ export default function AdminLayout({ onExitAdmin }) {
                 onClick={() =>
                   setIndustryInsightMenuOpen(!industryInsightMenuOpen)
                 }
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
-                  [
-                    "industry-insight-slider-cms",
-                    "sticky-stack-industry-cms",
-                    "add-conversation",
-                    "all-conversations",
-                  ].includes(currentTab)
-                    ? "text-[#FF6B55] bg-white/5"
-                    : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
-                }`}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${[
+                  "industry-insight-slider-cms",
+                  "sticky-stack-industry-cms",
+                  "add-conversation",
+                  "all-conversations",
+                ].includes(currentTab)
+                  ? "text-[#FF6B55] bg-white/5"
+                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <Layers className="w-4 h-4 shrink-0" />
@@ -3705,11 +3680,10 @@ export default function AdminLayout({ onExitAdmin }) {
                     onClick={() =>
                       handleNavigate("industry-insight-slider-cms")
                     }
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "industry-insight-slider-cms"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "industry-insight-slider-cms"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Slider CMS
                   </button>
@@ -3717,18 +3691,17 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     type="button"
                     onClick={() => handleNavigate("sticky-stack-industry-cms")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "sticky-stack-industry-cms"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "sticky-stack-industry-cms"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Industry Insight Sticky Stack CMS
                   </button>
 
                   {/* Conversations CMS */}
                   <div className="pt-2 mt-2 border-t border-white/10">
-                    <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
                       Conversations CMS
                     </span>
                   </div>
@@ -3736,11 +3709,10 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     type="button"
                     onClick={() => handleNavigate("add-conversation")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "add-conversation"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-conversation"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     <span className="inline-flex items-center gap-2">
                       <AudioLines size={13} />
@@ -3751,11 +3723,10 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     type="button"
                     onClick={() => handleNavigate("all-conversations")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-conversations"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-conversations"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     All Conversations
                   </button>
@@ -3770,11 +3741,10 @@ export default function AdminLayout({ onExitAdmin }) {
             <div>
               <button
                 onClick={() => setTalentConnectMenuOpen(!talentConnectMenuOpen)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
-                  currentTab === "talent-connect-slider-cms"
-                    ? "text-[#FF6B55] bg-white/5"
-                    : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
-                }`}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${currentTab === "talent-connect-slider-cms"
+                  ? "text-[#FF6B55] bg-white/5"
+                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <BriefcaseBusiness className="w-4 h-4 shrink-0" />
@@ -3793,11 +3763,10 @@ export default function AdminLayout({ onExitAdmin }) {
                 <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
                   <button
                     onClick={() => handleNavigate("talent-connect-slider-cms")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "talent-connect-slider-cms"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "talent-connect-slider-cms"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Slider CMS
                   </button>
@@ -3812,23 +3781,22 @@ export default function AdminLayout({ onExitAdmin }) {
             <div>
               <button
                 onClick={() => setAboutMenuOpen(!aboutMenuOpen)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
-                  [
-                    "add-about",
-                    "add-roadmap",
-                    "all-roadmap",
-                    "add-council",
-                    "all-council",
-                    "add-past-president",
-                    "all-past-presidents",
-                    "about-aia-slider-cms",
-                    "about-aia-slider-2-cms",
-                    "about-aia-why-join-cms",
-                    "sticky-stack-about-cms",
-                  ].includes(currentTab)
-                    ? "text-[#FF6B55] bg-white/5"
-                    : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
-                }`}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${[
+                  "add-about",
+                  "add-roadmap",
+                  "all-roadmap",
+                  "add-council",
+                  "all-council",
+                  "add-past-president",
+                  "all-past-presidents",
+                  "about-aia-slider-cms",
+                  "about-aia-slider-2-cms",
+                  "about-aia-why-join-cms",
+                  "sticky-stack-about-cms",
+                ].includes(currentTab)
+                  ? "text-[#FF6B55] bg-white/5"
+                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <Users className="w-4 h-4 shrink-0" />
@@ -3847,78 +3815,71 @@ export default function AdminLayout({ onExitAdmin }) {
                 <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
                   <button
                     onClick={() => handleNavigate("about-aia-slider-cms")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "about-aia-slider-cms"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "about-aia-slider-cms"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Slider CMS
                   </button>
 
                   <button
                     onClick={() => handleNavigate("about-aia-slider-2-cms")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "about-aia-slider-2-cms"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "about-aia-slider-2-cms"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Slider 2 CMS
                   </button>
 
                   <button
                     onClick={() => handleNavigate("add-about")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "add-about"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-about"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Add About Content
                   </button>
 
                   <button
                     onClick={() => handleNavigate("all-about")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-about" ||
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-about" ||
                       currentTab === "all-about-aia"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     All About-AIA
                   </button>
 
                   <button
                     onClick={() => handleNavigate("add-roadmap")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "add-roadmap"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-roadmap"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Roadmap &amp; Vision
                   </button>
 
                   <button
                     onClick={() => handleNavigate("all-roadmap")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-roadmap"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-roadmap"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     All Milestones
                   </button>
 
                   <button
                     onClick={() => handleNavigate("about-aia-why-join-cms")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "about-aia-why-join-cms"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "about-aia-why-join-cms"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Why Join CMS
                   </button>
@@ -3926,67 +3887,62 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     type="button"
                     onClick={() => handleNavigate("sticky-stack-about-cms")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "sticky-stack-about-cms"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "sticky-stack-about-cms"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     About Sticky Stack CMS
                   </button>
 
                   <div className="pt-1.5 pb-1 border-t border-white/10">
-                    <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
                       Council Leadership
                     </span>
                   </div>
 
                   <button
                     onClick={() => handleNavigate("add-council")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "add-council"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-council"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Add Council Executive
                   </button>
 
                   <button
                     onClick={() => handleNavigate("all-council")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-council"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-council"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     All Council Members
                   </button>
 
                   <div className="pt-1.5 pb-1 border-t border-white/10">
-                    <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
                       Past Leadership
                     </span>
                   </div>
 
                   <button
                     onClick={() => handleNavigate("add-past-president")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "add-past-president"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-past-president"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Add Past President
                   </button>
 
                   <button
                     onClick={() => handleNavigate("all-past-presidents")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-past-presidents"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-past-presidents"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     All Past Presidents
                   </button>
@@ -4001,11 +3957,10 @@ export default function AdminLayout({ onExitAdmin }) {
             <div>
               <button
                 onClick={() => setEventMenuOpen(!eventMenuOpen)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
-                  ["add-event", "all-events"].includes(currentTab)
-                    ? "text-[#FF6B55] bg-white/5"
-                    : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
-                }`}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${["add-event", "all-events"].includes(currentTab)
+                  ? "text-[#FF6B55] bg-white/5"
+                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <Calendar className="w-4 h-4 shrink-0" />
@@ -4024,22 +3979,20 @@ export default function AdminLayout({ onExitAdmin }) {
                 <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
                   <button
                     onClick={() => handleNavigate("add-event")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "add-event"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-event"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Add Event
                   </button>
 
                   <button
                     onClick={() => handleNavigate("all-events")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-events"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-events"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     All Events
                   </button>
@@ -4054,11 +4007,10 @@ export default function AdminLayout({ onExitAdmin }) {
             <div>
               <button
                 onClick={() => setInitiativeMenuOpen(!initiativeMenuOpen)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
-                  ["add-initiative", "all-initiatives"].includes(currentTab)
-                    ? "text-[#FF6B55] bg-white/5"
-                    : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
-                }`}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${["add-initiative", "all-initiatives"].includes(currentTab)
+                  ? "text-[#FF6B55] bg-white/5"
+                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <Sparkles className="w-4 h-4 shrink-0" />
@@ -4077,22 +4029,20 @@ export default function AdminLayout({ onExitAdmin }) {
                 <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
                   <button
                     onClick={() => handleNavigate("add-initiative")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "add-initiative"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-initiative"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Add Initiative
                   </button>
 
                   <button
                     onClick={() => handleNavigate("all-initiatives")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-initiatives"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-initiatives"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     All Initiatives
                   </button>
@@ -4107,16 +4057,15 @@ export default function AdminLayout({ onExitAdmin }) {
             <div>
               <button
                 onClick={() => setCampusConnectMenuOpen(!campusConnectMenuOpen)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
-                  [
-                    "add-campus-event",
-                    "all-campus-events",
-                    "add-pillar-footprint",
-                    "all-pillar-footprints",
-                  ].includes(currentTab)
-                    ? "text-[#FF6B55] bg-white/5"
-                    : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
-                }`}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${[
+                  "add-campus-event",
+                  "all-campus-events",
+                  "add-pillar-footprint",
+                  "all-pillar-footprints",
+                ].includes(currentTab)
+                  ? "text-[#FF6B55] bg-white/5"
+                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <GraduationCap className="w-4 h-4 shrink-0 text-[#FF6B55]" />
@@ -4135,50 +4084,46 @@ export default function AdminLayout({ onExitAdmin }) {
                 <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
                   <button
                     onClick={() => handleNavigate("add-campus-event")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "add-campus-event"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-campus-event"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Add Campus Event
                   </button>
 
                   <button
                     onClick={() => handleNavigate("all-campus-events")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-campus-events"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-campus-events"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Show All Events
                   </button>
 
                   <div className="pt-1.5 pb-1 border-t border-white/10">
-                    <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
                       Pillar Footprints
                     </span>
                   </div>
 
                   <button
                     onClick={() => handleNavigate("add-pillar-footprint")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "add-pillar-footprint"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-pillar-footprint"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Our Pillar Footprints
                   </button>
 
                   <button
                     onClick={() => handleNavigate("all-pillar-footprints")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-pillar-footprints"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-pillar-footprints"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Show All Pillar Footprints
                   </button>
@@ -4193,19 +4138,18 @@ export default function AdminLayout({ onExitAdmin }) {
             <div>
               <button
                 onClick={() => setPublicationMenuOpen(!publicationMenuOpen)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
-                  [
-                    "add-publication",
-                    "all-publications",
-                    "all-entries",
-                    "add-article",
-                    "all-articles",
-                    "add-news",
-                    "all-news",
-                  ].includes(currentTab)
-                    ? "text-[#FF6B55] bg-white/5"
-                    : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
-                }`}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${[
+                  "add-publication",
+                  "all-publications",
+                  "all-entries",
+                  "add-article",
+                  "all-articles",
+                  "add-news",
+                  "all-news",
+                ].includes(currentTab)
+                  ? "text-[#FF6B55] bg-white/5"
+                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <BookOpen className="w-4 h-4 shrink-0 text-[#FF6B55]" />
@@ -4224,62 +4168,57 @@ export default function AdminLayout({ onExitAdmin }) {
                 <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
                   <button
                     onClick={() => handleNavigate("add-publication")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "add-publication"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-publication"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Add Publication
                   </button>
 
                   <button
                     onClick={() => handleNavigate("all-publications")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-publications"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-publications"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Show All Publications
                   </button>
 
                   <button
                     onClick={() => handleNavigate("all-entries")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-entries"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-entries"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     All Entries
                   </button>
 
                   {/* Articles CMS */}
                   <div className="pt-2 mt-2 border-t border-white/10">
-                    <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider pl-1">
+                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
                       Articles CMS
                     </span>
                   </div>
 
                   <button
                     onClick={() => handleNavigate("add-article")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "add-article"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-article"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Add Article
                   </button>
 
                   <button
                     onClick={() => handleNavigate("all-articles")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-articles"
-                        ? "text-[#FF6B55] font-semibold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-articles"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     All Articles
                   </button>
@@ -4293,22 +4232,20 @@ export default function AdminLayout({ onExitAdmin }) {
 
                   <button
                     onClick={() => handleNavigate("add-news")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "add-news"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-news"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     Add News
                   </button>
 
                   <button
                     onClick={() => handleNavigate("all-news")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${
-                      currentTab === "all-news"
-                        ? "text-[#FF6B55] font-bold bg-white/10"
-                        : "text-gray-400 hover:text-[#FF6B55]"
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-news"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
                   >
                     All News
                   </button>
@@ -4322,7 +4259,7 @@ export default function AdminLayout({ onExitAdmin }) {
         <div className="p-4 border-t border-white/10">
           <button
             onClick={handleViewWebsite}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-white bg-white/10 hover:bg-[#E25238] transition shadow-sm"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-[#E25238] transition shadow-sm"
           >
             <Globe className="w-4 h-4 text-white shrink-0" />
             {!sidebarCollapsed && <span>View Live Website</span>}
@@ -4352,11 +4289,11 @@ export default function AdminLayout({ onExitAdmin }) {
             </button>
 
             <div className="flex items-center gap-2">
-              <h1 className="text-base sm:text-lg font-black text-[#1E293B] tracking-tight">
+              <h1 className="text-base sm:text-lg font-semibold text-[#1E293B] tracking-tight">
                 Admin Dashboard
               </h1>
 
-              <span className="text-[11px] font-bold bg-green-100 text-green-700 px-2.5 py-0.5 rounded-full border border-green-200">
+              <span className="text-[11px] font-semibold bg-green-100 text-green-700 px-2.5 py-0.5 rounded-full border border-green-200">
                 MongoDB Live
               </span>
             </div>
@@ -4365,7 +4302,7 @@ export default function AdminLayout({ onExitAdmin }) {
           <div className="flex items-center gap-4">
             <button
               onClick={handleViewWebsite}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition"
             >
               <Globe className="w-3.5 h-3.5 text-[#E25238]" />
               <span className="hidden sm:inline">View Public Site</span>
@@ -4447,8 +4384,8 @@ export default function AdminLayout({ onExitAdmin }) {
             )}
 
             {currentTab === "featured-highlights-cms" && (
-  <ManageFeaturedCompanyHighlights />
-)}
+              <ManageFeaturedCompanyHighlights />
+            )}
 
             {/* Membership Directory */}
             {currentTab === "add-member" && (

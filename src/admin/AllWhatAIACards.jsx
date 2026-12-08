@@ -259,7 +259,7 @@ export default function AllWhatAIACards() {
       {/* PAGE HEADER */}
 
       <div>
-        <h1 className="text-2xl font-bold text-slate-800">
+        <h1 className="text-2xl font-semibold text-slate-800">
           All What AIA Cards
         </h1>
 
@@ -297,7 +297,7 @@ export default function AllWhatAIACards() {
 
       {section && (
         <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <h2 className="text-lg font-bold text-slate-800">
+          <h2 className="text-lg font-semibold text-slate-800">
             {section.heading || "What AIA does"}
           </h2>
 
@@ -345,16 +345,15 @@ export default function AllWhatAIACards() {
             {/* CARD HEADER */}
 
             <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 className="text-base font-bold text-slate-800">
+              <h2 className="text-base font-semibold text-slate-800">
                 {card.title || "Untitled Card"}
               </h2>
 
               <span
-                className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                  card.isActive
+                className={`rounded-full px-3 py-1 text-xs font-semibold ${card.isActive
                     ? "bg-green-50 text-green-700"
                     : "bg-slate-100 text-slate-500"
-                }`}
+                  }`}
               >
                 {card.isActive ? "Published" : "Hidden"}
               </span>

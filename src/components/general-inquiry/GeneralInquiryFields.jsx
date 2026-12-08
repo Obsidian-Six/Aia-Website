@@ -25,7 +25,7 @@ const categoryData = {
     "Packaging Machinery", "Plastics", "Printing Machinery",
     "Process Equipment", "Production Machinery", "Pulp & Paper",
     "Railway Equipment", "Rubber", "Solar Energy Equipment",
-    "Textile", "Wind Energy Equipment","Warehousing and Intra plant Logistics","OTHER (Custom)",
+    "Textile", "Wind Energy Equipment", "Warehousing and Intra plant Logistics", "OTHER (Custom)",
   ],
   "Technology Stream": [
     "3D Printing", "3D Simulation Software", "Advanced Logic Control",
@@ -117,9 +117,8 @@ function SearchableDropdown({
   return (
     <div className="relative min-w-0">
       <label
-        className={`mb-1 block text-[13px] font-medium ${
-          popup ? "text-[#A9A9A9]" : "text-[#263247]"
-        }`}
+        className={`mb-1 block text-[13px] font-medium ${popup ? "text-[#A9A9A9]" : "text-[#263247]"
+          }`}
       >
         {label} <span className="text-red-500">*</span>
       </label>
@@ -132,18 +131,16 @@ function SearchableDropdown({
           setSearch("");
         }}
         aria-expanded={isOpen}
-        className={`flex h-[42px] w-full items-center justify-between gap-2 rounded-md border bg-white px-3 text-left text-[12px] outline-none transition focus:border-[#E37263] focus:ring-2 focus:ring-[#E37263]/20 disabled:cursor-not-allowed disabled:bg-gray-100 ${
-          error ? "border-red-500" : "border-gray-200"
-        }`}
+        className={`flex h-[42px] w-full items-center justify-between gap-2 rounded-md border bg-white px-3 text-left text-[12px] outline-none transition focus:border-[#E37263] focus:ring-2 focus:ring-[#E37263]/20 disabled:cursor-not-allowed disabled:bg-gray-100 ${error ? "border-red-500" : "border-gray-200"
+          }`}
       >
         <span className={`min-w-0 truncate ${value ? "text-[#202938]" : "text-gray-400"}`}>
           {value || placeholder}
         </span>
         <ChevronDown
           size={14}
-          className={`shrink-0 text-gray-500 transition-transform ${
-            isOpen ? "rotate-180" : ""
-          }`}
+          className={`shrink-0 text-gray-500 transition-transform ${isOpen ? "rotate-180" : ""
+            }`}
         />
       </button>
 
@@ -197,11 +194,10 @@ function SearchableDropdown({
                       setIsOpen(false);
                       setSearch("");
                     }}
-                    className={`flex min-h-[32px] w-full items-center justify-between gap-2 rounded px-2.5 py-2 text-left text-[11px] transition hover:bg-[#FCEAE7] hover:text-[#D94F40] ${
-                      value === option
+                    className={`flex min-h-[32px] w-full items-center justify-between gap-2 rounded px-2.5 py-2 text-left text-[11px] transition hover:bg-[#FCEAE7] hover:text-[#D94F40] ${value === option
                         ? "bg-[#FCEAE7] font-semibold text-[#D94F40]"
                         : "text-[#303846]"
-                    }`}
+                      }`}
                   >
                     <span>{option}</span>
                     {value === option && (
@@ -248,20 +244,17 @@ export default function GeneralInquiryFields({
 
   const popup = variant === "popup";
 
-  const labelClass = `mb-1 block text-[13px] font-medium ${
-    popup ? "text-[#A9A9A9]" : "text-[#263247]"
-  }`;
+  const labelClass = `mb-1 block text-[13px] font-medium ${popup ? "text-[#A9A9A9]" : "text-[#263247]"
+    }`;
 
   const requiredMark = <span className="text-red-500"> *</span>;
 
   const inputClass = (field) =>
-    `h-[42px] w-full min-w-0 rounded-md border bg-white px-3 text-[12px] text-[#202938] outline-none transition placeholder:text-[#687386] focus:border-[#E37263] focus:ring-2 focus:ring-[#E37263]/20 ${
-      errors[field] ? "border-red-500" : "border-gray-200"
+    `h-[42px] w-full min-w-0 rounded-md border bg-white px-3 text-[12px] text-[#202938] outline-none transition placeholder:text-[#687386] focus:border-[#E37263] focus:ring-2 focus:ring-[#E37263]/20 ${errors[field] ? "border-red-500" : "border-gray-200"
     }`;
 
-  const textareaClass = `w-full resize-y rounded-md border bg-white px-3 py-3 text-[12px] text-[#202938] outline-none transition placeholder:text-[#687386] focus:border-[#E37263] focus:ring-2 focus:ring-[#E37263]/20 ${
-    errors.message ? "border-red-500" : "border-gray-200"
-  }`;
+  const textareaClass = `w-full resize-y rounded-md border bg-white px-3 py-3 text-[12px] text-[#202938] outline-none transition placeholder:text-[#687386] focus:border-[#E37263] focus:ring-2 focus:ring-[#E37263]/20 ${errors.message ? "border-red-500" : "border-gray-200"
+    }`;
 
   const updateField = (name, value) => {
     setForm((prev) => ({
@@ -421,25 +414,22 @@ export default function GeneralInquiryFields({
   if (status === "success") {
     return (
       <div
-        className={`flex flex-col items-center justify-center rounded-md px-5 py-10 text-center ${
-          popup ? "min-h-[260px]" : "bg-green-50"
-        }`}
+        className={`flex flex-col items-center justify-center rounded-md px-5 py-10 text-center ${popup ? "min-h-[260px]" : "bg-green-50"
+          }`}
       >
         <CheckCircle2
           size={popup ? 48 : 36}
           className={popup ? "text-[#70D6A0]" : "text-green-600"}
         />
         <h3
-          className={`mt-3 font-bold ${
-            popup ? "text-xl text-white" : "text-[#263247]"
-          }`}
+          className={`mt-3 font-semibold ${popup ? "text-xl text-white" : "text-[#263247]"
+            }`}
         >
           Inquiry Submitted!
         </h3>
         <p
-          className={`mt-2 max-w-sm text-xs ${
-            popup ? "text-white/65" : "text-black"
-          }`}
+          className={`mt-2 max-w-sm text-xs ${popup ? "text-white/65" : "text-black"
+            }`}
         >
           Thank you for contacting AIA. Our team will get back to you soon.
         </p>
@@ -624,11 +614,10 @@ export default function GeneralInquiryFields({
         <button
           type="submit"
           disabled={status === "loading"}
-          className={`w-full inline-flex min-w-[105px] items-center justify-center gap-2 rounded-md px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition disabled:cursor-not-allowed disabled:opacity-60 ${
-            popup
+          className={`w-full inline-flex min-w-[105px] items-center justify-center gap-2 rounded-md px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition disabled:cursor-not-allowed disabled:opacity-60 ${popup
               ? "border border-white/30 bg-[#E37263] hover:bg-[#d95f51]"
               : "bg-gradient-to-r from-[#D92D20] to-[#F27D70] hover:brightness-95"
-          }`}
+            }`}
         >
           {status === "loading" ? (
             <>
@@ -645,11 +634,10 @@ export default function GeneralInquiryFields({
             type="button"
             onClick={onCancel}
             disabled={status === "loading"}
-            className={`w-full rounded-md px-2 py-2 text-xs font-medium transition disabled:opacity-40 ${
-              popup
+            className={`w-full rounded-md px-2 py-2 text-xs font-medium transition disabled:opacity-40 ${popup
                 ? "text-white/75 hover:text-white"
                 : "text-[#263247] hover:text-[#E87565]"
-            }`}
+              }`}
           >
             Cancel
           </button>

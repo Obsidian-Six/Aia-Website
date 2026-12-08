@@ -67,7 +67,7 @@ export default function PastPresidents() {
       setPresidents([]);
       setError(
         err.message ||
-          "Unable to load past presidents. Please try again."
+        "Unable to load past presidents. Please try again."
       );
     } finally {
       setLoading(false);
@@ -126,7 +126,7 @@ export default function PastPresidents() {
           {/* Spacer for centered heading on About page */}
           <div className="hidden w-28 sm:block" />
 
-          <h2 className="text-3xl font-black tracking-tight text-[#1F2937] sm:text-4xl lg:text-[54px] font-semibold">
+          <h2 className="text-3xl font-semibold tracking-tight text-[#1F2937] sm:text-4xl lg:text-[54px] font-semibold">
             AIA Past Presidents
           </h2>
 
@@ -138,11 +138,10 @@ export default function PastPresidents() {
                 type="button"
                 onClick={handlePrev}
                 disabled={!canPrev || loading}
-                className={`flex h-10 w-10 items-center justify-center rounded-full border border-[#E37263] transition-all ${
-                  canPrev && !loading
-                    ? "cursor-pointer text-[#E37263] hover:bg-[#E37263] hover:text-white active:scale-95"
-                    : "cursor-not-allowed border-[#E37263]/40 text-[#E37263]/40"
-                }`}
+                className={`flex h-10 w-10 items-center justify-center rounded-full border border-[#E37263] transition-all ${canPrev && !loading
+                  ? "cursor-pointer text-[#E37263] hover:bg-[#E37263] hover:text-white active:scale-95"
+                  : "cursor-not-allowed border-[#E37263]/40 text-[#E37263]/40"
+                  }`}
                 aria-label="Previous Presidents"
               >
                 <ArrowLeft size={16} />
@@ -152,11 +151,10 @@ export default function PastPresidents() {
                 type="button"
                 onClick={handleNext}
                 disabled={!canNext || loading}
-                className={`flex h-10 w-10 items-center justify-center rounded-full bg-[#E37263] text-white shadow-md transition-all ${
-                  canNext && !loading
-                    ? "cursor-pointer hover:bg-[#d0594a] active:scale-95"
-                    : "cursor-not-allowed opacity-40"
-                }`}
+                className={`flex h-10 w-10 items-center justify-center rounded-full bg-[#E37263] text-white shadow-md transition-all ${canNext && !loading
+                  ? "cursor-pointer hover:bg-[#d0594a] active:scale-95"
+                  : "cursor-not-allowed opacity-40"
+                  }`}
                 aria-label="Next Presidents"
               >
                 <ArrowRight size={16} />
@@ -203,7 +201,7 @@ export default function PastPresidents() {
         {/* Empty State */}
         {!loading && !error && presidents.length === 0 && (
           <div className="flex min-h-[280px] flex-col items-center justify-center rounded-2xl border border-dashed border-gray-200 bg-gray-50 px-5">
-            <h3 className="text-lg font-bold text-[#1F2937]">
+            <h3 className="text-lg font-semibold text-[#1F2937]">
               No Past Presidents Available
             </h3>
 
@@ -237,12 +235,12 @@ export default function PastPresidents() {
 
                 {/* Name and Term */}
                 <div className="space-y-1">
-                  <h3 className="text-xl font-black tracking-tight text-[#1F2937] sm:text-2xl font-semibold">
+                  <h3 className="text-xl font-semibold tracking-tight text-[#1F2937] sm:text-2xl font-semibold">
                     {president.name}
                   </h3>
 
                   {president.term && (
-                    <div className="text-xs font-bold text-[#E37263] sm:text-sm">
+                    <div className="text-xs font-semibold text-[#E37263] sm:text-sm">
                       ({president.term})
                     </div>
                   )}
@@ -259,7 +257,7 @@ export default function PastPresidents() {
                 {/* <button
                   type="button"
                   onClick={() => setSelectedBio(president)}
-                  className="text-xs font-bold text-[#E37263] underline underline-offset-4 transition-colors hover:text-[#d0594a]"
+                  className="text-xs font-semibold text-[#E37263] underline underline-offset-4 transition-colors hover:text-[#d0594a]"
                 >
                   Read More
                 </button> */}
@@ -277,7 +275,7 @@ export default function PastPresidents() {
             <div className="mt-12 text-center">
               <Link
                 href="/about/past-presidents"
-                className="inline-flex items-center gap-2 rounded-full bg-[#E37263] px-7 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#d0594a] hover:shadow-lg"
+                className="inline-flex items-center gap-2 rounded-full bg-[#E37263] px-7 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#d0594a] hover:shadow-lg"
               >
                 View All Past Presidents
                 <ArrowRight size={17} />
@@ -312,12 +310,12 @@ export default function PastPresidents() {
 
             {/* Name */}
             <div>
-              <h3 className="text-2xl font-black text-[#1F2937]">
+              <h3 className="text-2xl font-semibold text-[#1F2937]">
                 {selectedBio.name}
               </h3>
 
               {selectedBio.term && (
-                <p className="text-sm font-bold text-[#E37263]">
+                <p className="text-sm font-semibold text-[#E37263]">
                   ({selectedBio.term})
                 </p>
               )}
@@ -334,7 +332,7 @@ export default function PastPresidents() {
               <button
                 type="button"
                 onClick={() => setSelectedBio(null)}
-                className="rounded-xl bg-[#E37263] px-6 py-2.5 text-xs font-bold text-white shadow transition hover:bg-[#d0594a]"
+                className="rounded-xl bg-[#E37263] px-6 py-2.5 text-xs font-semibold text-white shadow transition hover:bg-[#d0594a]"
               >
                 Close
               </button>

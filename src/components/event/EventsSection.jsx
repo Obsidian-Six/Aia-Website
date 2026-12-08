@@ -57,7 +57,7 @@
 //         )}
 
 //         {event.date && (
-//           <span className="absolute bottom-3 right-3 rounded-md bg-[#E87568] px-3 py-2 text-[10px] font-bold text-white">
+//           <span className="absolute bottom-3 right-3 rounded-md bg-[#E87568] px-3 py-2 text-[10px] font-semibold text-white">
 //             {event.date}
 //           </span>
 //         )}
@@ -69,7 +69,7 @@
 //           {normalizeCategory(event.category)}
 //         </span>
 
-//         <h3 className="mb-3 line-clamp-2 text-base font-bold leading-snug text-[#202B3D] sm:text-lg">
+//         <h3 className="mb-3 line-clamp-2 text-base font-semibold leading-snug text-[#202B3D] sm:text-lg">
 //           {event.title || event.heading}
 //         </h3>
 
@@ -289,7 +289,7 @@
 //         {!loading && filteredEvents.length > 0 && (
 //           <div className="mt-5 flex items-center justify-between">
 //             <div className="flex items-center gap-1 text-sm text-[#263244]">
-//               <span className="font-bold">
+//               <span className="font-semibold">
 //                 {pageNumber(displayedCurrent)}
 //               </span>
 
@@ -416,7 +416,7 @@ const EventCard = ({ event, onDownload, downloadingId }) => {
         )}
 
         {event.date && (
-          <span className="absolute bottom-3 right-3 rounded-md bg-[#E87568] px-3 py-2 text-[10px] font-bold text-white">
+          <span className="absolute bottom-3 right-3 rounded-md bg-[#E87568] px-3 py-2 text-[10px] font-semibold text-white">
             {event.date}
           </span>
         )}
@@ -428,7 +428,7 @@ const EventCard = ({ event, onDownload, downloadingId }) => {
           {normalizeCategory(event.category)}
         </span>
 
-        <h3 className="mb-3 line-clamp-2 text-base font-bold leading-snug text-[#202B3D] sm:text-lg">
+        <h3 className="mb-3 line-clamp-2 text-base font-semibold leading-snug text-[#202B3D] sm:text-lg">
           {event.title || event.heading}
         </h3>
 
@@ -790,11 +790,10 @@ export default function EventsSection() {
               key={category}
               type="button"
               onClick={() => changeCategory(category)}
-              className={`shrink-0 rounded-md border border-dashed px-3 py-2 text-[11px] font-semibold transition-all duration-300 sm:text-xs ${
-                activeCategory === category
+              className={`shrink-0 rounded-md border border-dashed px-3 py-2 text-[11px] font-semibold transition-all duration-300 sm:text-xs ${activeCategory === category
                   ? "border-[#E87568] bg-[#E87568] text-white"
                   : "border-[#E87568]/50 bg-white text-[#263244] hover:bg-[#FFF2EF]"
-              }`}
+                }`}
             >
               {category}
             </button>
@@ -812,7 +811,7 @@ export default function EventsSection() {
                 {introContent.eyebrow}
               </span>
 
-          <p className="relative z-10 max-w-[500px] text-[18px] font-medium leading-[1.18] tracking-[-0.025em] sm:text-[18px] md:text-[18px] lg:text-[20px] xl:text-[20px]">
+              <p className="relative z-10 max-w-[500px] text-[18px] font-medium leading-[1.18] tracking-[-0.025em] sm:text-[18px] md:text-[18px] lg:text-[20px] xl:text-[20px]">
                 {introContent.description}
               </p>
             </div>
@@ -861,7 +860,7 @@ export default function EventsSection() {
         {!loading && filteredEvents.length > 0 && (
           <div className="mt-5 flex items-center justify-between">
             <div className="flex items-center gap-1 text-sm text-[#263244]">
-              <span className="font-bold">
+              <span className="font-semibold">
                 {pageNumber(displayedCurrent)}
               </span>
 
@@ -889,7 +888,7 @@ export default function EventsSection() {
                 disabled={
                   activeIndex >=
                   (typeof window !== "undefined" &&
-                  window.innerWidth >= 768
+                    window.innerWidth >= 768
                     ? totalPages - 1
                     : filteredEvents.length - 1)
                 }
@@ -932,13 +931,13 @@ export default function EventsSection() {
             </button>
 
             {/* Popup Heading */}
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#E52B18]">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E52B18]">
               Brochure Access
             </span>
 
             <h3
               id="event-brochure-popup-title"
-              className="mt-3 pr-7 text-2xl font-bold text-[#17202B] sm:text-3xl"
+              className="mt-3 pr-7 text-2xl font-semibold text-[#17202B] sm:text-3xl"
             >
               Get Your Brochure
             </h3>
@@ -1044,7 +1043,7 @@ export default function EventsSection() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#E52B18] px-5 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-[#C92313] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#E52B18] px-5 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#C92313] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitting ? (
                   <>

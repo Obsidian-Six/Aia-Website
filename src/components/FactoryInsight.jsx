@@ -73,9 +73,9 @@ export default function FactoryInsight() {
 
   return (
     <section id="factory-insight" className="py-20 relative overflow-hidden font-sans bg-white text-left">
-      
+
       {/* Background Micro-Grid Texture */}
-      <div 
+      <div
         className="absolute inset-0 opacity-40 pointer-events-none bg-repeat bg-[length:360px_360px]"
         style={{ backgroundImage: `url('/grid-bg.png')` }}
       ></div>
@@ -87,16 +87,16 @@ export default function FactoryInsight() {
       <div className="absolute top-1/4 right-0 w-[450px] h-[450px] bg-[#0057B8]/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        
+
         {/* Top 2-Column Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-16">
-          
+
           {/* Left Column: Factory Conveyor Line Photo */}
           <div className="lg:col-span-7">
             <div className="rounded-2xl overflow-hidden shadow-2xl border border-gray-200/80 bg-white group">
-              <OptimizedImage 
-                src="/home-images/resource-center-image.png" 
-                alt="Smart Factory Conveyor and Production Insight" 
+              <OptimizedImage
+                src="/home-images/resource-center-image.png"
+                alt="Smart Factory Conveyor and Production Insight"
                 className="w-full h-auto object-cover select-none block rounded-2xl group-hover:scale-[1.02] transition-transform duration-500"
               />
             </div>
@@ -105,18 +105,18 @@ export default function FactoryInsight() {
           {/* Right Column: Heading, Subtext & CTA Button */}
           <div className="lg:col-span-5 space-y-6">
             <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-semibold text-[#1F2937] leading-[1.08] tracking-tight">
-             Resource 
+              Resource
               Center
             </h2>
 
             <p className="text-base sm:text-lg text-black/70 leading-relaxed max-w-md font-normal">
-            Explore AIA's knowledge hub featuring industry insights, articles, event updates and informative resources from across the manufacturing and automation ecosystem. Stay informed about emerging technologies, industry developments and initiatives shaping the future of smart manufacturing.
+              Explore AIA's knowledge hub featuring industry insights, articles, event updates and informative resources from across the manufacturing and automation ecosystem. Stay informed about emerging technologies, industry developments and initiatives shaping the future of smart manufacturing.
             </p>
 
             <div className="pt-2">
-              <Link 
+              <Link
                 href={"/industry-insight"}
-                className="inline-flex items-center justify-center px-7 py-3 rounded-xl border border-[#1F2937] bg-white text-[#1F2937] hover:bg-[#1F2937] hover:text-white font-bold text-sm transition-all duration-200 shadow-sm hover:shadow-md hover:scale-105 active:scale-95"
+                className="inline-flex items-center justify-center px-7 py-3 rounded-xl border border-[#1F2937] bg-white text-[#1F2937] hover:bg-[#1F2937] hover:text-white font-semibold text-sm transition-all duration-200 shadow-sm hover:shadow-md hover:scale-105 active:scale-95"
               >
                 {/* Explore the Resource Center */}
                 Explore Insights

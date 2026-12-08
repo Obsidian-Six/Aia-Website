@@ -4,12 +4,12 @@ import uploadToCloudinary from "./uploadToCloudinary.js";
 const { Schema } = mongoose;
 
 const cardSchema = new Schema({
-  name: { type: String, required: true, trim: true },
+  name: { type: String, trim: true, default: "" },
   subtitle: { type: String, trim: true },
   description: { type: String, trim: true },
   imageAlt: { type: String, trim: true },
   url: { type: String, trim: true },
-  imageUrl: { type: String, required: true },
+  imageUrl: { type: String, default: "" },
   imagePublicId: String,
   pdfPublicId: { type: String, default: "" },
   pdfFileName: { type: String, trim: true, default: "" },
@@ -26,7 +26,7 @@ export const eventSectionsSchema = new Schema(
     speakers: { type: [cardSchema], default: [] },
     gallery: [
       {
-        heading: { type: String, required: true, trim: true },
+        heading: { type: String, trim: true, default: "" },
         description: { type: String, trim: true },
         cards: { type: [cardSchema], default: [] },
       },

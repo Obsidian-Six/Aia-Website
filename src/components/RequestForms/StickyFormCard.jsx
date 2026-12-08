@@ -10,8 +10,8 @@ export default function StickyFormCard({
   maxHeight = "calc(100svh - 110px)",
 }) {
   return (
- <section
-  className={`
+    <section
+      className={`
     relative
     flex
     w-full
@@ -33,11 +33,11 @@ export default function StickyFormCard({
 
     ${className}
   `}
-  style={{
-    "--card-z": index + 1,
-    "--card-max-height": maxHeight,
-  }}
->
+      style={{
+        "--card-z": index + 1,
+        "--card-max-height": maxHeight,
+      }}
+    >
       {(number || title) && (
         <div className="shrink-0 px-5 pt-3 sm:px-7 sm:pt-3 lg:px-8">
           {number && (
@@ -47,7 +47,7 @@ export default function StickyFormCard({
           )}
 
           {title && (
-            <h2 className="mb-5 text-lg font-bold text-[#263247] sm:text-xl">
+            <h2 className="mb-5 text-lg font-semibold text-[#263247] sm:text-xl">
               {title}
             </h2>
           )}

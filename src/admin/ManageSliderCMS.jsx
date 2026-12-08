@@ -305,7 +305,7 @@
 //   return (
 //     <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
 //       <div>
-//         <h1 className="text-2xl font-bold text-slate-800">
+//         <h1 className="text-2xl font-semibold text-slate-800">
 //           Slider CMS
 //         </h1>
 //         <p className="mt-1 text-sm text-slate-500">
@@ -1065,7 +1065,7 @@
 //   return (
 //     <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
 //       <div>
-//         <h1 className="text-2xl font-bold text-slate-800">
+//         <h1 className="text-2xl font-semibold text-slate-800">
 //           {isPageLocked
 //             ? `${pageKey === "home" ? "Home Page" : pageKey === "industry_insight" ? "Industry Insight" : pageKey === "talent-connect" ? "Talent Connect" : pageKey === "membership" ? "Membership" : pageKey.replace(/[-_]/g, " ").replace(/\b\w/g, (char) => char.toUpperCase())} Slider CMS`
 //             : "Slider CMS"}
@@ -1980,7 +1980,7 @@
 //       {/* HEADER */}
 
 //       <div>
-//         <h1 className="text-2xl font-bold text-slate-800">
+//         <h1 className="text-2xl font-semibold text-slate-800">
 //           {isPageLocked
 //             ? `${
 //                 pageKey === "home"
@@ -3040,35 +3040,33 @@ export default function ManageSliderCMS({
       {/* HEADER */}
 
       <div>
-        <h1 className="text-2xl font-bold text-slate-800">
+        <h1 className="text-2xl font-semibold text-slate-800">
           {isPageLocked
-            ? `${
-                pageKey === "home"
-                  ? "Home Page"
-                  : pageKey === "industry_insight"
-                    ? "Industry Insight"
-                    : pageKey === "talent-connect"
-                      ? "Talent Connect"
-                      : pageKey === "membership"
-                        ? "Membership"
-                        : pageKey
-                            .replace(/[-_]/g, " ")
-                            .replace(/\b\w/g, (char) => char.toUpperCase())
-              } Slider CMS`
+            ? `${pageKey === "home"
+              ? "Home Page"
+              : pageKey === "industry_insight"
+                ? "Industry Insight"
+                : pageKey === "talent-connect"
+                  ? "Talent Connect"
+                  : pageKey === "membership"
+                    ? "Membership"
+                    : pageKey
+                      .replace(/[-_]/g, " ")
+                      .replace(/\b\w/g, (char) => char.toUpperCase())
+            } Slider CMS`
             : "Slider CMS"}
         </h1>
 
         <p className="mt-1 text-sm text-slate-500">
           {isPageLocked
-            ? `Manage slider content for the ${
-                pageKey === "industry_insight"
-                  ? "Industry Insight"
-                  : pageKey === "talent-connect"
-                    ? "Talent Connect"
-                    : pageKey === "membership"
-                      ? "Membership"
-                      : "Home Page"
-              } only.`
+            ? `Manage slider content for the ${pageKey === "industry_insight"
+              ? "Industry Insight"
+              : pageKey === "talent-connect"
+                ? "Talent Connect"
+                : pageKey === "membership"
+                  ? "Membership"
+                  : "Home Page"
+            } only.`
             : "Manage slider content across your website pages."}
         </p>
       </div>
@@ -3109,11 +3107,10 @@ export default function ManageSliderCMS({
         )}
 
         <div
-          className={`grid gap-4 ${
-            isPageLocked && isSectionLocked
+          className={`grid gap-4 ${isPageLocked && isSectionLocked
               ? "sm:grid-cols-1"
               : "sm:grid-cols-2"
-          }`}
+            }`}
         >
 
           {!isPageLocked && (
@@ -3387,8 +3384,8 @@ export default function ManageSliderCMS({
 
                             return editingId
                               ? cards.find(
-                                  (item) => item._id === editingId
-                                )?.imageUrl || ""
+                                (item) => item._id === editingId
+                              )?.imageUrl || ""
                               : "";
                           });
                         }}

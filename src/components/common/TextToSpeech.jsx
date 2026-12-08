@@ -190,7 +190,7 @@ export default function TextToSpeech({
           </div>
 
           <div>
-            <p className="text-sm font-bold text-[#263247]">
+            <p className="text-sm font-semibold text-[#263247]">
               {title}
             </p>
 

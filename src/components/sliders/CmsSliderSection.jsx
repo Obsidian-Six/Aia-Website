@@ -100,7 +100,7 @@
 
 //         <div className="mx-auto max-w-5xl text-center">
 //           {section.heading && (
-//             <h2 className="mb-8 text-4xl font-black leading-[1.05] tracking-[-0.035em] text-[#1F2937] sm:mb-6 sm:text-5xl lg:mb-16 lg:text-[54px] font-semibold">
+//             <h2 className="mb-8 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-[#1F2937] sm:mb-6 sm:text-5xl lg:mb-16 lg:text-[54px] font-semibold">
 //               {section.heading}
 //             </h2>
 //           )}
@@ -293,7 +293,7 @@
 //         <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-12">
 //           <div className="mx-auto max-w-5xl text-center">
 //             {section.heading && (
-//               <h2 className="mb-8 text-4xl font-black leading-[1.05] tracking-[-0.035em] text-[#1F2937] sm:mb-6 sm:text-5xl lg:mb-16 lg:text-[54px] font-semibold">
+//               <h2 className="mb-8 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-[#1F2937] sm:mb-6 sm:text-5xl lg:mb-16 lg:text-[54px] font-semibold">
 //                 {section.heading}
 //               </h2>
 //             )}
@@ -419,7 +419,7 @@ export default function CmsSliderSection({
 
           const articles =
             articlesResult.status === "fulfilled" &&
-            Array.isArray(articlesResult.value)
+              Array.isArray(articlesResult.value)
               ? articlesResult.value
               : [];
 
@@ -490,15 +490,15 @@ export default function CmsSliderSection({
     const introSlides =
       section.intro?.enabled !== false && section.intro?.title
         ? [
-            {
-              id: "intro",
-              type: "intro",
-              // eyebrow: section.intro.eyebrow,
-              eyebrow: pageKey === "home" ? "Insights" : section.intro.eyebrow,
-              title: section.intro.title,
-              color: section.intro.color,
-            },
-          ]
+          {
+            id: "intro",
+            type: "intro",
+            // eyebrow: section.intro.eyebrow,
+            eyebrow: pageKey === "home" ? "Insights" : section.intro.eyebrow,
+            title: section.intro.title,
+            color: section.intro.color,
+          },
+        ]
         : [];
 
     // Existing manually added CMS cards.

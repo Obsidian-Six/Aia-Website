@@ -376,11 +376,11 @@
 //         {/* PAGE HEADER */}
 
 //         <header className="mb-7">
-//           <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-600">
+//           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
 //             AIA · {pageTitle} Page
 //           </p>
 
-//           <h1 className="mt-2 text-3xl font-bold text-slate-900">
+//           <h1 className="mt-2 text-3xl font-semibold text-slate-900">
 //             {isIAFSM ? "IAFSM Features CMS" : "Home Feature CMS"}
 //           </h1>
 
@@ -1154,11 +1154,11 @@ export default function ManageHomeFeatures({ pageKey = "home" }) {
         {/* PAGE HEADER */}
 
         <header className="mb-7">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
             AIA · {pageTitle} Page
           </p>
 
-          <h1 className="mt-2 text-3xl font-bold text-slate-900">
+          <h1 className="mt-2 text-3xl font-semibold text-slate-900">
             {isIAFSM ? "IAFSM Features CMS" : "Home Feature CMS"}
           </h1>
 

@@ -1,21 +1,21 @@
 "use client";
 import React, { useState, useEffect } from 'react'
-import { 
-  BookOpen, 
-  Trash2, 
-  Edit3, 
-  Eye, 
-  Plus, 
-  Search, 
-  CheckCircle2, 
-  AlertCircle, 
-  Loader2, 
-  ExternalLink, 
-  Layers, 
-  Calendar, 
-  User, 
-  X, 
-  ChevronLeft, 
+import {
+  BookOpen,
+  Trash2,
+  Edit3,
+  Eye,
+  Plus,
+  Search,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  ExternalLink,
+  Layers,
+  Calendar,
+  User,
+  X,
+  ChevronLeft,
   ChevronRight,
   Star,
   RefreshCw
@@ -28,12 +28,12 @@ export default function AllPublications({ onNavigate }) {
   const [loading, setLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
   const [activeFilter, setActiveFilter] = useState('All')
-  
+
   // Modals state
   const [viewModalPub, setViewModalPub] = useState(null)
   const [editModalPub, setEditModalPub] = useState(null)
   const [deleteConfirmId, setDeleteConfirmId] = useState(null)
-  
+
   // Feedback
   const [feedback, setFeedback] = useState({ type: '', message: '' })
   const [actionLoading, setActionLoading] = useState(false)
@@ -154,11 +154,11 @@ export default function AllPublications({ onNavigate }) {
 
   return (
     <div className="w-full text-left space-y-6">
-      
+
       {/* Header & Quick Action */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#1E293B] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-[#1E293B] tracking-tight">
             All Publications
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-1">
@@ -178,7 +178,7 @@ export default function AllPublications({ onNavigate }) {
           {onNavigate && (
             <button
               onClick={() => onNavigate('add-publication')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#E25238] hover:bg-[#c9452e] text-white font-bold text-xs shadow-md transition"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#E25238] hover:bg-[#c9452e] text-white font-semibold text-xs shadow-md transition"
             >
               <Plus className="w-4 h-4" />
               <span>Add Publication</span>
@@ -189,9 +189,8 @@ export default function AllPublications({ onNavigate }) {
 
       {/* Feedback Toast */}
       {feedback.message && (
-        <div className={`p-4 rounded-xl text-xs flex items-center gap-2 border ${
-          feedback.type === 'success' ? 'bg-green-50 text-green-800 border-green-200' : 'bg-red-50 text-red-800 border-red-200'
-        }`}>
+        <div className={`p-4 rounded-xl text-xs flex items-center gap-2 border ${feedback.type === 'success' ? 'bg-green-50 text-green-800 border-green-200' : 'bg-red-50 text-red-800 border-red-200'
+          }`}>
           {feedback.type === 'success' ? <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" /> : <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />}
           <span>{feedback.message}</span>
         </div>
@@ -199,7 +198,7 @@ export default function AllPublications({ onNavigate }) {
 
       {/* Filter & Search Bar */}
       <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
-        
+
         {/* Search */}
         <div className="relative w-full md:w-80">
           <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -218,9 +217,8 @@ export default function AllPublications({ onNavigate }) {
             <button
               key={cat}
               onClick={() => setActiveFilter(cat)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap ${
-                activeFilter === cat ? 'bg-[#1E293B] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${activeFilter === cat ? 'bg-[#1E293B] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`}
             >
               {cat}
             </button>
@@ -239,7 +237,7 @@ export default function AllPublications({ onNavigate }) {
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center text-gray-500 space-y-3">
             <BookOpen className="w-10 h-10 mx-auto text-gray-300" />
-            <p className="text-sm font-bold text-gray-700">No publications found</p>
+            <p className="text-sm font-semibold text-gray-700">No publications found</p>
             <p className="text-xs text-gray-400">Click "Add Publication" to create your first article.</p>
           </div>
         ) : (
@@ -272,7 +270,7 @@ export default function AllPublications({ onNavigate }) {
                             onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=200&h=200&fit=crop' }}
                           />
                           <div className="truncate">
-                            <h4 className="font-bold text-gray-900 truncate text-xs leading-snug">
+                            <h4 className="font-semibold text-gray-900 truncate text-xs leading-snug">
                               {pub.title}
                             </h4>
                             <p className="text-[11px] text-gray-500 line-clamp-1 mt-0.5">
@@ -295,7 +293,7 @@ export default function AllPublications({ onNavigate }) {
 
                       {/* Category */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <span className="px-2.5 py-1 rounded-md bg-orange-50 border border-orange-200 text-[#E25238] font-bold text-[11px]">
+                        <span className="px-2.5 py-1 rounded-md bg-orange-50 border border-orange-200 text-[#E25238] font-semibold text-[11px]">
                           {pub.category || 'Article'}
                         </span>
                       </td>
@@ -318,11 +316,10 @@ export default function AllPublications({ onNavigate }) {
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <button
                           onClick={() => handleToggleActive(pub)}
-                          className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold transition border ${
-                            pub.isActive
-                              ? 'bg-green-100 text-green-800 border-green-200'
-                              : 'bg-gray-100 text-gray-600 border-gray-200'
-                          }`}
+                          className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold transition border ${pub.isActive
+                            ? 'bg-green-100 text-green-800 border-green-200'
+                            : 'bg-gray-100 text-gray-600 border-gray-200'
+                            }`}
                         >
                           {pub.isActive ? 'Active' : 'Hidden'}
                         </button>
@@ -372,21 +369,21 @@ export default function AllPublications({ onNavigate }) {
       {deleteConfirmId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
           <div className="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl border border-gray-200 space-y-4 text-left">
-            <h3 className="text-base font-bold text-gray-900">Delete Publication?</h3>
+            <h3 className="text-base font-semibold text-gray-900">Delete Publication?</h3>
             <p className="text-xs text-gray-500 leading-relaxed">
               Are you sure you want to delete this publication? This action will permanently remove it from MongoDB and public listing.
             </p>
             <div className="flex justify-end gap-2 pt-2">
               <button
                 onClick={() => setDeleteConfirmId(null)}
-                className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200"
+                className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200"
               >
                 Cancel
               </button>
               <button
                 onClick={() => handleDelete(deleteConfirmId)}
                 disabled={actionLoading}
-                className="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-700 shadow"
+                className="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-700 shadow"
               >
                 {actionLoading ? 'Deleting...' : 'Delete'}
               </button>
@@ -406,11 +403,11 @@ export default function AllPublications({ onNavigate }) {
               <X className="w-5 h-5" />
             </button>
 
-            <span className="px-2.5 py-1 rounded bg-orange-100 text-[#E25238] text-xs font-bold">
+            <span className="px-2.5 py-1 rounded bg-orange-100 text-[#E25238] text-xs font-semibold">
               {viewModalPub.category}
             </span>
 
-            <h2 className="text-xl font-bold text-gray-900">{viewModalPub.title}</h2>
+            <h2 className="text-xl font-semibold text-gray-900">{viewModalPub.title}</h2>
 
             {viewModalPub.images && viewModalPub.images.length > 0 && (
               <div className="grid grid-cols-2 gap-2">
@@ -429,7 +426,7 @@ export default function AllPublications({ onNavigate }) {
                 href={viewModalPub.link}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E25238] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E25238] hover:underline"
               >
                 <span>Read source document</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -443,9 +440,9 @@ export default function AllPublications({ onNavigate }) {
       {editModalPub && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
           <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-gray-200 text-left space-y-5 relative">
-            
+
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-              <h3 className="text-lg font-black text-gray-900">Edit Publication</h3>
+              <h3 className="text-lg font-semibold text-gray-900">Edit Publication</h3>
               <button
                 onClick={() => setEditModalPub(null)}
                 className="p-1.5 rounded-full hover:bg-gray-100 text-gray-500"
@@ -455,10 +452,10 @@ export default function AllPublications({ onNavigate }) {
             </div>
 
             <form onSubmit={handleSaveEdit} className="space-y-4">
-              
+
               {/* Title */}
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Title</label>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Title</label>
                 <input
                   type="text"
                   value={editTitle}
@@ -470,7 +467,7 @@ export default function AllPublications({ onNavigate }) {
 
               {/* Description */}
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Description / Content</label>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Description / Content</label>
                 <textarea
                   rows={4}
                   value={editDescription}
@@ -482,7 +479,7 @@ export default function AllPublications({ onNavigate }) {
 
               {/* Link */}
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Link URL</label>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Link URL</label>
                 <input
                   type="text"
                   value={editLink}
@@ -495,7 +492,7 @@ export default function AllPublications({ onNavigate }) {
               {/* Category, Date, Author */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Category</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Category</label>
                   <select
                     value={editCategory}
                     onChange={(e) => setEditCategory(e.target.value)}
@@ -512,7 +509,7 @@ export default function AllPublications({ onNavigate }) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Date</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Date</label>
                   <input
                     type="text"
                     value={editDate}
@@ -522,7 +519,7 @@ export default function AllPublications({ onNavigate }) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Author</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Author</label>
                   <input
                     type="text"
                     value={editAuthor}
@@ -534,8 +531,8 @@ export default function AllPublications({ onNavigate }) {
 
               {/* Images Manager in Edit */}
               <div className="space-y-2 pt-2 border-t border-gray-100">
-                <label className="block text-xs font-bold text-gray-700">Manage Images ({editImages.length})</label>
-                
+                <label className="block text-xs font-semibold text-gray-700">Manage Images ({editImages.length})</label>
+
                 <div className="flex items-center gap-2">
                   <input
                     type="url"
@@ -552,7 +549,7 @@ export default function AllPublications({ onNavigate }) {
                         setEditUrlInput('')
                       }
                     }}
-                    className="px-3 py-1.5 bg-slate-800 text-white rounded-xl text-xs font-bold"
+                    className="px-3 py-1.5 bg-slate-800 text-white rounded-xl text-xs font-semibold"
                   >
                     Add
                   </button>
@@ -563,7 +560,7 @@ export default function AllPublications({ onNavigate }) {
                     <div key={idx} className="relative rounded-xl overflow-hidden aspect-video bg-slate-900 border border-gray-200 group">
                       <OptimizedImage src={img} alt="" className="w-full h-full object-cover" />
                       {idx === 0 && (
-                        <span className="absolute top-1 left-1 px-1 rounded bg-[#E25238] text-white text-[8px] font-bold">
+                        <span className="absolute top-1 left-1 px-1 rounded bg-[#E25238] text-white text-[8px] font-semibold">
                           Cover
                         </span>
                       )}
@@ -584,14 +581,14 @@ export default function AllPublications({ onNavigate }) {
                 <button
                   type="button"
                   onClick={() => setEditModalPub(null)}
-                  className="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200"
+                  className="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={actionLoading}
-                  className="px-6 py-2.5 rounded-xl bg-[#E25238] hover:bg-[#c9452e] text-white text-xs font-bold shadow transition"
+                  className="px-6 py-2.5 rounded-xl bg-[#E25238] hover:bg-[#c9452e] text-white text-xs font-semibold shadow transition"
                 >
                   {actionLoading ? 'Saving...' : 'Save Changes'}
                 </button>

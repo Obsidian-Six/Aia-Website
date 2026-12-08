@@ -27,13 +27,13 @@
 //   const processFiles = (files) => {
 //     setErrorMsg('')
 //     setSuccessMsg('')
-    
+
 //     // Max 3 images validation
 //     const totalFiles = [...selectedFiles, ...files].slice(0, 3)
 //     if (totalFiles.length > 3) {
 //       setErrorMsg('You can upload a maximum of 3 banner images at a time.')
 //     }
-    
+
 //     setSelectedFiles(totalFiles)
 
 //     // Generate previews
@@ -94,23 +94,23 @@
 
 //   return (
 //     <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8">
-      
+
 //       {/* Upload Card matching Image 2 design */}
 //       <div className="bg-white rounded-2xl border border-gray-200/90 shadow-sm overflow-hidden text-left">
-        
+
 //         {/* Card Header matching Image 2 */}
 //         <div className="bg-[#F4F8FF] px-6 py-4 border-b border-gray-100 flex items-center gap-3">
 //           <div className="w-8 h-8 rounded-lg bg-[#E0EDFF] text-[#2563EB] flex items-center justify-center shadow-xs">
 //             <ImageIcon className="w-4 h-4" />
 //           </div>
-//           <h2 className="text-base sm:text-lg font-bold text-[#1E293B]">
+//           <h2 className="text-base sm:text-lg font-semibold text-[#1E293B]">
 //             Upload Home Banner Images (Max 3)
 //           </h2>
 //         </div>
 
 //         {/* Card Body */}
 //         <div className="p-6 sm:p-8 space-y-6">
-          
+
 //           {/* Banner Name / Title Input */}
 //           <div>
 //             <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">
@@ -146,7 +146,7 @@
 //             </div>
 
 //             <p className="text-base text-gray-700 font-semibold mb-1">
-//               Drop your images here, or <span className="text-[#2563EB] underline font-bold">browse</span>
+//               Drop your images here, or <span className="text-[#2563EB] underline font-semibold">browse</span>
 //             </p>
 //             <p className="text-xs text-gray-400">
 //               Supports JPG, PNG, GIF — Max 3 images
@@ -173,7 +173,7 @@
 //                     >
 //                       <Trash2 className="w-3.5 h-3.5" />
 //                     </button>
-//                     <span className="absolute bottom-1 left-2 text-[10px] font-bold text-white bg-black/60 px-2 py-0.5 rounded">
+//                     <span className="absolute bottom-1 left-2 text-[10px] font-semibold text-white bg-black/60 px-2 py-0.5 rounded">
 //                       Image {idx + 1}
 //                     </span>
 //                   </div>
@@ -435,7 +435,7 @@
 //           </div>
 
 //           <div>
-//             <h2 className="font-bold text-slate-800">
+//             <h2 className="font-semibold text-slate-800">
 //               Home Hero Video CMS
 //             </h2>
 //             <p className="text-xs text-slate-500">
@@ -571,7 +571,7 @@
 
 //           {/* Hero content */}
 //           <div className="space-y-5 border-t pt-5">
-//             <h3 className="font-bold text-slate-800">
+//             <h3 className="font-semibold text-slate-800">
 //               Hero Content Settings
 //             </h3>
 
@@ -692,8 +692,8 @@ const getAdminAuthHeaders = () => {
 
   return token
     ? {
-        Authorization: `Bearer ${token}`,
-      }
+      Authorization: `Bearer ${token}`,
+    }
     : {};
 };
 
@@ -758,61 +758,61 @@ export default function AddHomeBanner({ onBannerAdded }) {
   // FETCH EXISTING HOME HERO
   // ==========================================
 
- const fetchSavedBanner = async () => {
-  setFetching(true);
-  setErrorMsg("");
+  const fetchSavedBanner = async () => {
+    setFetching(true);
+    setErrorMsg("");
 
-  try {
-    const response = await fetch(`${API_URL}/banners`, {
-      method: "GET",
-      headers: {
-        ...getAdminAuthHeaders(),
-      },
-    });
-
-    const result = await response.json();
-
-    if (!response.ok || !result.success) {
-      throw new Error(
-        result.message || "Unable to fetch Home Hero."
-      );
-    }
-
-    const banners = Array.isArray(result.data)
-      ? result.data
-      : [];
-
-    const activeBanner = banners.find(
-      (banner) => banner.isActive === true
-    );
-
-    if (activeBanner) {
-      setSavedBanner(activeBanner);
-
-      setForm({
-        title: activeBanner.title || "",
-        description: activeBanner.description || "",
-        ctaPrimaryText: activeBanner.ctaPrimaryText || "",
-        ctaPrimaryUrl: activeBanner.ctaPrimaryUrl || "",
-        ctaSecondaryText:
-          activeBanner.ctaSecondaryText || "",
-        ctaSecondaryUrl:
-          activeBanner.ctaSecondaryUrl || "",
+    try {
+      const response = await fetch(`${API_URL}/banners`, {
+        method: "GET",
+        headers: {
+          ...getAdminAuthHeaders(),
+        },
       });
 
-      setVideoPreview(getVideoUrl(activeBanner.videoUrl));
-    } else {
-      setSavedBanner(null);
-      setForm(initialForm);
-      setVideoPreview("");
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || "Unable to fetch Home Hero."
+        );
+      }
+
+      const banners = Array.isArray(result.data)
+        ? result.data
+        : [];
+
+      const activeBanner = banners.find(
+        (banner) => banner.isActive === true
+      );
+
+      if (activeBanner) {
+        setSavedBanner(activeBanner);
+
+        setForm({
+          title: activeBanner.title || "",
+          description: activeBanner.description || "",
+          ctaPrimaryText: activeBanner.ctaPrimaryText || "",
+          ctaPrimaryUrl: activeBanner.ctaPrimaryUrl || "",
+          ctaSecondaryText:
+            activeBanner.ctaSecondaryText || "",
+          ctaSecondaryUrl:
+            activeBanner.ctaSecondaryUrl || "",
+        });
+
+        setVideoPreview(getVideoUrl(activeBanner.videoUrl));
+      } else {
+        setSavedBanner(null);
+        setForm(initialForm);
+        setVideoPreview("");
+      }
+    } catch (error) {
+      console.error("Fetch Home Hero:", error);
+      setErrorMsg(error.message);
+    } finally {
+      setFetching(false);
     }
-  } catch (error) {
-    console.error("Fetch Home Hero:", error);
-    setErrorMsg(error.message);
-  } finally {
-    setFetching(false);
-  }
-};
+  };
 
   useEffect(() => {
     fetchSavedBanner();
@@ -1060,7 +1060,7 @@ export default function AddHomeBanner({ onBannerAdded }) {
           </div>
 
           <div>
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="text-xl font-semibold text-slate-900">
               Home Hero CMS
             </h2>
 

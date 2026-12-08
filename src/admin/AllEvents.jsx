@@ -16,7 +16,7 @@ import {
   EyeOff,
 } from "lucide-react";
 import {
-  getEvents,
+  getAdminEvents,
   deleteEvent,
   updateEvent,
 } from "../services/api";
@@ -24,6 +24,7 @@ import OptimizedImage from "@/components/common/OptimizedImage";
 
 const categories = [
   "All Events",
+  "Drafts",
   "Conference",
   "Workshops",
   "Webinars",
@@ -61,7 +62,7 @@ export default function AllEvents({ onNavigate }) {
     setLoading(true);
 
     try {
-      const data = await getEvents();
+      const data = await getAdminEvents();
       setEvents(Array.isArray(data) ? data : []);
     } catch (error) {
       console.error("Unable to fetch events:", error);
@@ -77,6 +78,9 @@ export default function AllEvents({ onNavigate }) {
 
   const filteredEvents = useMemo(() => {
     if (activeCategory === "All Events") return events;
+    if (activeCategory === "Drafts") {
+      return events.filter((event) => event.status === "draft");
+    }
 
     return events.filter(
       (event) => normalizeCategory(event.category) === activeCategory
@@ -85,6 +89,9 @@ export default function AllEvents({ onNavigate }) {
 
   const categoryCount = (category) => {
     if (category === "All Events") return events.length;
+    if (category === "Drafts") {
+      return events.filter((event) => event.status === "draft").length;
+    }
 
     return events.filter(
       (event) => normalizeCategory(event.category) === category
@@ -120,15 +127,29 @@ export default function AllEvents({ onNavigate }) {
   const toggleStatus = async (event) => {
     const nextStatus = event.isActive === false;
 
+    if (nextStatus && event.status === "draft" && !event.imageUrl) {
+      alert(
+        "Please click Resume Draft / Edit to upload required images and complete details before publishing this draft."
+      );
+      return;
+    }
+
     setActionLoading(event._id);
 
     try {
-      await updateEvent(event._id, { isActive: nextStatus });
+      await updateEvent(event._id, {
+        isActive: nextStatus,
+        ...(nextStatus ? { status: "published" } : {}),
+      });
 
       setEvents((prev) =>
         prev.map((item) =>
           item._id === event._id
-            ? { ...item, isActive: nextStatus }
+            ? {
+              ...item,
+              isActive: nextStatus,
+              ...(nextStatus ? { status: "published" } : {}),
+            }
             : item
         )
       );
@@ -153,13 +174,13 @@ export default function AllEvents({ onNavigate }) {
       {/* Header */}
       <div className="flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
-          <h2 className="text-xl font-black tracking-tight text-[#1E293B] sm:text-2xl">
+          <h2 className="text-xl font-semibold tracking-tight text-[#1E293B] sm:text-2xl">
             All Events & Exhibitions
           </h2>
           <p className="mt-1 text-sm text-gray-500">
             Manage event cards, categories, images and publishing status.
           </p>
-          <p className="mt-2 text-xs font-bold text-[#E25238]">
+          <p className="mt-2 text-xs font-semibold text-[#E25238]">
             {events.length} Total Events
           </p>
         </div>
@@ -179,7 +200,7 @@ export default function AllEvents({ onNavigate }) {
           <button
             type="button"
             onClick={() => onNavigate?.("add-event")}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#E25238] px-4 py-3 text-xs font-bold text-white shadow hover:bg-[#C9452E]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#E25238] px-4 py-3 text-xs font-semibold text-white shadow hover:bg-[#C9452E]"
           >
             <Plus className="h-4 w-4" />
             Add New Event
@@ -203,19 +224,17 @@ export default function AllEvents({ onNavigate }) {
               key={category}
               type="button"
               onClick={() => setActiveCategory(category)}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold transition ${
-                activeCategory === category
-                  ? "bg-[#E25238] text-white"
-                  : "bg-gray-100 text-gray-600 hover:bg-orange-50 hover:text-[#E25238]"
-              }`}
+              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition ${activeCategory === category
+                ? "bg-[#E25238] text-white"
+                : "bg-gray-100 text-gray-600 hover:bg-orange-50 hover:text-[#E25238]"
+                }`}
             >
               {category}
               <span
-                className={`rounded-full px-2 py-0.5 text-[10px] ${
-                  activeCategory === category
-                    ? "bg-white/20 text-white"
-                    : "bg-white text-gray-500"
-                }`}
+                className={`rounded-full px-2 py-0.5 text-[10px] ${activeCategory === category
+                  ? "bg-white/20 text-white"
+                  : "bg-white text-gray-500"
+                  }`}
               >
                 {categoryCount(category)}
               </span>
@@ -236,7 +255,7 @@ export default function AllEvents({ onNavigate }) {
             <Calendar className="h-6 w-6" />
           </div>
 
-          <h3 className="font-bold text-gray-700">No Events Found</h3>
+          <h3 className="font-semibold text-gray-700">No Events Found</h3>
           <p className="mt-1 text-sm text-gray-500">
             No events are available in this category.
           </p>
@@ -244,7 +263,7 @@ export default function AllEvents({ onNavigate }) {
           <button
             type="button"
             onClick={() => onNavigate?.("add-event")}
-            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#E25238] px-5 py-2.5 text-xs font-bold text-white"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#E25238] px-5 py-2.5 text-xs font-semibold text-white"
           >
             <Plus className="h-4 w-4" />
             Add Event
@@ -259,14 +278,21 @@ export default function AllEvents({ onNavigate }) {
             >
               {/* Event Image */}
               <div className="relative aspect-[16/9] overflow-hidden bg-gray-100">
-                <OptimizedImage
-                  src={event.imageUrl}
-                  alt={event.title || "Event"}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+                {event.imageUrl ? (
+                  <OptimizedImage
+                    src={event.imageUrl}
+                    alt={event.title || "Event"}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-slate-100 text-slate-400">
+                    <Calendar className="h-8 w-8" />
+                    <span className="text-xs font-semibold">Draft — No Poster Yet</span>
+                  </div>
+                )}
 
                 {event.date && (
-                  <span className="absolute bottom-3 right-3 rounded-md bg-[#E87568] px-3 py-2 text-[10px] font-bold text-white shadow">
+                  <span className="absolute bottom-3 right-3 rounded-md bg-[#E87568] px-3 py-2 text-[10px] font-semibold text-white shadow">
                     {event.date}
                   </span>
                 )}
@@ -279,23 +305,28 @@ export default function AllEvents({ onNavigate }) {
               {/* Event Details */}
               <div className="flex flex-1 flex-col p-5">
                 <div className="mb-3 flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-1 text-[10px] font-bold text-[#E25238]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-1 text-[10px] font-semibold text-[#E25238]">
                     <Tag className="h-3 w-3" />
                     {normalizeCategory(event.category)}
                   </span>
 
                   <span
-                    className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${
-                      event.isActive === false
+                    className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${event.status === "draft"
+                      ? "bg-amber-100 text-amber-800"
+                      : event.isActive === false
                         ? "bg-gray-100 text-gray-500"
                         : "bg-green-50 text-green-700"
-                    }`}
+                      }`}
                   >
-                    {event.isActive === false ? "Hidden" : "Published"}
+                    {event.status === "draft"
+                      ? "Draft"
+                      : event.isActive === false
+                        ? "Hidden"
+                        : "Published"}
                   </span>
                 </div>
 
-                <h3 className="line-clamp-2 text-base font-black leading-snug text-[#1E293B]">
+                <h3 className="line-clamp-2 text-base font-semibold leading-snug text-[#1E293B]">
                   {event.title || event.heading}
                 </h3>
 
@@ -320,17 +351,17 @@ export default function AllEvents({ onNavigate }) {
                   <button
                     type="button"
                     onClick={() => onNavigate?.("add-event", event)}
-                    className="inline-flex items-center gap-2 rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-blue-600 hover:bg-blue-100"
+                    className="inline-flex items-center gap-2 rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-600 hover:bg-blue-100"
                   >
                     <Edit className="h-3.5 w-3.5" />
-                    Edit
+                    {event.status === "draft" ? "Resume Draft" : "Edit"}
                   </button>
 
                   <button
                     type="button"
                     onClick={() => toggleStatus(event)}
                     disabled={actionLoading === event._id}
-                    className="inline-flex items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-xs font-bold text-amber-700 hover:bg-amber-100 disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-700 hover:bg-amber-100 disabled:opacity-50"
                   >
                     {event.isActive === false ? (
                       <>

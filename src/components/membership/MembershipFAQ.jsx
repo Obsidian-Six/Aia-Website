@@ -9,11 +9,11 @@ export default function MembershipFAQ({ faqs = [] }) {
 
   return (
     <section className="mt-16 sm:mt-20">
-      <p className="mb-1 font-poppins text-[10px] font-bold uppercase tracking-[0.2em] text-[#E87565]">
+      <p className="mb-1 font-poppins text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E87565]">
         FAQs
       </p>
 
-      <h2 className="mb-6 text-2xl font-black text-[#263247] sm:text-3xl">
+      <h2 className="mb-6 text-2xl font-semibold text-[#263247] sm:text-3xl">
         Questions.
       </h2>
 

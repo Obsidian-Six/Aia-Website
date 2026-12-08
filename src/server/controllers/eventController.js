@@ -8279,7 +8279,13 @@ function eventSectionPdfIds(sections) {
   return galleryCards.map((card) => card.pdfPublicId).filter(Boolean);
 }
 
-async function readEventSections(req, previous, uploadedIds, uploadedPdfIds = []) {
+async function readEventSections(
+  req,
+  previous,
+  uploadedIds,
+  uploadedPdfIds = [],
+  { allowDraft = false } = {}
+) {
   const raw = req.body.eventSections;
   const sectionFiles = (req.files || []).filter((file) => isEventSectionImage(file.fieldname));
   const sectionPdfFiles = (req.files || []).filter((file) => isGalleryCardPdf(file.fieldname));
@@ -8355,7 +8361,7 @@ async function readEventSections(req, previous, uploadedIds, uploadedPdfIds = []
     const pdfFile = pdfField ? pdfFiles.get(pdfField) : null;
     const name = trim(inputCard?.name);
     const imageUrl = trim(inputCard?.imageUrl);
-    if (!name || (!file && !existingImages.has(imageUrl))) {
+    if (!allowDraft && (!name || (!file && !existingImages.has(imageUrl)))) {
       throw invalid("Each speaker and gallery card needs a name and image.");
     }
 
@@ -8408,13 +8414,13 @@ async function readEventSections(req, previous, uploadedIds, uploadedPdfIds = []
 
   const speakers = input.speakers.map((card, index) => normalizeCard(card, `speakerImage_${index}`, speakersFolder));
   const gallery = input.gallery.map((group, index) => {
-    if (!trim(group?.heading) || !Array.isArray(group.cards) || !group.cards.length) {
+    if (!allowDraft && (!trim(group?.heading) || !Array.isArray(group.cards) || !group.cards.length)) {
       throw invalid("Each gallery session needs a heading and at least one card.");
     }
     return {
-      heading: trim(group.heading),
-      description: trim(group.description),
-      cards: group.cards.map((card, cardIndex) =>
+      heading: trim(group?.heading),
+      description: trim(group?.description),
+      cards: (Array.isArray(group?.cards) ? group.cards : []).map((card, cardIndex) =>
         normalizeCard(
           card,
           `galleryImage_${index}_${cardIndex}`,
@@ -8675,7 +8681,7 @@ const getAllPublicIds = (event) => {
 
 export const getEvents = async (_req, res) => {
   try {
-    const events = await Event.find({ isActive: true })
+    const events = await Event.find({ isActive: true, status: { $ne: "draft" } })
       .sort({ order: 1, createdAt: -1 })
       .lean();
 
@@ -8723,6 +8729,7 @@ export const getEventBySlug = async (req, res) => {
     const event = await Event.findOne({
       slug: req.params.slug,
       isActive: true,
+      status: { $ne: "draft" },
     }).lean();
 
     if (!event) {
@@ -8760,6 +8767,12 @@ export const createEvent = async (req, res) => {
   const files = getFilesByField(req.files);
 
   try {
+    const status =
+      String(req.body.status || "published").trim().toLowerCase() === "draft"
+        ? "draft"
+        : "published";
+    const isDraft = status === "draft";
+
     const title = String(
       req.body.title || req.body.heading || ""
     ).trim();
@@ -8768,13 +8781,12 @@ export const createEvent = async (req, res) => {
       req.body.description || req.body.text || ""
     ).trim();
 
-    const eventLink = String(
-      req.body.eventLink || req.body.link || ""
-    ).trim();
-
-    const category = String(
+    const rawCategory = String(
       req.body.category || "Conference"
     ).trim();
+    const category = isDraft && !allowedCategories.includes(rawCategory)
+      ? "Conference"
+      : rawCategory;
 
     const orderValidation = validateOrder(req.body.order);
 
@@ -8788,7 +8800,9 @@ export const createEvent = async (req, res) => {
     if (!title || title.length > 70) {
       return res.status(400).json({
         success: false,
-        message: "Event heading is required and must be under 70 characters.",
+        message: isDraft
+          ? "Event heading is required (under 70 characters) to save a draft."
+          : "Event heading is required and must be under 70 characters.",
       });
     }
 
@@ -8799,21 +8813,27 @@ export const createEvent = async (req, res) => {
       });
     }
 
-    if (!eventLink) {
+    const slug = await makeUniqueSlug(title);
+    const rawEventLink = String(
+      req.body.eventLink || req.body.link || ""
+    ).trim();
+    const eventLink = isDraft ? rawEventLink || `/events/${slug}` : rawEventLink;
+
+    if (!isDraft && !eventLink) {
       return res.status(400).json({
         success: false,
         message: "Event redirect link is required.",
       });
     }
 
-    if (!allowedCategories.includes(category)) {
+    if (!isDraft && !allowedCategories.includes(category)) {
       return res.status(400).json({
         success: false,
         message: "Invalid event category.",
       });
     }
 
-    if (!files.image) {
+    if (!isDraft && !files.image) {
       return res.status(400).json({
         success: false,
         message: "Event card image is required.",
@@ -8821,13 +8841,21 @@ export const createEvent = async (req, res) => {
     }
 
     const detailPage = cleanDetailPage(req.body.detailPage);
-    const eventSections = await readEventSections(req, undefined, uploadedSectionIds, uploadedSectionPdfIds);
+    const eventSections = await readEventSections(
+      req,
+      undefined,
+      uploadedSectionIds,
+      uploadedSectionPdfIds,
+      { allowDraft: isDraft }
+    );
     const eventContent = await readEventContent(req, undefined, uploadedResourceIds);
 
-    uploadedCard = await uploadFile(
-      files.image,
-      `${EVENT_FOLDER}/Event-Posters`
-    );
+    if (files.image) {
+      uploadedCard = await uploadFile(
+        files.image,
+        `${EVENT_FOLDER}/Event-Posters`
+      );
+    }
 
     const detailResult = await uploadDetailImages(
       detailPage,
@@ -8842,8 +8870,6 @@ export const createEvent = async (req, res) => {
       );
     }
 
-    const slug = await makeUniqueSlug(title);
-
     const eventOrder =
       orderValidation.value !== null
         ? orderValidation.value
@@ -8857,15 +8883,20 @@ export const createEvent = async (req, res) => {
       date: String(req.body.date || "").trim(),
       category,
 
-      imageUrl: uploadedCard.url,
-      imagePublicId: uploadedCard.publicId,
+      imageUrl: uploadedCard?.url || "",
+      imagePublicId: uploadedCard?.publicId || "",
 
       detailPage,
       eventSections,
       eventContent,
 
       order: eventOrder,
-      isActive: normalizeBoolean(req.body.isActive),
+      status,
+      isActive: isDraft
+        ? false
+        : req.body.isActive !== undefined
+          ? normalizeBoolean(req.body.isActive)
+          : true,
 
       brochurePublicId: uploadedBrochure?.publicId || "",
       brochureFileName: uploadedBrochure?.fileName || "",
@@ -8877,7 +8908,9 @@ export const createEvent = async (req, res) => {
     return res.status(201).json({
       success: true,
       data: event,
-      message: "Event created successfully.",
+      message: isDraft
+        ? "Event saved as draft."
+        : "Event created successfully.",
     });
   } catch (error) {
     if (!saved) {
@@ -8951,6 +8984,16 @@ export const updateEvent = async (req, res) => {
       });
     }
 
+    const requestedStatus =
+      req.body.status !== undefined
+        ? String(req.body.status).trim().toLowerCase() === "draft"
+          ? "draft"
+          : "published"
+        : event.status === "draft"
+          ? "draft"
+          : "published";
+    const isDraft = requestedStatus === "draft";
+
     const title = String(
       req.body.title ?? req.body.heading ?? event.title
     ).trim();
@@ -8963,9 +9006,12 @@ export const updateEvent = async (req, res) => {
       req.body.eventLink ?? req.body.link ?? event.eventLink
     ).trim();
 
-    const category = String(
+    const rawCategory = String(
       req.body.category ?? event.category
     ).trim();
+    const category = isDraft && !allowedCategories.includes(rawCategory)
+      ? "Conference"
+      : rawCategory;
 
     const orderValidation = validateOrder(req.body.order);
 
@@ -8979,7 +9025,9 @@ export const updateEvent = async (req, res) => {
     if (!title || title.length > 70) {
       return res.status(400).json({
         success: false,
-        message: "Event heading is required and must be under 70 characters.",
+        message: isDraft
+          ? "Event heading is required (under 70 characters) to save a draft."
+          : "Event heading is required and must be under 70 characters.",
       });
     }
 
@@ -8990,17 +9038,24 @@ export const updateEvent = async (req, res) => {
       });
     }
 
-    if (!eventLink) {
+    if (!isDraft && !eventLink) {
       return res.status(400).json({
         success: false,
         message: "Event redirect link is required.",
       });
     }
 
-    if (!allowedCategories.includes(category)) {
+    if (!isDraft && !allowedCategories.includes(category)) {
       return res.status(400).json({
         success: false,
         message: "Invalid event category.",
+      });
+    }
+
+    if (!isDraft && !files.image && !event.imageUrl) {
+      return res.status(400).json({
+        success: false,
+        message: "Event card image is required before publishing.",
       });
     }
 
@@ -9015,7 +9070,13 @@ export const updateEvent = async (req, res) => {
 
     const oldSectionImageIds = new Set(eventSectionImageIds(event.eventSections));
     const oldSectionPdfIds = new Set(eventSectionPdfIds(event.eventSections));
-    const eventSections = await readEventSections(req, event.eventSections, uploadedSectionIds, uploadedSectionPdfIds);
+    const eventSections = await readEventSections(
+      req,
+      event.eventSections,
+      uploadedSectionIds,
+      uploadedSectionPdfIds,
+      { allowDraft: isDraft }
+    );
     const oldResourceIds = new Set(resourceIds(event.eventContent));
     const eventContent = await readEventContent(req, event.eventContent, uploadedResourceIds);
 
@@ -9064,8 +9125,14 @@ export const updateEvent = async (req, res) => {
       event.order = orderValidation.value;
     }
 
-    if (req.body.isActive !== undefined) {
+    event.status = requestedStatus;
+
+    if (isDraft) {
+      event.isActive = false;
+    } else if (req.body.isActive !== undefined) {
       event.isActive = normalizeBoolean(req.body.isActive);
+    } else if (event.status === "published" && req.body.status === "published") {
+      event.isActive = true;
     }
 
     if (uploadedCard) {
@@ -9149,7 +9216,9 @@ export const updateEvent = async (req, res) => {
     return res.json({
       success: true,
       data: event,
-      message: "Event updated successfully.",
+      message: isDraft
+        ? "Event draft updated successfully."
+        : "Event updated successfully.",
     });
   } catch (error) {
     if (!saved) {

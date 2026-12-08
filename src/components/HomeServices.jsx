@@ -36,21 +36,21 @@ export default function HomeServices() {
 
   return (
     <section id="services" className="py-24 bg-white font-sans relative overflow-hidden text-left">
-      
+
       {/* Background Micro-Grid Texture */}
-      <div 
+      <div
         className="absolute inset-0 opacity-40 pointer-events-none bg-repeat bg-[length:360px_360px]"
         style={{ backgroundImage: `url('/grid-bg.png')` }}
       ></div>
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        
+
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 text-[#E25238] text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 text-[#E25238] text-xs font-semibold uppercase tracking-wider">
             <span>Specialized Offerings</span>
           </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-[52px] font-black text-[#1F2937] tracking-tight">
+          <h2 className="text-4xl sm:text-5xl lg:text-[52px] font-semibold text-[#1F2937] tracking-tight">
             Our Services & Programs
           </h2>
           <p className="text-sm sm:text-base text-gray-600 leading-relaxed font-normal">
@@ -81,7 +81,7 @@ export default function HomeServices() {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl sm:text-2xl font-black text-[#1F2937] leading-snug tracking-tight group-hover:text-[#E25238] transition-colors">
+                <h3 className="text-xl sm:text-2xl font-semibold text-[#1F2937] leading-snug tracking-tight group-hover:text-[#E25238] transition-colors">
                   {service.title}
                 </h3>
 
@@ -93,7 +93,7 @@ export default function HomeServices() {
                 {/* Highlights */}
                 {service.highlights && service.highlights.length > 0 && (
                   <div className="pt-2 border-t border-gray-100 space-y-2">
-                    <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+                    <div className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
                       Program Highlights
                     </div>
                     <ul className="space-y-1.5">
@@ -112,7 +112,7 @@ export default function HomeServices() {
               <div className="pt-6 mt-6 border-t border-gray-100 flex items-center justify-between">
                 <a
                   href="#build-factory"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-[#E25238] group-hover:underline"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#E25238] group-hover:underline"
                 >
                   <span>Explore Program</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -120,7 +120,7 @@ export default function HomeServices() {
 
                 <a
                   href="#build-factory"
-                  className="px-4 py-2 rounded-xl bg-white border border-[#E25238] text-[#E25238] hover:bg-[#E25238] hover:text-white text-xs font-bold transition shadow-xs"
+                  className="px-4 py-2 rounded-xl bg-white border border-[#E25238] text-[#E25238] hover:bg-[#E25238] hover:text-white text-xs font-semibold transition shadow-xs"
                 >
                   Enroll
                 </a>

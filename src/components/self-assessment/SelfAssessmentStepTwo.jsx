@@ -20,7 +20,7 @@ const SelfAssessmentStepTwo = ({
   return (
     <div>
       <div className="mb-9">
-        <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#E25238]">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#E25238]">
           Manufacturers Self-Assessment
         </p>
 
@@ -34,7 +34,7 @@ const SelfAssessmentStepTwo = ({
           Step 2 of 3
         </p>
 
-        <h1 className="text-3xl font-bold tracking-tight text-[#172033] sm:text-4xl">
+        <h1 className="text-3xl font-semibold tracking-tight text-[#172033] sm:text-4xl">
           Manufacturing Self-Assessment
         </h1>
 
@@ -51,7 +51,7 @@ const SelfAssessmentStepTwo = ({
             <ClipboardList size={20} />
           </div>
           <div>
-            <p className="text-sm font-bold text-[#172033]">
+            <p className="text-sm font-semibold text-[#172033]">
               Assessment Questions
             </p>
             <p className="mt-1 text-xs text-gray-500">
@@ -60,7 +60,7 @@ const SelfAssessmentStepTwo = ({
           </div>
         </div>
 
-        <span className="whitespace-nowrap rounded-full bg-[#FCECE8] px-3 py-1.5 text-xs font-bold text-[#C9442D]">
+        <span className="whitespace-nowrap rounded-full bg-[#FCECE8] px-3 py-1.5 text-xs font-semibold text-[#C9442D]">
           {Object.values(responses).filter(Boolean).length}/{sections.length}{" "}
           Completed
         </span>
@@ -78,7 +78,7 @@ const SelfAssessmentStepTwo = ({
               </div>
 
               <div className="min-w-0 flex-1">
-                <h2 className="text-lg font-bold text-[#172033] sm:text-xl">
+                <h2 className="text-lg font-semibold text-[#172033] sm:text-xl">
                   {section.title}
                 </h2>
 
@@ -112,11 +112,10 @@ const SelfAssessmentStepTwo = ({
                 onChange={(e) =>
                   onResponseChange(section._id, e.target.value)
                 }
-                className={`mt-4 w-full rounded-lg border bg-white px-4 py-3.5 text-sm outline-none transition focus:border-[#E25238] focus:ring-2 focus:ring-[#E25238]/10 ${
-                  responses[section._id]
+                className={`mt-4 w-full rounded-lg border bg-white px-4 py-3.5 text-sm outline-none transition focus:border-[#E25238] focus:ring-2 focus:ring-[#E25238]/10 ${responses[section._id]
                     ? "border-[#E25238]/50 text-[#172033]"
                     : "border-[#DDE1E8] text-gray-400"
-                }`}
+                  }`}
               >
                 <option value="" disabled>
                   Select your response...
@@ -151,7 +150,7 @@ const SelfAssessmentStepTwo = ({
           type="button"
           onClick={onBack}
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#DDE1E8] bg-white px-6 py-3.5 text-sm font-bold text-[#293449] transition hover:border-[#E25238] hover:text-[#E25238] disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#DDE1E8] bg-white px-6 py-3.5 text-sm font-semibold text-[#293449] transition hover:border-[#E25238] hover:text-[#E25238] disabled:opacity-50"
         >
           <ArrowLeft size={17} />
           Previous Step
@@ -161,7 +160,7 @@ const SelfAssessmentStepTwo = ({
           type="button"
           onClick={onSubmit}
           disabled={submitting || sections.length === 0}
-          className="inline-flex items-center justify-center gap-3 rounded-lg bg-[#E25238] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#C9442D] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-3 rounded-lg bg-[#E25238] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#C9442D] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? (
             <>

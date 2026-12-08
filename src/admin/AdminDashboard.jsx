@@ -28,7 +28,7 @@
 
 //   return (
 //     <div className="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 text-left space-y-8">
-      
+
 //       {/* Welcome Banner */}
 //       <div className="bg-gradient-to-r from-[#1E3A8A] to-[#2563EB] rounded-3xl p-8 text-white shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
 //         <div className="space-y-2">
@@ -36,7 +36,7 @@
 //             <Database className="w-3.5 h-3.5 text-blue-200" />
 //             <span>MongoDB Atlas Live</span>
 //           </div>
-//           <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
+//           <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
 //             AIA Dynamic CMS Portal
 //           </h1>
 //           <p className="text-sm text-blue-100 max-w-xl leading-relaxed">
@@ -47,20 +47,20 @@
 //         <div className="flex flex-wrap gap-3">
 //           <button 
 //             onClick={() => onNavigate('add-publication')}
-//             className="px-5 py-2.5 rounded-xl bg-[#E25238] hover:bg-[#c9452e] text-white font-bold text-xs shadow-md transition active:scale-95 flex items-center gap-1.5"
+//             className="px-5 py-2.5 rounded-xl bg-[#E25238] hover:bg-[#c9452e] text-white font-semibold text-xs shadow-md transition active:scale-95 flex items-center gap-1.5"
 //           >
 //             <BookOpen className="w-3.5 h-3.5" />
 //             <span>+ Add Publication</span>
 //           </button>
 //           <button 
 //             onClick={() => onNavigate('add-event')}
-//             className="px-5 py-2.5 rounded-xl bg-white text-[#1E3A8A] font-bold text-xs shadow-md hover:bg-blue-50 transition active:scale-95"
+//             className="px-5 py-2.5 rounded-xl bg-white text-[#1E3A8A] font-semibold text-xs shadow-md hover:bg-blue-50 transition active:scale-95"
 //           >
 //             + Add Event
 //           </button>
 //           <button 
 //             onClick={() => onNavigate('add-pillar-footprint')}
-//             className="px-5 py-2.5 rounded-xl bg-blue-900/60 hover:bg-blue-900 text-white font-bold text-xs border border-white/20 transition active:scale-95"
+//             className="px-5 py-2.5 rounded-xl bg-blue-900/60 hover:bg-blue-900 text-white font-semibold text-xs border border-white/20 transition active:scale-95"
 //           >
 //             + Add Footprint
 //           </button>
@@ -69,7 +69,7 @@
 
 //       {/* Real Metrics Grid */}
 //       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        
+
 //         {/* Metric 1: Events */}
 //         <div 
 //           onClick={() => onNavigate('all-events')}
@@ -81,7 +81,7 @@
 //             </div>
 //             <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-[#E25238] transition" />
 //           </div>
-//           <div className="text-3xl font-black text-[#1E293B]">{stats.events || 0}</div>
+//           <div className="text-3xl font-semibold text-[#1E293B]">{stats.events || 0}</div>
 //           <div className="text-xs font-semibold text-gray-500 mt-1">Events & Conferences</div>
 //         </div>
 
@@ -96,7 +96,7 @@
 //             </div>
 //             <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-blue-600 transition" />
 //           </div>
-//           <div className="text-3xl font-black text-[#1E293B]">{stats.banners || 0}</div>
+//           <div className="text-3xl font-semibold text-[#1E293B]">{stats.banners || 0}</div>
 //           <div className="text-xs font-semibold text-gray-500 mt-1">Hero Banners</div>
 //         </div>
 
@@ -111,7 +111,7 @@
 //             </div>
 //             <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-emerald-600 transition" />
 //           </div>
-//           <div className="text-3xl font-black text-[#1E293B]">{stats.services || 0}</div>
+//           <div className="text-3xl font-semibold text-[#1E293B]">{stats.services || 0}</div>
 //           <div className="text-xs font-semibold text-gray-500 mt-1">Active Services / Programs</div>
 //         </div>
 
@@ -126,7 +126,7 @@
 //             </div>
 //             <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-purple-600 transition" />
 //           </div>
-//           <div className="text-3xl font-black text-[#1E293B]">{stats.initiatives || 0}</div>
+//           <div className="text-3xl font-semibold text-[#1E293B]">{stats.initiatives || 0}</div>
 //           <div className="text-xs font-semibold text-gray-500 mt-1">IAFSM Initiatives</div>
 //         </div>
 
@@ -141,7 +141,7 @@
 //             </div>
 //             <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-amber-600 transition" />
 //           </div>
-//           <div className="text-3xl font-black text-[#1E293B]">{stats.footprints || 0}</div>
+//           <div className="text-3xl font-semibold text-[#1E293B]">{stats.footprints || 0}</div>
 //           <div className="text-xs font-semibold text-gray-500 mt-1">Pillar Footprints (Campus Connect)</div>
 //         </div>
 
@@ -156,7 +156,7 @@
 //             </div>
 //             <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-teal-600 transition" />
 //           </div>
-//           <div className="text-3xl font-black text-[#1E293B]">{stats.campusEvents || 0}</div>
+//           <div className="text-3xl font-semibold text-[#1E293B]">{stats.campusEvents || 0}</div>
 //           <div className="text-xs font-semibold text-gray-500 mt-1">Campus Connect Events</div>
 //         </div>
 
@@ -171,7 +171,7 @@
 //             </div>
 //             <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-[#E25238] transition" />
 //           </div>
-//           <div className="text-3xl font-black text-[#1E293B]">{stats.publications || 6}</div>
+//           <div className="text-3xl font-semibold text-[#1E293B]">{stats.publications || 6}</div>
 //           <div className="text-xs font-semibold text-gray-500 mt-1">Technical Publications</div>
 //         </div>
 
@@ -186,7 +186,7 @@
 //             </div>
 //             <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-indigo-600 transition" />
 //           </div>
-//           <div className="text-3xl font-black text-[#1E293B]">{stats.about || 0}</div>
+//           <div className="text-3xl font-semibold text-[#1E293B]">{stats.about || 0}</div>
 //           <div className="text-xs font-semibold text-gray-500 mt-1">About AIA Records</div>
 //         </div>
 
@@ -440,7 +440,7 @@ export default function AdminDashboard({ onNavigate }) {
             <span>MongoDB Atlas Live</span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
             AIA Dynamic CMS Portal
           </h1>
 
@@ -453,7 +453,7 @@ export default function AdminDashboard({ onNavigate }) {
         <div className="flex flex-wrap gap-3">
           <button
             onClick={() => onNavigate("add-publication")}
-            className="px-5 py-2.5 rounded-xl bg-[#E25238] hover:bg-[#c9452e] text-white font-bold text-xs shadow-md transition active:scale-95 flex items-center gap-1.5"
+            className="px-5 py-2.5 rounded-xl bg-[#E25238] hover:bg-[#c9452e] text-white font-semibold text-xs shadow-md transition active:scale-95 flex items-center gap-1.5"
           >
             <BookOpen className="w-3.5 h-3.5" />
             <span>+ Add Publication</span>
@@ -461,14 +461,14 @@ export default function AdminDashboard({ onNavigate }) {
 
           <button
             onClick={() => onNavigate("add-event")}
-            className="px-5 py-2.5 rounded-xl bg-white text-[#1E3A8A] font-bold text-xs shadow-md hover:bg-blue-50 transition active:scale-95"
+            className="px-5 py-2.5 rounded-xl bg-white text-[#1E3A8A] font-semibold text-xs shadow-md hover:bg-blue-50 transition active:scale-95"
           >
             + Add Event
           </button>
 
           <button
             onClick={() => onNavigate("add-pillar-footprint")}
-            className="px-5 py-2.5 rounded-xl bg-blue-900/60 hover:bg-blue-900 text-white font-bold text-xs border border-white/20 transition active:scale-95"
+            className="px-5 py-2.5 rounded-xl bg-blue-900/60 hover:bg-blue-900 text-white font-semibold text-xs border border-white/20 transition active:scale-95"
           >
             + Add Footprint
           </button>
@@ -478,7 +478,7 @@ export default function AdminDashboard({ onNavigate }) {
       {/* Refresh Button */}
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-gray-900">
+          <h2 className="text-xl font-semibold text-gray-900">
             Dashboard Overview
           </h2>
           <p className="text-sm text-gray-500 mt-1">
@@ -489,12 +489,11 @@ export default function AdminDashboard({ onNavigate }) {
         <button
           onClick={refreshDashboard}
           disabled={loading || submissionLoading}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-700 text-xs font-bold hover:bg-gray-50 transition disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-700 text-xs font-semibold hover:bg-gray-50 transition disabled:opacity-50"
         >
           <RefreshCw
-            className={`w-4 h-4 ${
-              loading || submissionLoading ? "animate-spin" : ""
-            }`}
+            className={`w-4 h-4 ${loading || submissionLoading ? "animate-spin" : ""
+              }`}
           />
           Refresh
         </button>
@@ -503,7 +502,7 @@ export default function AdminDashboard({ onNavigate }) {
       {/* CMS Statistics */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-bold text-gray-800">
+          <h3 className="text-base font-semibold text-gray-800">
             Website CMS Statistics
           </h3>
           {error && (
@@ -532,7 +531,7 @@ export default function AdminDashboard({ onNavigate }) {
                   <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-blue-600 transition" />
                 </div>
 
-                <div className="text-3xl font-black text-[#1E293B]">
+                <div className="text-3xl font-semibold text-[#1E293B]">
                   {loading ? (
                     <Loader2 className="w-6 h-6 animate-spin text-gray-400" />
                   ) : (
@@ -553,7 +552,7 @@ export default function AdminDashboard({ onNavigate }) {
       <section className="space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-gray-900">
+            <h2 className="text-xl font-semibold text-gray-900">
               Form Submissions Overview
             </h2>
             <p className="text-sm text-gray-500 mt-1">
@@ -563,7 +562,7 @@ export default function AdminDashboard({ onNavigate }) {
 
           <button
             onClick={() => onNavigate("form-submissions")}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1E3A8A] hover:bg-blue-800 text-white text-xs font-bold transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1E3A8A] hover:bg-blue-800 text-white text-xs font-semibold transition"
           >
             <Inbox className="w-4 h-4" />
             View All Submissions
@@ -599,7 +598,7 @@ export default function AdminDashboard({ onNavigate }) {
                   <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-blue-600 transition" />
                 </div>
 
-                <div className="text-3xl font-black text-[#1E293B]">
+                <div className="text-3xl font-semibold text-[#1E293B]">
                   {submissionLoading ? (
                     <Loader2 className="w-6 h-6 animate-spin text-gray-400" />
                   ) : (
@@ -607,7 +606,7 @@ export default function AdminDashboard({ onNavigate }) {
                   )}
                 </div>
 
-                <div className="text-xs font-bold text-gray-700 mt-1">
+                <div className="text-xs font-semibold text-gray-700 mt-1">
                   {card.title}
                 </div>
 

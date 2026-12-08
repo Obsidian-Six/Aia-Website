@@ -74,7 +74,7 @@ export default function CurrentExecutiveCouncil() {
           {/* LEFT STICKY CONTENT */}
           <div className="lg:col-span-3 lg:self-stretch">
             <div className="lg:sticky lg:top-36 lg:h-fit">
-              <h2 className="text-4xl font-black leading-[1.15] tracking-tight text-[#1F2937] sm:text-5xl lg:text-[46px] font-semibold">
+              <h2 className="text-4xl font-semibold leading-[1.15] tracking-tight text-[#1F2937] sm:text-5xl lg:text-[46px] font-semibold">
                 Current
                 <br />
                 Executive
@@ -117,7 +117,7 @@ export default function CurrentExecutiveCouncil() {
             {/* Empty State */}
             {!loading && !error && members.length === 0 && (
               <div className="flex min-h-[250px] flex-col items-center justify-center rounded-2xl border border-dashed border-gray-200 bg-gray-50 px-5 text-center">
-                <h3 className="text-lg font-bold text-[#1F2937]">
+                <h3 className="text-lg font-semibold text-[#1F2937]">
                   No Council Members Available
                 </h3>
 
@@ -151,12 +151,12 @@ export default function CurrentExecutiveCouncil() {
 
                     {/* Member Details */}
                     <div className="space-y-1 pt-1">
-                      <h3 className="text-base font-black tracking-tight text-[#1F2937] transition-colors duration-300 group-hover:text-[#E37263] sm:text-lg">
+                      <h3 className="text-base font-semibold tracking-tight text-[#1F2937] transition-colors duration-300 group-hover:text-[#E37263] sm:text-lg">
                         {member.name}
                       </h3>
 
                       {member.role && (
-                        <div className="text-xs font-bold text-[#E37263]">
+                        <div className="text-xs font-semibold text-[#E37263]">
                           {member.role}
                         </div>
                       )}

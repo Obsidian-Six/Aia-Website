@@ -329,8 +329,8 @@ export default function ContactForm({ onSubmit }) {
       }
 
       if (value !== "Academia-Industry Collaboration") {
-  updated.academiaSubjects = [];
-}
+        updated.academiaSubjects = [];
+      }
 
       return updated;
     });
@@ -382,25 +382,25 @@ export default function ContactForm({ onSubmit }) {
   };
 
   const handleAcademiaSelect = (option) => {
-  setForm((previous) => {
-    const selected = previous.academiaSubjects;
+    setForm((previous) => {
+      const selected = previous.academiaSubjects;
 
-    const nextSelected = selected.includes(option)
-      ? selected.filter((item) => item !== option)
-      : [...selected, option];
+      const nextSelected = selected.includes(option)
+        ? selected.filter((item) => item !== option)
+        : [...selected, option];
 
-    return {
+      return {
+        ...previous,
+        academiaSubjects: nextSelected,
+      };
+    });
+
+    setErrors((previous) => ({
       ...previous,
-      academiaSubjects: nextSelected,
-    };
-  });
-
-  setErrors((previous) => ({
-    ...previous,
-    academiaSubjects: "",
-    submit: "",
-  }));
-};
+      academiaSubjects: "",
+      submit: "",
+    }));
+  };
   // ==========================================
   // FORM SUBMISSION
   // ==========================================
@@ -442,46 +442,46 @@ export default function ContactForm({ onSubmit }) {
 
       const websiteValue = form.website.trim();
 
-     const payload = {
-  ...form,
-  fullName: form.fullName.trim(),
-  email: form.email.trim(),
-  inquiryOther:
-    form.inquiry === "Other"
-      ? form.inquiryOther.trim()
-      : "",
-  companyName: form.companyName.trim(),
-  website: /^https?:\/\//i.test(websiteValue)
-    ? websiteValue
-    : `https://${websiteValue}`,
-  phone: form.phone.trim(),
-  message: form.message.trim(),
+      const payload = {
+        ...form,
+        fullName: form.fullName.trim(),
+        email: form.email.trim(),
+        inquiryOther:
+          form.inquiry === "Other"
+            ? form.inquiryOther.trim()
+            : "",
+        companyName: form.companyName.trim(),
+        website: /^https?:\/\//i.test(websiteValue)
+          ? websiteValue
+          : `https://${websiteValue}`,
+        phone: form.phone.trim(),
+        message: form.message.trim(),
 
-  industrySegment: isProcurement
-    ? form.industrySegment
-    : "",
+        industrySegment: isProcurement
+          ? form.industrySegment
+          : "",
 
-  technologyStream: isProcurement
-    ? form.technologyStream
-    : [],
+        technologyStream: isProcurement
+          ? form.technologyStream
+          : [],
 
-  technologyStreamOther: isProcurement
-    ? form.technologyStreamOther.trim()
-    : "",
+        technologyStreamOther: isProcurement
+          ? form.technologyStreamOther.trim()
+          : "",
 
-  serviceStream: isProcurement
-    ? form.serviceStream
-    : [],
+        serviceStream: isProcurement
+          ? form.serviceStream
+          : [],
 
-  serviceStreamOther: isProcurement
-    ? form.serviceStreamOther.trim()
-    : "",
+        serviceStreamOther: isProcurement
+          ? form.serviceStreamOther.trim()
+          : "",
 
-  // Academia subjects
-  academiaSubjects: isAcademia
-    ? form.academiaSubjects
-    : [],
-};
+        // Academia subjects
+        academiaSubjects: isAcademia
+          ? form.academiaSubjects
+          : [],
+      };
 
       await onSubmit(payload);
 
@@ -510,8 +510,7 @@ export default function ContactForm({ onSubmit }) {
   // ==========================================
 
   const inputClass = (field) =>
-    `h-[42px] w-full rounded-md border bg-white px-3 text-[12px] text-[#252D3A] outline-none transition-all placeholder:text-gray-400 focus:border-[#E66F61] focus:ring-2 focus:ring-[#E66F61]/10 ${
-      errors[field] ? "border-red-400" : "border-[#DDE1E7]"
+    `h-[42px] w-full rounded-md border bg-white px-3 text-[12px] text-[#252D3A] outline-none transition-all placeholder:text-gray-400 focus:border-[#E66F61] focus:ring-2 focus:ring-[#E66F61]/10 ${errors[field] ? "border-red-400" : "border-[#DDE1E7]"
     }`;
 
   const labelClass = "mb-1.5 block text-[11px] font-semibold text-[#263142]";
@@ -558,9 +557,8 @@ export default function ContactForm({ onSubmit }) {
           <summary
             tabIndex={0}
             aria-invalid={!!errors[field]}
-            className={`${inputClass(field)} flex cursor-pointer list-none items-center justify-between ${
-              errors[field] ? "border-red-400" : ""
-            }`}
+            className={`${inputClass(field)} flex cursor-pointer list-none items-center justify-between ${errors[field] ? "border-red-400" : ""
+              }`}
           >
             <span className="truncate">
               {selectedOptions.length
@@ -629,62 +627,62 @@ export default function ContactForm({ onSubmit }) {
   };
 
   const renderAcademiaMultiSelect = () => {
-  const selectedOptions = form.academiaSubjects;
+    const selectedOptions = form.academiaSubjects;
 
-  return (
-    <div className="md:col-span-2 lg:col-span-3">
-      <label className={labelClass}>
-        Subjects / Streams with Labs{" "}
-        <span className="text-red-500">*</span>
-      </label>
+    return (
+      <div className="md:col-span-2 lg:col-span-3">
+        <label className={labelClass}>
+          Subjects / Streams with Labs{" "}
+          <span className="text-red-500">*</span>
+        </label>
 
-      <details data-multi-select className="group relative">
-        <summary
-          tabIndex={0}
-          aria-invalid={!!errors.academiaSubjects}
-          className={`${inputClass(
-            "academiaSubjects"
-          )} flex cursor-pointer list-none items-center justify-between`}
-        >
-          <span className="truncate">
-            {selectedOptions.length
-              ? `${selectedOptions.length} selected`
-              : "Select subjects / streams"}
-          </span>
+        <details data-multi-select className="group relative">
+          <summary
+            tabIndex={0}
+            aria-invalid={!!errors.academiaSubjects}
+            className={`${inputClass(
+              "academiaSubjects"
+            )} flex cursor-pointer list-none items-center justify-between`}
+          >
+            <span className="truncate">
+              {selectedOptions.length
+                ? `${selectedOptions.length} selected`
+                : "Select subjects / streams"}
+            </span>
 
-          <ChevronDown
-            size={15}
-            className="shrink-0 text-gray-500 transition-transform group-open:rotate-180"
-          />
-        </summary>
+            <ChevronDown
+              size={15}
+              className="shrink-0 text-gray-500 transition-transform group-open:rotate-180"
+            />
+          </summary>
 
-        <div className="absolute left-0 top-full z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-md border border-[#DDE1E7] bg-white p-3 shadow-lg">
-          <p className="mb-2 text-[10px] text-gray-500">
-            Select all applicable options.
-          </p>
+          <div className="absolute left-0 top-full z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-md border border-[#DDE1E7] bg-white p-3 shadow-lg">
+            <p className="mb-2 text-[10px] text-gray-500">
+              Select all applicable options.
+            </p>
 
-          {ACADEMIA_SUBJECT_OPTIONS.map((option) => (
-            <label
-              key={option}
-              className="flex cursor-pointer items-center gap-2 py-2 text-xs text-[#252D3A]"
-            >
-              <input
-                type="checkbox"
-                checked={selectedOptions.includes(option)}
-                onChange={() => handleAcademiaSelect(option)}
-                className="h-4 w-4 accent-[#E87565]"
-              />
+            {ACADEMIA_SUBJECT_OPTIONS.map((option) => (
+              <label
+                key={option}
+                className="flex cursor-pointer items-center gap-2 py-2 text-xs text-[#252D3A]"
+              >
+                <input
+                  type="checkbox"
+                  checked={selectedOptions.includes(option)}
+                  onChange={() => handleAcademiaSelect(option)}
+                  className="h-4 w-4 accent-[#E87565]"
+                />
 
-              <span>{option}</span>
-            </label>
-          ))}
-        </div>
-      </details>
+                <span>{option}</span>
+              </label>
+            ))}
+          </div>
+        </details>
 
-      {renderError("academiaSubjects")}
-    </div>
-  );
-};
+        {renderError("academiaSubjects")}
+      </div>
+    );
+  };
   return (
     <>
       <form ref={formRef} onSubmit={handleSubmit} noValidate>
@@ -892,17 +890,17 @@ export default function ContactForm({ onSubmit }) {
         )}
 
         {/* ACADEMIA DETAILS */}
-{isAcademia && (
-  <div className="mt-6 rounded-lg border border-[#E6E9EE] bg-[#FAFBFC] p-4 sm:p-5">
-    <h3 className="mb-4 text-sm font-semibold text-[#263142]">
-      Academia-Industry Collaboration Details
-    </h3>
+        {isAcademia && (
+          <div className="mt-6 rounded-lg border border-[#E6E9EE] bg-[#FAFBFC] p-4 sm:p-5">
+            <h3 className="mb-4 text-sm font-semibold text-[#263142]">
+              Academia-Industry Collaboration Details
+            </h3>
 
-    <div className="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
-      {renderAcademiaMultiSelect()}
-    </div>
-  </div>
-)}
+            <div className="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
+              {renderAcademiaMultiSelect()}
+            </div>
+          </div>
+        )}
 
         {/* MESSAGE */}
         <div className="mt-5">
@@ -917,9 +915,8 @@ export default function ContactForm({ onSubmit }) {
             placeholder="Leave us a message..."
             value={form.message}
             onChange={handleChange}
-            className={`w-full resize-y rounded-md border bg-white px-3 py-3 text-[12px] text-[#252D3A] outline-none transition-all placeholder:text-gray-400 focus:border-[#E66F61] focus:ring-2 focus:ring-[#E66F61]/10 ${
-              errors.message ? "border-red-400" : "border-[#DDE1E7]"
-            }`}
+            className={`w-full resize-y rounded-md border bg-white px-3 py-3 text-[12px] text-[#252D3A] outline-none transition-all placeholder:text-gray-400 focus:border-[#E66F61] focus:ring-2 focus:ring-[#E66F61]/10 ${errors.message ? "border-red-400" : "border-[#DDE1E7]"
+              }`}
             aria-invalid={!!errors.message}
             required
           />
@@ -981,7 +978,7 @@ export default function ContactForm({ onSubmit }) {
 
             <h2
               id="contact-success-title"
-              className="text-lg font-bold text-[#263142] sm:text-xl"
+              className="text-lg font-semibold text-[#263142] sm:text-xl"
             >
               {SUCCESS_TITLE}
             </h2>

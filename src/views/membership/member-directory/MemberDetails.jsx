@@ -85,7 +85,7 @@ export default function MemberDetails() {
   if (!member) {
     return (
       <main className="flex min-h-[60vh] flex-col items-center justify-center px-6 text-center">
-        <h1 className="text-3xl font-bold text-[#202A3A]">
+        <h1 className="text-3xl font-semibold text-[#202A3A]">
           Member Not Found
         </h1>
 
@@ -127,7 +127,7 @@ export default function MemberDetails() {
               Back to Member Directory
             </Link>
 
-            <h1 className="text-2xl font-bold leading-tight sm:text-3xl">
+            <h1 className="text-2xl font-semibold leading-tight sm:text-3xl">
               {member.name}
             </h1>
 
@@ -188,7 +188,7 @@ export default function MemberDetails() {
       <section className="border-t border-gray-100 bg-white py-10 sm:py-14">
         <div className="mx-auto max-w-[1240px] px-6 sm:px-8 lg:px-12">
 
-          <h2 className="mb-7 text-xl font-bold text-[#202A3A] sm:text-2xl">
+          <h2 className="mb-7 text-xl font-semibold text-[#202A3A] sm:text-2xl">
             Contact Information
           </h2>
 

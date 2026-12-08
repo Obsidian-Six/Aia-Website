@@ -110,7 +110,7 @@
 //               text-center
 //               font-semibold
 //               text-4xl
-//               font-black
+//               font-semibold
 //               leading-tight
 //               tracking-tight
 //               text-[#1F2937]
@@ -831,13 +831,13 @@ export default function ReusableCardGrid({
 
               <div className="relative z-10 flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#F18A7C] sm:text-xs">
+                  <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F18A7C] sm:text-xs">
                     AIA / {details.label}
                   </p>
 
                   <h2
                     id="talent-modal-title"
-                    className="max-w-2xl text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl"
+                    className="max-w-2xl text-2xl font-semibold leading-tight sm:text-3xl lg:text-4xl"
                   >
                     {activeCard.title}
                   </h2>
@@ -868,7 +868,7 @@ export default function ReusableCardGrid({
               {/* OVERVIEW */}
 
               <div className="mb-8">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#E37263]">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#E37263]">
                   Overview
                 </p>
 
@@ -884,12 +884,12 @@ export default function ReusableCardGrid({
                   {details.sections.map((section, index) => (
                     <div key={index} className="border-t border-gray-100 pt-6">
                       <div className="flex items-start gap-3">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FFF0ED] text-sm font-bold text-[#E37263]">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FFF0ED] text-sm font-semibold text-[#E37263]">
                           {String(index + 1).padStart(2, "0")}
                         </div>
 
                         <div className="min-w-0 flex-1">
-                          <h3 className="text-base font-bold text-[#172536] sm:text-lg">
+                          <h3 className="text-base font-semibold text-[#172536] sm:text-lg">
                             {section.heading}
                           </h3>
 
@@ -924,7 +924,7 @@ export default function ReusableCardGrid({
 
               {details.note && (
                 <div className="mt-8 rounded-lg border-l-4 border-[#E37263] bg-[#FFF5F3] p-4 sm:p-5">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#C85D50]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#C85D50]">
                     Important Information
                   </p>
 

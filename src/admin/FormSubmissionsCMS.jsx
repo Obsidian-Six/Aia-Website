@@ -239,7 +239,7 @@
 //             </div>
 
 //             <div>
-//               <h2 className="text-xl sm:text-2xl font-black text-slate-800">
+//               <h2 className="text-xl sm:text-2xl font-semibold text-slate-800">
 //                 Form Submissions
 //               </h2>
 //               <p className="text-sm text-slate-500">
@@ -264,12 +264,12 @@
 //       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 //         <div className="bg-white border border-slate-200 rounded-2xl p-5">
 //           <p className="text-sm text-slate-500">Filtered Submissions</p>
-//           <p className="text-3xl font-black text-slate-800 mt-2">{total}</p>
+//           <p className="text-3xl font-semibold text-slate-800 mt-2">{total}</p>
 //         </div>
 
 //         <div className="bg-white border border-slate-200 rounded-2xl p-5">
 //           <p className="text-sm text-slate-500">Current Page</p>
-//           <p className="text-3xl font-black text-slate-800 mt-2">
+//           <p className="text-3xl font-semibold text-slate-800 mt-2">
 //             {page}{" "}
 //             <span className="text-base text-slate-400">/ {totalPages}</span>
 //           </p>
@@ -277,7 +277,7 @@
 
 //         <div className="bg-white border border-slate-200 rounded-2xl p-5">
 //           <p className="text-sm text-slate-500">Forms Supported</p>
-//           <p className="text-3xl font-black text-slate-800 mt-2">
+//           <p className="text-3xl font-semibold text-slate-800 mt-2">
 //             {FORM_TYPES.length}
 //           </p>
 //         </div>
@@ -343,7 +343,7 @@
 //       {/* Submissions table */}
 //       <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
 //         <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-//           <h3 className="font-bold text-slate-800">All Submissions</h3>
+//           <h3 className="font-semibold text-slate-800">All Submissions</h3>
 //           <span className="text-xs text-slate-500">{total} result(s)</span>
 //         </div>
 
@@ -355,7 +355,7 @@
 //         ) : submissions.length === 0 ? (
 //           <div className="py-16 flex flex-col items-center justify-center text-center px-4">
 //             <Inbox className="w-10 h-10 text-slate-300 mb-3" />
-//             <h3 className="font-bold text-slate-700">No submissions found</h3>
+//             <h3 className="font-semibold text-slate-700">No submissions found</h3>
 //             <p className="text-sm text-slate-500 mt-1">
 //               Website form submissions will appear here.
 //             </p>
@@ -366,14 +366,14 @@
 //               <table className="w-full min-w-[850px] text-left">
 //                 <thead className="bg-slate-50">
 //                   <tr className="text-[11px] uppercase tracking-wider text-slate-500">
-//                     <th className="px-5 py-4 font-bold">Submitted By</th>
-//                     <th className="px-5 py-4 font-bold">Form Type</th>
-//                     <th className="px-5 py-4 font-bold">
+//                     <th className="px-5 py-4 font-semibold">Submitted By</th>
+//                     <th className="px-5 py-4 font-semibold">Form Type</th>
+//                     <th className="px-5 py-4 font-semibold">
 //                       Company Name / Institution Name
 //                     </th>
-//                     <th className="px-5 py-4 font-bold">Date</th>
-//                     <th className="px-5 py-4 font-bold">Status</th>
-//                     <th className="px-5 py-4 font-bold text-right">Actions</th>
+//                     <th className="px-5 py-4 font-semibold">Date</th>
+//                     <th className="px-5 py-4 font-semibold">Status</th>
+//                     <th className="px-5 py-4 font-semibold text-right">Actions</th>
 //                   </tr>
 //                 </thead>
 
@@ -393,7 +393,7 @@
 //                           )}
 
 //                           <div>
-//                             <p className="text-sm font-bold text-slate-800">
+//                             <p className="text-sm font-semibold text-slate-800">
 //                               {getDisplayName(item)}
 //                             </p>
 //                             <p className="text-xs text-slate-500 mt-1">
@@ -500,7 +500,7 @@
 //           <div className="bg-white w-full max-w-3xl max-h-[90vh] overflow-hidden rounded-2xl shadow-2xl flex flex-col">
 //             <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between">
 //               <div>
-//                 <h3 className="text-lg font-black text-slate-800">
+//                 <h3 className="text-lg font-semibold text-slate-800">
 //                   Submission Details
 //                 </h3>
 //                 <p className="text-xs text-slate-500 mt-1">
@@ -529,13 +529,13 @@
 //                       <span className="text-xs text-slate-500">
 //                         Form Category
 //                       </span>
-//                       <h4 className="text-lg font-bold text-slate-800 mt-1">
+//                       <h4 className="text-lg font-semibold text-slate-800 mt-1">
 //                         {getFormLabel(selectedSubmission.formType)}
 //                       </h4>
 //                     </div>
 
 //                     <span
-//                       className={`inline-flex w-fit px-3 py-1.5 rounded-full border text-xs font-bold capitalize ${getStatusStyle(
+//                       className={`inline-flex w-fit px-3 py-1.5 rounded-full border text-xs font-semibold capitalize ${getStatusStyle(
 //                         selectedSubmission.status,
 //                       )}`}
 //                     >
@@ -570,7 +570,7 @@
 //                   </div>
 
 //                   <div>
-//                     <h4 className="font-bold text-slate-800 mb-3">
+//                     <h4 className="font-semibold text-slate-800 mb-3">
 //                       Submitted Information
 //                     </h4>
 
@@ -580,7 +580,7 @@
 //                           key={key}
 //                           className="p-3.5 rounded-xl border border-slate-200 min-w-0"
 //                         >
-//                           <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-1.5">
+//                           <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">
 //   {getFieldLabel(key)}
 // </p>
 
@@ -616,7 +616,7 @@
 //                         onClick={() =>
 //                           updateStatus(selectedSubmission._id, item.value)
 //                         }
-//                         className={`px-3 py-2 rounded-xl text-xs font-bold border transition disabled:opacity-40 ${
+//                         className={`px-3 py-2 rounded-xl text-xs font-semibold border transition disabled:opacity-40 ${
 //                           selectedSubmission.status === item.value
 //                             ? "bg-slate-200 text-slate-500 border-slate-200"
 //                             : "bg-white text-slate-700 border-slate-200 hover:border-[#E25238] hover:text-[#E25238]"
@@ -755,8 +755,8 @@ const getCompany = (submission) =>
   submission?.submissionType === "assessment"
     ? submission.participant?.company || "—"
     : submission?.data?.companyName ||
-      submission?.data?.company ||
-      "—";
+    submission?.data?.company ||
+    "—";
 
 const getFieldLabel = (key) => {
   const labels = {
@@ -1051,7 +1051,7 @@ export default function FormSubmissionsCMS() {
           </div>
 
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-800">
+            <h2 className="text-xl sm:text-2xl font-semibold text-slate-800">
               Form Submissions
             </h2>
             <p className="text-sm text-slate-500">
@@ -1085,11 +1085,10 @@ export default function FormSubmissionsCMS() {
                 key={tab.value}
                 type="button"
                 onClick={() => handleTabChange(tab.value)}
-                className={`flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition ${
-                  active
-                    ? "bg-[#E25238] text-white shadow-sm"
-                    : "text-slate-600 hover:bg-slate-50"
-                }`}
+                className={`flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition ${active
+                  ? "bg-[#E25238] text-white shadow-sm"
+                  : "text-slate-600 hover:bg-slate-50"
+                  }`}
               >
                 <Icon className="w-4 h-4" />
                 {tab.label}
@@ -1103,14 +1102,14 @@ export default function FormSubmissionsCMS() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white border border-slate-200 rounded-2xl p-5">
           <p className="text-sm text-slate-500">Filtered Submissions</p>
-          <p className="text-3xl font-black text-slate-800 mt-2">
+          <p className="text-3xl font-semibold text-slate-800 mt-2">
             {total}
           </p>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-2xl p-5">
           <p className="text-sm text-slate-500">Current Page</p>
-          <p className="text-3xl font-black text-slate-800 mt-2">
+          <p className="text-3xl font-semibold text-slate-800 mt-2">
             {page}{" "}
             <span className="text-base text-slate-400">
               / {totalPages}
@@ -1126,7 +1125,7 @@ export default function FormSubmissionsCMS() {
                 ? "Website Form Types"
                 : "Submission Sources"}
           </p>
-          <p className="text-3xl font-black text-slate-800 mt-2">
+          <p className="text-3xl font-semibold text-slate-800 mt-2">
             {activeTab === "assessment"
               ? "01"
               : activeTab === "website"
@@ -1139,11 +1138,10 @@ export default function FormSubmissionsCMS() {
       {/* Search and filters */}
       <div className="bg-white border border-slate-200 rounded-2xl p-4">
         <div
-          className={`grid grid-cols-1 ${
-            activeTab === "website"
-              ? "md:grid-cols-3"
-              : "md:grid-cols-2"
-          } gap-3`}
+          className={`grid grid-cols-1 ${activeTab === "website"
+            ? "md:grid-cols-3"
+            : "md:grid-cols-2"
+            } gap-3`}
         >
           <div className="relative">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
@@ -1215,7 +1213,7 @@ export default function FormSubmissionsCMS() {
       <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h3 className="font-bold text-slate-800">{tabTitle}</h3>
+            <h3 className="font-semibold text-slate-800">{tabTitle}</h3>
             <p className="text-xs text-slate-500 mt-1">
               View and manage submitted information.
             </p>
@@ -1234,7 +1232,7 @@ export default function FormSubmissionsCMS() {
         ) : submissions.length === 0 ? (
           <div className="py-16 flex flex-col items-center justify-center text-center px-4">
             <Inbox className="w-10 h-10 text-slate-300 mb-3" />
-            <h3 className="font-bold text-slate-700">
+            <h3 className="font-semibold text-slate-700">
               No submissions found
             </h3>
             <p className="text-sm text-slate-500 mt-1">
@@ -1247,14 +1245,14 @@ export default function FormSubmissionsCMS() {
               <table className="w-full min-w-[900px] text-left">
                 <thead className="bg-slate-50">
                   <tr className="text-[11px] uppercase tracking-wider text-slate-500">
-                    <th className="px-5 py-4 font-bold">Submitted By</th>
-                    <th className="px-5 py-4 font-bold">Submission Type</th>
-                    <th className="px-5 py-4 font-bold">
+                    <th className="px-5 py-4 font-semibold">Submitted By</th>
+                    <th className="px-5 py-4 font-semibold">Submission Type</th>
+                    <th className="px-5 py-4 font-semibold">
                       Company Name / Institution Name
                     </th>
-                    <th className="px-5 py-4 font-bold">Date</th>
-                    <th className="px-5 py-4 font-bold">Status</th>
-                    <th className="px-5 py-4 font-bold text-right">
+                    <th className="px-5 py-4 font-semibold">Date</th>
+                    <th className="px-5 py-4 font-semibold">Status</th>
+                    <th className="px-5 py-4 font-semibold text-right">
                       Actions
                     </th>
                   </tr>
@@ -1280,7 +1278,7 @@ export default function FormSubmissionsCMS() {
                             )}
 
                             <div>
-                              <p className="text-sm font-bold text-slate-800">
+                              <p className="text-sm font-semibold text-slate-800">
                                 {getDisplayName(item)}
                               </p>
                               <p className="text-xs text-slate-500 mt-1">
@@ -1292,11 +1290,10 @@ export default function FormSubmissionsCMS() {
 
                         <td className="px-5 py-4">
                           <span
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold ${
-                              isAssessment
-                                ? "bg-[#E25238]/10 text-[#C7432B]"
-                                : "bg-slate-100 text-slate-700"
-                            }`}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold ${isAssessment
+                              ? "bg-[#E25238]/10 text-[#C7432B]"
+                              : "bg-slate-100 text-slate-700"
+                              }`}
                           >
                             {isAssessment ? (
                               <ClipboardCheck className="w-3.5 h-3.5" />
@@ -1399,7 +1396,7 @@ export default function FormSubmissionsCMS() {
           <div className="bg-white w-full max-w-4xl max-h-[90vh] overflow-hidden rounded-2xl shadow-2xl flex flex-col">
             <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between">
               <div>
-                <h3 className="text-lg font-black text-slate-800">
+                <h3 className="text-lg font-semibold text-slate-800">
                   Submission Details
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">
@@ -1431,7 +1428,7 @@ export default function FormSubmissionsCMS() {
                       <span className="text-xs text-slate-500">
                         Submission Category
                       </span>
-                      <h4 className="text-lg font-bold text-slate-800 mt-1">
+                      <h4 className="text-lg font-semibold text-slate-800 mt-1">
                         {isAssessmentDetail
                           ? "Manufacturer Self-Assessment"
                           : getFormLabel(selectedSubmission.formType)}
@@ -1439,7 +1436,7 @@ export default function FormSubmissionsCMS() {
                     </div>
 
                     <span
-                      className={`inline-flex w-fit px-3 py-1.5 rounded-full border text-xs font-bold capitalize ${getStatusStyle(
+                      className={`inline-flex w-fit px-3 py-1.5 rounded-full border text-xs font-semibold capitalize ${getStatusStyle(
                         selectedSubmission.status,
                       )}`}
                     >
@@ -1482,7 +1479,7 @@ export default function FormSubmissionsCMS() {
                       <section>
                         <div className="flex items-center gap-2 mb-3">
                           <UserRound className="w-4 h-4 text-[#E25238]" />
-                          <h4 className="font-bold text-slate-800">
+                          <h4 className="font-semibold text-slate-800">
                             Participant Information
                           </h4>
                         </div>
@@ -1522,7 +1519,7 @@ export default function FormSubmissionsCMS() {
                               key={field.label}
                               className="p-3.5 rounded-xl border border-slate-200 min-w-0"
                             >
-                              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-1.5">
+                              <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">
                                 {field.label}
                               </p>
                               <p className="text-sm text-slate-700 font-medium break-words">
@@ -1537,7 +1534,7 @@ export default function FormSubmissionsCMS() {
                       <section>
                         <div className="flex items-center gap-2 mb-3">
                           <ClipboardCheck className="w-4 h-4 text-[#E25238]" />
-                          <h4 className="font-bold text-slate-800">
+                          <h4 className="font-semibold text-slate-800">
                             Assessment Responses
                           </h4>
                           <span className="ml-auto text-xs text-slate-500">
@@ -1558,17 +1555,17 @@ export default function FormSubmissionsCMS() {
                               >
                                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                                   <div>
-                                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#E25238]">
+                                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#E25238]">
                                       Section{" "}
                                       {response.sectionNumber || index + 1}
                                     </p>
-                                    <h5 className="font-bold text-slate-800 mt-1">
+                                    <h5 className="font-semibold text-slate-800 mt-1">
                                       {response.sectionTitle ||
                                         `Assessment Section ${index + 1}`}
                                     </h5>
                                   </div>
 
-                                  <span className="inline-flex w-fit items-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-50 border border-green-100 text-green-700 text-xs font-bold">
+                                  <span className="inline-flex w-fit items-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-50 border border-green-100 text-green-700 text-xs font-semibold">
                                     <CheckCircle2 className="w-3.5 h-3.5" />
                                     Answer Submitted
                                   </span>
@@ -1584,7 +1581,7 @@ export default function FormSubmissionsCMS() {
                                 </div>
 
                                 <div className="mt-3 p-3 rounded-lg bg-[#E25238]/5 border border-[#E25238]/10">
-                                  <p className="text-xs font-bold text-[#C7432B] mb-1">
+                                  <p className="text-xs font-semibold text-[#C7432B] mb-1">
                                     Selected Answer
                                   </p>
                                   <p className="text-sm font-semibold text-slate-800">
@@ -1601,14 +1598,14 @@ export default function FormSubmissionsCMS() {
                       <section>
                         <div className="flex items-center gap-2 mb-3">
                           <Video className="w-4 h-4 text-[#E25238]" />
-                          <h4 className="font-bold text-slate-800">
+                          <h4 className="font-semibold text-slate-800">
                             Source Video
                           </h4>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <div className="p-3.5 rounded-xl border border-slate-200">
-                            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-1.5">
+                            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">
                               Video Title
                             </p>
                             <p className="text-sm font-semibold text-slate-700">
@@ -1617,7 +1614,7 @@ export default function FormSubmissionsCMS() {
                           </div>
 
                           <div className="p-3.5 rounded-xl border border-slate-200">
-                            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-1.5">
+                            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">
                               Video ID
                             </p>
                             <p className="text-sm font-medium text-slate-700 break-all">
@@ -1630,7 +1627,7 @@ export default function FormSubmissionsCMS() {
                   ) : (
                     /* Existing website form details */
                     <section>
-                      <h4 className="font-bold text-slate-800 mb-3">
+                      <h4 className="font-semibold text-slate-800 mb-3">
                         Submitted Information
                       </h4>
 
@@ -1640,7 +1637,7 @@ export default function FormSubmissionsCMS() {
                             key={key}
                             className="p-3.5 rounded-xl border border-slate-200 min-w-0"
                           >
-                            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-1.5">
+                            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">
                               {getFieldLabel(key)}
                             </p>
 
@@ -1678,11 +1675,10 @@ export default function FormSubmissionsCMS() {
                         onClick={() =>
                           updateStatus(selectedSubmission, item.value)
                         }
-                        className={`px-3 py-2 rounded-xl text-xs font-bold border transition disabled:opacity-40 ${
-                          selectedSubmission.status === item.value
-                            ? "bg-slate-200 text-slate-500 border-slate-200"
-                            : "bg-white text-slate-700 border-slate-200 hover:border-[#E25238] hover:text-[#E25238]"
-                        }`}
+                        className={`px-3 py-2 rounded-xl text-xs font-semibold border transition disabled:opacity-40 ${selectedSubmission.status === item.value
+                          ? "bg-slate-200 text-slate-500 border-slate-200"
+                          : "bg-white text-slate-700 border-slate-200 hover:border-[#E25238] hover:text-[#E25238]"
+                          }`}
                       >
                         {item.label}
                       </button>

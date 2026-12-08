@@ -22,7 +22,7 @@
 //             isDefault: b.imageUrl === '/hero-engineer.png' || (b.name && b.name.toLowerCase().includes('engineer'))
 //           }))
 //           setBanners(formatted)
-          
+
 //           // Eager preloading
 //           formatted.forEach(b => {
 //             const img = new Image()
@@ -65,7 +65,7 @@
 //         isDefaultArchBanner ? 'bg-[#0B131E] pt-16 pb-20' : 'h-[540px] sm:h-[600px] lg:h-[650px] w-full flex items-center'
 //       }`}
 //     >
-      
+
 //       {/* 1. Full Image Cover Mode for Newly Uploaded Custom Banners */}
 //       {!isDefaultArchBanner && (
 //         <div className="absolute inset-0 w-full h-full z-0 overflow-hidden">
@@ -86,10 +86,10 @@
 
 //       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 w-full">
 //         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
+
 //           {/* Left Column: Headline and CTAs */}
 //           <div className={`${isDefaultArchBanner ? 'lg:col-span-7' : 'lg:col-span-8'} space-y-6 text-left`}>
-            
+
 //             <h1 className="text-4xl sm:text-5xl lg:text-[58px] leading-[1.12] text-white tracking-tight drop-shadow-md">
 //               <span className="font-normal text-white">Accelerating </span>
 //               <span className="font-extrabold text-white">India’s</span>
@@ -108,7 +108,7 @@
 //             <div className="flex flex-wrap items-center gap-4 pt-4">
 //               <a 
 //                 href="#build-factory"
-//                 className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-white text-[#E25238] font-bold text-sm shadow-lg hover:bg-gray-100 transition-all hover:scale-105 active:scale-95"
+//                 className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-white text-[#E25238] font-semibold text-sm shadow-lg hover:bg-gray-100 transition-all hover:scale-105 active:scale-95"
 //               >
 //                 Explore Smart Factory
 //               </a>
@@ -127,7 +127,7 @@
 //           {isDefaultArchBanner ? (
 //             <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
 //               <div className="relative w-full max-w-[440px]">
-                
+
 //                 {/* Top-Left Curved Arrow */}
 //                 <svg 
 //                   className="absolute -top-8 -left-12 w-28 h-20 text-white pointer-events-none hidden sm:block z-20" 
@@ -1075,7 +1075,7 @@ export default function Hero({ onBecomeMemberClick }) {
                   <button
                     type="button"
                     onClick={() => setShowSmartFactory(true)}
-                     className="pointer-events-auto inline-flex min-h-[34px] items-center justify-center rounded-[4px] bg-[#f15d4e] px-3.5 py-2 text-[10px] font-semibold text-white transition hover:bg-[#dc493b] sm:text-[11px]"
+                    className="pointer-events-auto inline-flex min-h-[34px] items-center justify-center rounded-[4px] bg-[#f15d4e] px-3.5 py-2 text-[10px] font-semibold text-white transition hover:bg-[#dc493b] sm:text-[11px]"
                   >
                     {hero.ctaSecondaryText}
                   </button>
@@ -1106,7 +1106,7 @@ export default function Hero({ onBecomeMemberClick }) {
           <div className="relative max-h-[92vh] w-full max-w-6xl overflow-y-auto rounded-xl bg-white text-slate-900 shadow-2xl">
             <div className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4 sm:px-7">
               <div>
-                <h2 className="text-lg font-bold sm:text-2xl">
+                <h2 className="text-lg font-semibold sm:text-2xl">
                   Explore Smart Factory
                 </h2>
                 <p className="mt-1 text-xs text-slate-500 sm:text-sm">
@@ -1157,7 +1157,7 @@ export default function Hero({ onBecomeMemberClick }) {
                 <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
                   {/* Video list */}
                   <div>
-                    <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-500">
+                    <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-500">
                       Available Videos
                     </h3>
 
@@ -1175,11 +1175,10 @@ export default function Hero({ onBecomeMemberClick }) {
                             key={video._id}
                             type="button"
                             onClick={() => setSelectedVideo(video)}
-                            className={`group flex w-full gap-3 rounded-lg border p-2 text-left transition ${
-                              isSelected
+                            className={`group flex w-full gap-3 rounded-lg border p-2 text-left transition ${isSelected
                                 ? "border-[#ed654f] bg-orange-50"
                                 : "border-slate-200 hover:border-slate-400"
-                            }`}
+                              }`}
                           >
                             <div className="relative aspect-video w-36 shrink-0 overflow-hidden rounded-md bg-slate-100 sm:w-44">
                               {thumbnail ? (
@@ -1220,7 +1219,7 @@ export default function Hero({ onBecomeMemberClick }) {
 
                   {/* Selected video player */}
                   <div>
-                    <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-500">
+                    <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-500">
                       {selectedVideo ? "Now Playing" : "Select a video"}
                     </h3>
 
@@ -1244,7 +1243,7 @@ export default function Hero({ onBecomeMemberClick }) {
                           )}
                         </div>
 
-                        <h3 className="mt-4 text-lg font-bold">
+                        <h3 className="mt-4 text-lg font-semibold">
                           {selectedVideo.title}
                         </h3>
 

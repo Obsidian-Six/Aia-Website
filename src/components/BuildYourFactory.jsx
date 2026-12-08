@@ -89,17 +89,17 @@ export default function BuildYourFactory() {
 
   return (
     <section id="build-factory" className="py-24 bg-white font-sans relative overflow-hidden text-left">
-      
+
       {/* Background Micro-Grid Texture */}
-      <div 
+      <div
         className="absolute inset-0 opacity-40 pointer-events-none bg-repeat bg-[length:360px_360px]"
         style={{ backgroundImage: `url('/grid-bg.png')` }}
       ></div>
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        
+
         {/* Section Title matching Image 1 */}
-        <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-[#1F2937] tracking-tight text-center mb-20">
+        <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-[#1F2937] tracking-tight text-center mb-20">
           Let’s Build Your Factory
         </h2>
 
@@ -108,9 +108,8 @@ export default function BuildYourFactory() {
           {factoryCards.map((card) => (
             <div
               key={card.id}
-              className={`${card.bg} rounded-2xl p-7 flex flex-col justify-between min-h-[300px] shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 ${
-                card.staggered ? 'lg:mt-8' : ''
-              }`}
+              className={`${card.bg} rounded-2xl p-7 flex flex-col justify-between min-h-[300px] shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 ${card.staggered ? 'lg:mt-8' : ''
+                }`}
             >
               {/* Icon Container */}
               <div className="mb-6">
@@ -127,7 +126,7 @@ export default function BuildYourFactory() {
                 <div>
                   <a
                     href="#footer"
-                    className="inline-flex items-center justify-center px-6 py-2 rounded-xl border border-[#E37263] bg-white text-[#E37263] hover:bg-[#E37263] hover:text-white font-bold text-xs shadow-sm hover:shadow transition-all duration-200"
+                    className="inline-flex items-center justify-center px-6 py-2 rounded-xl border border-[#E37263] bg-white text-[#E37263] hover:bg-[#E37263] hover:text-white font-semibold text-xs shadow-sm hover:shadow transition-all duration-200"
                   >
                     Join Now
                   </a>

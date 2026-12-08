@@ -8,7 +8,7 @@ function InfoBlock({ title, children }) {
 
   return (
     <div className="border-b border-gray-100 py-5 last:border-0">
-      <h3 className="mb-2 text-lg font-bold text-[#263247]">{title}</h3>
+      <h3 className="mb-2 text-lg font-semibold text-[#263247]">{title}</h3>
       {children}
     </div>
   );
@@ -81,67 +81,67 @@ export default function MemberInfoSection({
           familyMember.phone ||
           familyMember.designation ||
           familyMember.organization) && (
-          <div className="border-b border-gray-100 py-5">
-            <h3 className="mb-4 text-lg font-bold text-[#263247]">
-              AIA Family Member
-            </h3>
+            <div className="border-b border-gray-100 py-5">
+              <h3 className="mb-4 text-lg font-semibold text-[#263247]">
+                AIA Family Member
+              </h3>
 
-            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
-              {/* Person Details */}
-              <div className="space-y-2">
-                {familyMember.name && (
-                  <p className="text-sm font-semibold text-[#263247]">
-                    {familyMember.name}
+              <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
+                {/* Person Details */}
+                <div className="space-y-2">
+                  {familyMember.name && (
+                    <p className="text-sm font-semibold text-[#263247]">
+                      {familyMember.name}
 
-                    {familyMember.designation && (
-                      <span className="ml-1 text-xs font-normal text-[#E87565]">
-                        ({familyMember.designation})
-                      </span>
-                    )}
-                  </p>
-                )}
+                      {familyMember.designation && (
+                        <span className="ml-1 text-xs font-normal text-[#E87565]">
+                          ({familyMember.designation})
+                        </span>
+                      )}
+                    </p>
+                  )}
 
-                {familyMember.organization && (
-                  <p className="text-xs leading-6 text-gray-600">
-                    {familyMember.organization}
-                  </p>
-                )}
-              </div>
+                  {familyMember.organization && (
+                    <p className="text-xs leading-6 text-gray-600">
+                      {familyMember.organization}
+                    </p>
+                  )}
+                </div>
 
-              {/* Contact Details */}
-              <div className="space-y-3 sm:text-right">
-                {familyMember.email && (
-                  <a
-                    href={`mailto:${familyMember.email}`}
-                    className="flex items-center gap-2 text-xs text-[#263247] transition-colors hover:text-[#E87565] sm:justify-end"
-                  >
-                    <Mail size={14} />
-                    {familyMember.email}
-                  </a>
-                )}
+                {/* Contact Details */}
+                <div className="space-y-3 sm:text-right">
+                  {familyMember.email && (
+                    <a
+                      href={`mailto:${familyMember.email}`}
+                      className="flex items-center gap-2 text-xs text-[#263247] transition-colors hover:text-[#E87565] sm:justify-end"
+                    >
+                      <Mail size={14} />
+                      {familyMember.email}
+                    </a>
+                  )}
 
-                {familyMember.phone && (
-                  <a
-                    href={`tel:${familyMember.phone.replace(/[^\d+]/g, "")}`}
-                    className="flex items-center gap-2 text-xs text-[#263247] transition-colors hover:text-[#E87565] sm:justify-end"
-                  >
-                    <Phone size={14} />
-                    Tel: {familyMember.phone}
-                  </a>
-                )}
+                  {familyMember.phone && (
+                    <a
+                      href={`tel:${familyMember.phone.replace(/[^\d+]/g, "")}`}
+                      className="flex items-center gap-2 text-xs text-[#263247] transition-colors hover:text-[#E87565] sm:justify-end"
+                    >
+                      <Phone size={14} />
+                      Tel: {familyMember.phone}
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
 
         {/* Previous / Next Member */}
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
           {/* Previous */}
           {previousMember ? (
             <Link
-  href={`/membership/member-directory/${previousMember.slug}`}
-  className="group flex min-h-[100px] flex-col justify-center rounded-md border border-gray-200 bg-white px-5 py-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#E87565] hover:bg-[#FFF9F8] hover:shadow-md sm:px-7"
->
+              href={`/membership/member-directory/${previousMember.slug}`}
+              className="group flex min-h-[100px] flex-col justify-center rounded-md border border-gray-200 bg-white px-5 py-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#E87565] hover:bg-[#FFF9F8] hover:shadow-md sm:px-7"
+            >
               <div className="mb-2 flex items-center gap-2 text-[#E87565]">
                 <ArrowLeft
                   size={15}
@@ -164,10 +164,10 @@ export default function MemberInfoSection({
 
           {/* Next */}
           {nextMember && (
-           <Link
-  href={`/membership/member-directory/${nextMember.slug}`}
-  className="group flex min-h-[100px] flex-col items-start justify-center rounded-md border border-gray-200 bg-white px-5 py-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#E87565] hover:bg-[#FFF9F8] hover:shadow-md sm:items-end sm:px-7 sm:text-right"
->
+            <Link
+              href={`/membership/member-directory/${nextMember.slug}`}
+              className="group flex min-h-[100px] flex-col items-start justify-center rounded-md border border-gray-200 bg-white px-5 py-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#E87565] hover:bg-[#FFF9F8] hover:shadow-md sm:items-end sm:px-7 sm:text-right"
+            >
               <div className="mb-2 flex items-center gap-2 text-[#E87565]">
                 <span className="text-xs font-medium">Next</span>
                 <ArrowRight size={15} />

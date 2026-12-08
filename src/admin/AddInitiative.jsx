@@ -77,27 +77,27 @@ export default function AddInitiative({ onInitiativeAdded, onNavigate }) {
       setPreviewUrl('')
 
       if (onInitiativeAdded) onInitiativeAdded()
-    }  catch (err) {
-  console.error("Initiative API Error:", err);
+    } catch (err) {
+      console.error("Initiative API Error:", err);
 
-  const message =
-    err.response?.data?.message ||
-    err.response?.data?.error ||
-    err.message ||
-    "Failed to save initiative.";
+      const message =
+        err.response?.data?.message ||
+        err.response?.data?.error ||
+        err.message ||
+        "Failed to save initiative.";
 
-  setErrorMsg(message);
-} finally {
+      setErrorMsg(message);
+    } finally {
       setLoading(false)
     }
   }
 
   return (
     <div className="w-full text-left space-y-6">
-      
+
       {/* Title */}
       <div className="text-center pb-2">
-        <h2 className="text-2xl sm:text-3xl font-black text-[#1E293B] tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-semibold text-[#1E293B] tracking-tight">
           Add New Initiative
         </h2>
         <p className="text-xs sm:text-sm text-gray-500 mt-1">
@@ -107,14 +107,14 @@ export default function AddInitiative({ onInitiativeAdded, onNavigate }) {
 
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
         <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* Left Column: Image Upload */}
           <div className="lg:col-span-5 space-y-4">
             <div className="bg-[#F4F8FF] px-4 py-3 rounded-xl border border-gray-100 flex items-center gap-2.5">
               <div className="w-7 h-7 rounded-lg bg-[#E0EDFF] text-[#2563EB] flex items-center justify-center shrink-0 shadow-xs">
                 <ImageIcon className="w-4 h-4" />
               </div>
-              <h3 className="text-xs sm:text-sm font-bold text-[#1E293B]">
+              <h3 className="text-xs sm:text-sm font-semibold text-[#1E293B]">
                 Upload Initiative Photo (Max 1)
               </h3>
             </div>
@@ -166,10 +166,10 @@ export default function AddInitiative({ onInitiativeAdded, onNavigate }) {
 
           {/* Right Column: Title, Information, Link */}
           <div className="lg:col-span-7 space-y-4">
-            
+
             {/* Title */}
             <div>
-              <label className="block text-xs font-bold text-gray-800 mb-1.5">
+              <label className="block text-xs font-semibold text-gray-800 mb-1.5">
                 Initiative Title
               </label>
               <input
@@ -184,7 +184,7 @@ export default function AddInitiative({ onInitiativeAdded, onNavigate }) {
 
             {/* Information */}
             <div>
-              <label className="block text-xs font-bold text-gray-800 mb-1.5">
+              <label className="block text-xs font-semibold text-gray-800 mb-1.5">
                 Information / Description
               </label>
               <textarea
@@ -199,7 +199,7 @@ export default function AddInitiative({ onInitiativeAdded, onNavigate }) {
 
             {/* Optional URL */}
             <div>
-              <label className="block text-xs font-bold text-gray-800 mb-1.5 flex items-center gap-1.5">
+              <label className="block text-xs font-semibold text-gray-800 mb-1.5 flex items-center gap-1.5">
                 <LinkIcon className="w-3.5 h-3.5 text-blue-600" />
                 <span>Redirect Link / URL (Optional)</span>
               </label>
@@ -232,7 +232,7 @@ export default function AddInitiative({ onInitiativeAdded, onNavigate }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-sm shadow-md transition disabled:opacity-50 active:scale-95"
+                className="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm shadow-md transition disabled:opacity-50 active:scale-95"
               >
                 {loading ? (
                   <span className="flex items-center gap-2">

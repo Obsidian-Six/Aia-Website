@@ -7,7 +7,7 @@ const NotFound = () => {
   return (
     <section className="min-h-[75vh] flex items-center justify-center px-5 py-20 bg-white">
       <div className="max-w-2xl mx-auto text-center">
-        <p className="text-sm font-bold tracking-[0.3em] text-blue-600 uppercase mb-4">
+        <p className="text-sm font-semibold tracking-[0.3em] text-blue-600 uppercase mb-4">
           Page Not Found
         </p>
 
@@ -15,7 +15,7 @@ const NotFound = () => {
           404
         </h1>
 
-        <h2 className="text-2xl md:text-3xl font-bold text-slate-800 mt-6">
+        <h2 className="text-2xl md:text-3xl font-semibold text-slate-800 mt-6">
           Oops! This Page Doesn't Exist.
         </h2>
 

@@ -50,20 +50,20 @@ export default function AllEntries({ onNavigate }) {
 
       const articles =
         articlesResult.status === "fulfilled" &&
-        Array.isArray(articlesResult.value)
+          Array.isArray(articlesResult.value)
           ? articlesResult.value.map((item) => ({
-              ...item,
-              entryType: "article",
-            }))
+            ...item,
+            entryType: "article",
+          }))
           : [];
 
       const news =
         newsResult.status === "fulfilled" &&
-        Array.isArray(newsResult.value)
+          Array.isArray(newsResult.value)
           ? newsResult.value.map((item) => ({
-              ...item,
-              entryType: "news",
-            }))
+            ...item,
+            entryType: "news",
+          }))
           : [];
 
       if (
@@ -82,7 +82,7 @@ export default function AllEntries({ onNavigate }) {
       }
 
       setEntries([...articles, ...news]);
-      
+
       if (
         articlesResult.status === "rejected" ||
         newsResult.status === "rejected"
@@ -94,7 +94,7 @@ export default function AllEntries({ onNavigate }) {
 
       setError(
         err.response?.data?.message ||
-          "Unable to load articles and news."
+        "Unable to load articles and news."
       );
     } finally {
       setLoading(false);
@@ -231,7 +231,7 @@ export default function AllEntries({ onNavigate }) {
     } catch (err) {
       alert(
         err.response?.data?.message ||
-          `Unable to delete ${label}.`
+        `Unable to delete ${label}.`
       );
     } finally {
       setBusyId("");
@@ -258,19 +258,19 @@ export default function AllEntries({ onNavigate }) {
       setEntries((prev) =>
         prev.map((entry) =>
           entry._id === item._id &&
-          entry.entryType === item.entryType
+            entry.entryType === item.entryType
             ? {
-                ...entry,
-                ...(updated || {}),
-                isActive: nextStatus,
-              }
+              ...entry,
+              ...(updated || {}),
+              isActive: nextStatus,
+            }
             : entry
         )
       );
     } catch (err) {
       alert(
         err.response?.data?.message ||
-          "Unable to update entry status."
+        "Unable to update entry status."
       );
     } finally {
       setBusyId("");
@@ -334,7 +334,7 @@ export default function AllEntries({ onNavigate }) {
           <button
             type="button"
             onClick={handleAddEntry}
-            className="flex items-center gap-2 rounded-lg bg-[#E25238] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#C9412B]"
+            className="flex items-center gap-2 rounded-lg bg-[#E25238] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#C9412B]"
           >
             <Plus size={16} />
             {activeFilter === "news"
@@ -351,11 +351,10 @@ export default function AllEntries({ onNavigate }) {
         <button
           type="button"
           onClick={() => setActiveFilter("all")}
-          className={`rounded-xl border bg-white p-4 text-left transition ${
-            activeFilter === "all"
+          className={`rounded-xl border bg-white p-4 text-left transition ${activeFilter === "all"
               ? "border-[#E25238] ring-1 ring-[#E25238]/20"
               : "border-gray-200 hover:border-gray-300"
-          }`}
+            }`}
         >
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold text-gray-500">
@@ -372,11 +371,10 @@ export default function AllEntries({ onNavigate }) {
         <button
           type="button"
           onClick={() => setActiveFilter("article")}
-          className={`rounded-xl border bg-white p-4 text-left transition ${
-            activeFilter === "article"
+          className={`rounded-xl border bg-white p-4 text-left transition ${activeFilter === "article"
               ? "border-[#E25238] ring-1 ring-[#E25238]/20"
               : "border-gray-200 hover:border-gray-300"
-          }`}
+            }`}
         >
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold text-gray-500">
@@ -393,11 +391,10 @@ export default function AllEntries({ onNavigate }) {
         <button
           type="button"
           onClick={() => setActiveFilter("news")}
-          className={`rounded-xl border bg-white p-4 text-left transition ${
-            activeFilter === "news"
+          className={`rounded-xl border bg-white p-4 text-left transition ${activeFilter === "news"
               ? "border-[#E25238] ring-1 ring-[#E25238]/20"
               : "border-gray-200 hover:border-gray-300"
-          }`}
+            }`}
         >
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold text-gray-500">
@@ -425,11 +422,10 @@ export default function AllEntries({ onNavigate }) {
               key={tab.value}
               type="button"
               onClick={() => setActiveFilter(tab.value)}
-              className={`rounded-lg px-4 py-2 text-sm font-bold transition ${
-                activeFilter === tab.value
+              className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${activeFilter === tab.value
                   ? "bg-[#E25238] text-white"
                   : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-              }`}
+                }`}
             >
               {tab.label}
               <span className="ml-2 text-xs opacity-80">
@@ -485,11 +481,11 @@ export default function AllEntries({ onNavigate }) {
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-3">
           <p className="text-xs text-gray-500">
             Showing{" "}
-            <span className="font-bold text-gray-800">
+            <span className="font-semibold text-gray-800">
               {filteredEntries.length}
             </span>{" "}
             of{" "}
-            <span className="font-bold text-gray-800">
+            <span className="font-semibold text-gray-800">
               {entries.length}
             </span>{" "}
             entries
@@ -503,7 +499,7 @@ export default function AllEntries({ onNavigate }) {
               setStatusFilter("all");
               setActiveFilter("all");
             }}
-            className="text-xs font-bold text-[#E25238] hover:underline"
+            className="text-xs font-semibold text-[#E25238] hover:underline"
           >
             Clear Filters
           </button>
@@ -530,7 +526,7 @@ export default function AllEntries({ onNavigate }) {
         <div className="rounded-xl border border-dashed border-gray-300 bg-white px-5 py-16 text-center">
           <FileText className="mx-auto h-10 w-10 text-gray-300" />
 
-          <h3 className="mt-4 font-bold text-gray-800">
+          <h3 className="mt-4 font-semibold text-gray-800">
             No entries found
           </h3>
 
@@ -546,7 +542,7 @@ export default function AllEntries({ onNavigate }) {
               setStatusFilter("all");
               setActiveFilter("all");
             }}
-            className="mt-5 rounded-lg bg-[#E25238] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#C9412B]"
+            className="mt-5 rounded-lg bg-[#E25238] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#C9412B]"
           >
             Clear Filters
           </button>
@@ -579,11 +575,10 @@ export default function AllEntries({ onNavigate }) {
                   )}
 
                   <span
-                    className={`absolute left-3 top-3 flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold ${
-                      isArticle
+                    className={`absolute left-3 top-3 flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold ${isArticle
                         ? "bg-blue-100 text-blue-700"
                         : "bg-purple-100 text-purple-700"
-                    }`}
+                      }`}
                   >
                     {isArticle ? (
                       <FileText size={12} />
@@ -594,11 +589,10 @@ export default function AllEntries({ onNavigate }) {
                   </span>
 
                   <span
-                    className={`absolute right-3 top-3 rounded-full px-3 py-1 text-[10px] font-bold ${
-                      item.isActive
+                    className={`absolute right-3 top-3 rounded-full px-3 py-1 text-[10px] font-semibold ${item.isActive
                         ? "bg-green-100 text-green-700"
                         : "bg-gray-200 text-gray-600"
-                    }`}
+                      }`}
                   >
                     {item.isActive ? "Published" : "Hidden"}
                   </span>
@@ -608,7 +602,7 @@ export default function AllEntries({ onNavigate }) {
                 <div className="space-y-3 p-4">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#E87565]">
+                      <p className="text-[10px] font-semibold uppercase tracking-wider text-[#E87565]">
                         {item.category || (isArticle ? "Article" : "News")}
                       </p>
 
@@ -617,7 +611,7 @@ export default function AllEntries({ onNavigate }) {
                       </span>
                     </div>
 
-                    <h3 className="mt-1 line-clamp-2 font-bold text-[#202B3D]">
+                    <h3 className="mt-1 line-clamp-2 font-semibold text-[#202B3D]">
                       {item.title || "Untitled Entry"}
                     </h3>
 
@@ -641,7 +635,7 @@ export default function AllEntries({ onNavigate }) {
                     <button
                       type="button"
                       onClick={() => handleEdit(item)}
-                      className="flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2 text-xs font-bold text-gray-700 transition hover:bg-gray-50"
+                      className="flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2 text-xs font-semibold text-gray-700 transition hover:bg-gray-50"
                     >
                       <Edit3 size={14} />
                       Edit
@@ -651,7 +645,7 @@ export default function AllEntries({ onNavigate }) {
                       type="button"
                       disabled={isBusy}
                       onClick={() => toggleStatus(item)}
-                      className="flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2 text-xs font-bold text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
+                      className="flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
                     >
                       {isBusy ? (
                         <Loader2
@@ -671,7 +665,7 @@ export default function AllEntries({ onNavigate }) {
                       type="button"
                       disabled={isBusy}
                       onClick={() => handleDelete(item)}
-                      className="ml-auto flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition hover:bg-red-50 disabled:opacity-50"
+                      className="ml-auto flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-50"
                     >
                       <Trash2 size={14} />
                       Delete

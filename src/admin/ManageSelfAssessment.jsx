@@ -331,11 +331,11 @@ function ManageSelfAssessment() {
         <div>
           <div className="mb-2 flex items-center gap-2 text-[#E25238]">
             <ClipboardList size={19} />
-            <span className="text-xs font-bold uppercase tracking-[0.15em]">
+            <span className="text-xs font-semibold uppercase tracking-[0.15em]">
               AIA CMS / Assessment
             </span>
           </div>
-          <h1 className="text-2xl font-bold text-[#202938]">
+          <h1 className="text-2xl font-semibold text-[#202938]">
             Manage Self-Assessment
           </h1>
           <p className="mt-1 text-sm text-gray-500">
@@ -390,7 +390,7 @@ function ManageSelfAssessment() {
             <Settings2 size={19} />
           </div>
           <div>
-            <h2 className="font-bold text-[#202938]">
+            <h2 className="font-semibold text-[#202938]">
               Participant Function Options
             </h2>
             <p className="text-xs text-gray-500">
@@ -497,7 +497,7 @@ function ManageSelfAssessment() {
       <section className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">
         <div className="flex flex-col justify-between gap-3 border-b border-gray-100 px-5 py-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="font-bold text-[#202938]">
+            <h2 className="font-semibold text-[#202938]">
               Assessment Sections
             </h2>
             <p className="text-xs text-gray-500">
@@ -517,7 +517,7 @@ function ManageSelfAssessment() {
         <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr]">
           {/* Section List */}
           <div className="border-b border-gray-100 bg-gray-50/70 p-3 lg:border-b-0 lg:border-r">
-            <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+            <p className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-widest text-gray-400">
               Sections ({config.sections.length})
             </p>
 
@@ -526,18 +526,16 @@ function ManageSelfAssessment() {
                 <button
                   key={section._localId}
                   onClick={() => setActiveSection(index)}
-                  className={`flex w-full items-center gap-3 rounded-lg border p-3 text-left transition ${
-                    activeSection === index
+                  className={`flex w-full items-center gap-3 rounded-lg border p-3 text-left transition ${activeSection === index
                       ? "border-orange-200 bg-white shadow-sm"
                       : "border-transparent hover:bg-white"
-                  }`}
+                    }`}
                 >
                   <span
-                    className={`text-xs font-bold ${
-                      activeSection === index
+                    className={`text-xs font-semibold ${activeSection === index
                         ? "text-[#E25238]"
                         : "text-gray-400"
-                    }`}
+                      }`}
                   >
                     {section.sectionNumber || String(index + 1).padStart(2, "0")}
                   </span>
@@ -579,10 +577,10 @@ function ManageSelfAssessment() {
                     <>
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <p className="text-xs font-bold uppercase tracking-widest text-[#E25238]">
+                          <p className="text-xs font-semibold uppercase tracking-widest text-[#E25238]">
                             Section {section.sectionNumber}
                           </p>
-                          <h3 className="mt-1 text-lg font-bold text-[#202938]">
+                          <h3 className="mt-1 text-lg font-semibold text-[#202938]">
                             Edit Assessment Section
                           </h3>
                         </div>
@@ -608,11 +606,10 @@ function ManageSelfAssessment() {
                             onClick={() =>
                               updateSection(index, "isActive", !section.isActive)
                             }
-                            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold ${
-                              section.isActive
+                            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold ${section.isActive
                                 ? "border-green-200 bg-green-50 text-green-700"
                                 : "border-gray-200 bg-gray-50 text-gray-500"
-                            }`}
+                              }`}
                           >
                             {section.isActive ? (
                               <Eye size={14} />
@@ -687,7 +684,7 @@ function ManageSelfAssessment() {
 
                       <div className="border-t border-gray-100 pt-5">
                         <div className="mb-3">
-                          <h4 className="font-bold text-gray-800">
+                          <h4 className="font-semibold text-gray-800">
                             Dropdown Response Options
                           </h4>
                           <p className="mt-1 text-xs text-gray-500">
@@ -731,7 +728,7 @@ function ManageSelfAssessment() {
                               />
 
                               {editingOption?.sectionIndex === index &&
-                              editingOption?.optionIndex === optionIndex ? (
+                                editingOption?.optionIndex === optionIndex ? (
                                 <input
                                   autoFocus
                                   value={option}
@@ -786,7 +783,7 @@ function ManageSelfAssessment() {
                                   className="rounded p-1.5 text-blue-600 hover:bg-blue-50"
                                 >
                                   {editingOption?.sectionIndex === index &&
-                                  editingOption?.optionIndex === optionIndex ? (
+                                    editingOption?.optionIndex === optionIndex ? (
                                     <Check size={15} />
                                   ) : (
                                     <Pencil size={15} />

@@ -254,7 +254,7 @@ export default function RequestFormPage() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#31577C] px-5">
         <div className="rounded-lg bg-white p-8 text-center">
-          <h1 className="text-xl font-bold text-[#263247]">
+          <h1 className="text-xl font-semibold text-[#263247]">
             Request form not found
           </h1>
 
@@ -272,7 +272,7 @@ export default function RequestFormPage() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#31577C] px-5">
         <div className="max-w-md rounded-lg bg-white p-8 text-center">
-          <h1 className="text-xl font-bold text-[#263247]">{pageTitle}</h1>
+          <h1 className="text-xl font-semibold text-[#263247]">{pageTitle}</h1>
 
           <p className="mt-3 text-sm leading-6 text-gray-500">
             This request form needs its own field configuration. The screenshots
@@ -297,7 +297,7 @@ export default function RequestFormPage() {
         <div className="rounded-lg bg-white p-8 text-center shadow-xl">
           <CheckCircle2 size={48} className="mx-auto text-green-600" />
 
-          <h1 className="mt-4 text-xl font-bold text-[#263247]">
+          <h1 className="mt-4 text-xl font-semibold text-[#263247]">
             Application Submitted
           </h1>
 

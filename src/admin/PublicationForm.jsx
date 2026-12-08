@@ -229,7 +229,7 @@
 //       >
 //         {/* Card Image */}
 //         <div className="space-y-3">
-//           <label className="block text-sm font-bold text-gray-800">
+//           <label className="block text-sm font-semibold text-gray-800">
 //             Card Thumbnail *
 //           </label>
 
@@ -276,7 +276,7 @@
 
 //         {/* Detail Cover */}
 //         <div className="space-y-3">
-//           <label className="block text-sm font-bold text-gray-800">
+//           <label className="block text-sm font-semibold text-gray-800">
 //             Detail Page Cover Image (Optional)
 //           </label>
 
@@ -328,7 +328,7 @@
 //         {/* Basic Details */}
 //         <div className="space-y-4 lg:col-span-2">
 //           <div>
-//             <label className="mb-1.5 block text-xs font-bold">
+//             <label className="mb-1.5 block text-xs font-semibold">
 //               {initialData
 //                 ? "Edit Article"
 //                 : `Add New ${isArticle ? "Article" : "News"}`}{" "}
@@ -344,7 +344,7 @@
 //           </div>
 
 //           <div>
-//             <label className="mb-1.5 block text-xs font-bold">URL Slug *</label>
+//             <label className="mb-1.5 block text-xs font-semibold">URL Slug *</label>
 //             <input
 //               value={form.slug}
 //               onChange={(e) => updateField("slug", toSlug(e.target.value))}
@@ -360,7 +360,7 @@
 
 //           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 //             <div>
-//               <label className="mb-1.5 block text-xs font-bold">Category</label>
+//               <label className="mb-1.5 block text-xs font-semibold">Category</label>
 //               <input
 //                 value={form.category}
 //                 onChange={(e) => updateField("category", e.target.value)}
@@ -370,7 +370,7 @@
 //             </div>
 
 //             <div>
-//               <label className="mb-1.5 block text-xs font-bold">
+//               <label className="mb-1.5 block text-xs font-semibold">
 //                 Category Link
 //               </label>
 //               <input
@@ -383,7 +383,7 @@
 //           </div>
 
 //           <div>
-//             <label className="mb-1.5 block text-xs font-bold">
+//             <label className="mb-1.5 block text-xs font-semibold">
 //               Card Image Alt Text
 //             </label>
 //             <input
@@ -395,7 +395,7 @@
 //           </div>
 
 //           <div>
-//             <label className="mb-1.5 block text-xs font-bold">
+//             <label className="mb-1.5 block text-xs font-semibold">
 //               Introduction
 //             </label>
 //             <textarea
@@ -408,7 +408,7 @@
 //           </div>
 
 //           <div>
-//             <label className="mb-1.5 block text-xs font-bold">Author</label>
+//             <label className="mb-1.5 block text-xs font-semibold">Author</label>
 //             <input
 //               value={form.author}
 //               onChange={(e) => updateField("author", e.target.value)}
@@ -420,7 +420,7 @@
 //           {!isArticle && (
 //             <>
 //               <div>
-//                 <label className="mb-1.5 block text-xs font-bold">
+//                 <label className="mb-1.5 block text-xs font-semibold">
 //                   Published Date
 //                 </label>
 //                 <input
@@ -432,7 +432,7 @@
 //               </div>
 
 //               <div>
-//                 <label className="mb-1.5 block text-xs font-bold">
+//                 <label className="mb-1.5 block text-xs font-semibold">
 //                   News Content
 //                 </label>
 //                 <textarea
@@ -449,7 +449,7 @@
 //           {isArticle && (
 //             <div className="space-y-4 rounded-xl border border-gray-200 p-4">
 //               <div className="flex items-center justify-between">
-//                 <h3 className="font-bold text-gray-800">
+//                 <h3 className="font-semibold text-gray-800">
 //                   Article Content Sections
 //                 </h3>
 //                 <span className="text-xs text-gray-400">
@@ -463,7 +463,7 @@
 //                   className="flex items-start justify-between gap-3 rounded-lg bg-slate-50 p-3"
 //                 >
 //                   <div className="min-w-0">
-//                     <p className="text-sm font-bold text-gray-800">
+//                     <p className="text-sm font-semibold text-gray-800">
 //                       {section.heading || `Section ${index + 1}`}
 //                     </p>
 //                     <p className="mt-1 line-clamp-2 text-xs text-gray-500">
@@ -501,7 +501,7 @@
 //               <button
 //                 type="button"
 //                 onClick={addSection}
-//                 className="inline-flex items-center gap-2 rounded-lg border border-[#E87565] px-4 py-2 text-xs font-bold text-[#E87565] hover:bg-[#FFF3F1]"
+//                 className="inline-flex items-center gap-2 rounded-lg border border-[#E87565] px-4 py-2 text-xs font-semibold text-[#E87565] hover:bg-[#FFF3F1]"
 //               >
 //                 <Plus size={15} /> Add Content Section
 //               </button>
@@ -528,7 +528,7 @@
 //           <button
 //             type="submit"
 //             disabled={loading}
-//             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E25238] px-7 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#C9412B] disabled:opacity-60"
+//             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E25238] px-7 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#C9412B] disabled:opacity-60"
 //           >
 //             {loading ? (
 //               <>
@@ -547,7 +547,7 @@
 //             onClick={() =>
 //               onNavigate?.(isArticle ? "all-articles" : "all-news")
 //             }
-//             className="rounded-xl border border-gray-300 px-6 py-3 text-sm font-bold text-gray-700 hover:bg-gray-50"
+//             className="rounded-xl border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50"
 //           >
 //             View All
 //           </button>
@@ -643,7 +643,7 @@
 //     "w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-[#E87565] focus:ring-2 focus:ring-[#E87565]/20";
 
 //   const labelClass =
-//     "mb-1.5 block text-xs font-bold text-[#263247]";
+//     "mb-1.5 block text-xs font-semibold text-[#263247]";
 
 //   useEffect(() => {
 //     if (!initialData) {
@@ -895,7 +895,7 @@
 //         {/* 01 - BASIC INFORMATION */}
 //         <section className="space-y-5">
 //           <div>
-//             <h3 className="text-base font-bold text-[#263247]">
+//             <h3 className="text-base font-semibold text-[#263247]">
 //               01. Basic Information
 //             </h3>
 //             <p className="mt-1 text-xs text-gray-500">
@@ -1012,7 +1012,7 @@
 //         {/* 02 - HERO */}
 //         <section className="space-y-5">
 //           <div>
-//             <h3 className="text-base font-bold text-[#263247]">
+//             <h3 className="text-base font-semibold text-[#263247]">
 //               02. Detail Page Hero
 //             </h3>
 //             <p className="mt-1 text-xs text-gray-500">
@@ -1085,7 +1085,7 @@
 
 //         {/* 03 - MAIN TITLE */}
 //         <section className="space-y-4">
-//           <h3 className="text-base font-bold text-[#263247]">
+//           <h3 className="text-base font-semibold text-[#263247]">
 //             03. Main Detail Heading
 //           </h3>
 
@@ -1119,7 +1119,7 @@
 
 //         {/* 04 - INTRODUCTION */}
 //         <section className="space-y-4">
-//           <h3 className="text-base font-bold text-[#263247]">
+//           <h3 className="text-base font-semibold text-[#263247]">
 //             04. Introduction
 //           </h3>
 
@@ -1155,7 +1155,7 @@
 //         <section className="space-y-5">
 //           <div className="flex flex-wrap items-center justify-between gap-3">
 //             <div>
-//               <h3 className="text-base font-bold text-[#263247]">
+//               <h3 className="text-base font-semibold text-[#263247]">
 //                 05. Main Content Sections
 //               </h3>
 //               <p className="mt-1 text-xs text-gray-500">
@@ -1174,7 +1174,7 @@
 //               className="rounded-xl border border-gray-200 p-4"
 //             >
 //               <div className="flex items-center justify-between gap-3">
-//                 <h4 className="font-bold text-[#263247]">
+//                 <h4 className="font-semibold text-[#263247]">
 //                   {section.heading || `Section ${index + 1}`}
 //                 </h4>
 
@@ -1211,7 +1211,7 @@
 //           ))}
 
 //           <div className="space-y-4 rounded-xl bg-slate-50 p-4 sm:p-5">
-//             <h4 className="text-sm font-bold text-[#263247]">
+//             <h4 className="text-sm font-semibold text-[#263247]">
 //               Add New Content Section
 //             </h4>
 
@@ -1294,7 +1294,7 @@
 //             <button
 //               type="button"
 //               onClick={addSection}
-//               className="inline-flex items-center gap-2 rounded-lg bg-[#E87565] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#d65d4d]"
+//               className="inline-flex items-center gap-2 rounded-lg bg-[#E87565] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#d65d4d]"
 //             >
 //               <Plus size={16} />
 //               Add Content Section
@@ -1306,7 +1306,7 @@
 
 //         {/* 06 - CLOSING */}
 //         <section className="space-y-4">
-//           <h3 className="text-base font-bold text-[#263247]">
+//           <h3 className="text-base font-semibold text-[#263247]">
 //             06. Closing Content (Optional)
 //           </h3>
 
@@ -1359,7 +1359,7 @@
 //           <button
 //             type="submit"
 //             disabled={loading}
-//             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E25238] px-7 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#C9412B] disabled:opacity-60"
+//             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E25238] px-7 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#C9412B] disabled:opacity-60"
 //           >
 //             {loading ? (
 //               <>
@@ -1380,7 +1380,7 @@
 //                 isArticle ? "all-articles" : "all-news"
 //               )
 //             }
-//             className="rounded-xl border border-gray-300 px-6 py-3 text-sm font-bold text-gray-700 hover:bg-gray-50"
+//             className="rounded-xl border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50"
 //           >
 //             View All
 //           </button>
@@ -1538,14 +1538,13 @@ function ImageUpload({
 
   return (
     <div className="space-y-2">
-      <label className="block text-xs font-bold text-[#263247]">
+      <label className="block text-xs font-semibold text-[#263247]">
         {label}
       </label>
 
       <div
-        className={`relative overflow-hidden rounded-xl border-2 border-dashed border-gray-300 bg-slate-50 transition hover:border-[#E87565] ${
-          aspect === "square" ? "aspect-square" : "min-h-[190px]"
-        }`}
+        className={`relative overflow-hidden rounded-xl border-2 border-dashed border-gray-300 bg-slate-50 transition hover:border-[#E87565] ${aspect === "square" ? "aspect-square" : "min-h-[190px]"
+          }`}
       >
         {preview ? (
           <div className="relative h-full min-h-[190px] w-full">
@@ -1630,7 +1629,7 @@ export default function PublicationForm({
     "w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-[#E87565] focus:ring-2 focus:ring-[#E87565]/20";
 
   const labelClass =
-    "mb-1.5 block text-xs font-bold text-[#263247]";
+    "mb-1.5 block text-xs font-semibold text-[#263247]";
 
   useEffect(() => {
     if (!initialData) {
@@ -1880,7 +1879,7 @@ export default function PublicationForm({
       <button
         type="button"
         onClick={() => addParagraph(field)}
-        className="inline-flex items-center gap-1 text-xs font-bold text-[#E87565]"
+        className="inline-flex items-center gap-1 text-xs font-semibold text-[#E87565]"
       >
         <Plus size={14} />
         Add Paragraph
@@ -1899,7 +1898,7 @@ export default function PublicationForm({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="text-xs font-bold uppercase text-[#E87565]">
+          <span className="text-xs font-semibold uppercase text-[#E87565]">
             {block.type === "bulletList"
               ? "Bullet List"
               : block.type}
@@ -2004,7 +2003,7 @@ export default function PublicationForm({
           <button
             type="button"
             onClick={() => addBullet(index)}
-            className="text-xs font-bold text-[#E87565]"
+            className="text-xs font-semibold text-[#E87565]"
           >
             + Add Bullet Point
           </button>
@@ -2141,8 +2140,8 @@ export default function PublicationForm({
 
       setError(
         err.response?.data?.message ||
-          err.message ||
-          "Unable to save publication."
+        err.message ||
+        "Unable to save publication."
       );
     } finally {
       setLoading(false);
@@ -2152,7 +2151,7 @@ export default function PublicationForm({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-[#263247]">
+        <h2 className="text-2xl font-semibold text-[#263247]">
           {initialData ? "Edit" : "Add New"}{" "}
           {publicationLabel}
         </h2>
@@ -2169,7 +2168,7 @@ export default function PublicationForm({
         {/* 01 BASIC INFORMATION */}
         <section className="space-y-5">
           <div>
-            <h3 className="border-b pb-3 font-bold text-[#263247]">
+            <h3 className="border-b pb-3 font-semibold text-[#263247]">
               01. Basic Information
             </h3>
 
@@ -2307,7 +2306,7 @@ export default function PublicationForm({
         {/* 02 HERO */}
         <section className="space-y-5">
           <div>
-            <h3 className="border-b pb-3 font-bold text-[#263247]">
+            <h3 className="border-b pb-3 font-semibold text-[#263247]">
               02. SplitFeatureCard Hero Section
             </h3>
 
@@ -2388,7 +2387,7 @@ export default function PublicationForm({
 
         {/* 03 MAIN DETAIL HEADING */}
         <section className="space-y-4">
-          <h3 className="border-b pb-3 font-bold text-[#263247]">
+          <h3 className="border-b pb-3 font-semibold text-[#263247]">
             03. Main Detail Page Heading
           </h3>
 
@@ -2428,7 +2427,7 @@ export default function PublicationForm({
 
         {/* 04 INTRODUCTION */}
         <section className="space-y-5">
-          <h3 className="border-b pb-3 font-bold text-[#263247]">
+          <h3 className="border-b pb-3 font-semibold text-[#263247]">
             04. Introduction
           </h3>
 
@@ -2458,7 +2457,7 @@ export default function PublicationForm({
         {/* 05 CONTENT BUILDER */}
         <section className="space-y-5">
           <div>
-            <h3 className="border-b pb-3 font-bold text-[#263247]">
+            <h3 className="border-b pb-3 font-semibold text-[#263247]">
               05. Main Article / News Content
             </h3>
 
@@ -2471,7 +2470,7 @@ export default function PublicationForm({
           {form.contentBlocks.map(renderBlock)}
 
           <div className="rounded-xl bg-slate-50 p-4">
-            <h4 className="mb-3 text-sm font-bold text-[#263247]">
+            <h4 className="mb-3 text-sm font-semibold text-[#263247]">
               Add Content Block
             </h4>
 
@@ -2500,7 +2499,7 @@ export default function PublicationForm({
 
         {/* 06 FINAL SECTION */}
         <section className="space-y-5">
-          <h3 className="border-b pb-3 font-bold text-[#263247]">
+          <h3 className="border-b pb-3 font-semibold text-[#263247]">
             06. Final Section / Conclusion
           </h3>
 
@@ -2552,7 +2551,7 @@ export default function PublicationForm({
             <button
               type="button"
               onClick={addClosingBullet}
-              className="text-xs font-bold text-[#E87565]"
+              className="text-xs font-semibold text-[#E87565]"
             >
               + Add Final Bullet
             </button>
@@ -2563,7 +2562,7 @@ export default function PublicationForm({
 
         {/* 07 PUBLISH SETTINGS */}
         <section className="space-y-4">
-          <h3 className="border-b pb-3 font-bold text-[#263247]">
+          <h3 className="border-b pb-3 font-semibold text-[#263247]">
             07. Publishing Settings
           </h3>
 
@@ -2616,7 +2615,7 @@ export default function PublicationForm({
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#E25238] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#C9412B] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#E25238] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#C9412B] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? (
               <>
@@ -2635,7 +2634,7 @@ export default function PublicationForm({
                 isEvent ? "all-events" : isArticle ? "all-articles" : "all-news"
               )
             }
-            className="rounded-xl border border-gray-300 px-6 py-3 text-sm font-bold text-gray-700 hover:bg-gray-50"
+            className="rounded-xl border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50"
           >
             Cancel
           </button>

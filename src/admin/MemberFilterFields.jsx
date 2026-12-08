@@ -38,7 +38,7 @@ export default function MemberFilterFields({ form, updateField }) {
 
   return (
     <section className="space-y-5 rounded-xl border border-gray-200 bg-white p-5 md:p-7">
-      <h2 className="text-lg font-bold text-[#202A3A]">Directory Filters</h2>
+      <h2 className="text-lg font-semibold text-[#202A3A]">Directory Filters</h2>
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       {options && (
         <>

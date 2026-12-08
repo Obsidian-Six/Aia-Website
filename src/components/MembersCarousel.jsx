@@ -153,7 +153,7 @@ export default function MembersCarousel({
             mb-9
             text-center
             text-[28px]
-            font-bold
+            font-semibold
             leading-none
             tracking-[-0.035em]
             text-[#1F2937]
@@ -291,9 +291,8 @@ export default function MembersCarousel({
                   key={index}
                   type="button"
                   onClick={() => goToSlide(index)}
-                  aria-label={`Go to members slide ${
-                    index + 1
-                  }`}
+                  aria-label={`Go to members slide ${index + 1
+                    }`}
                   aria-current={active}
                   className="
                     flex
@@ -311,13 +310,12 @@ export default function MembersCarousel({
                       transition-all
                       duration-500
 
-                      ${
-                        active
-                          ? `
+                      ${active
+                        ? `
                             w-6
                             bg-[#3178C6]
                           `
-                          : `
+                        : `
                             w-5
                             bg-[#B7D2EB]
                             hover:bg-[#3178C6]

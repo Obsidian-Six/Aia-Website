@@ -87,8 +87,8 @@ export default function SpecialArticleRegistrationModal({
     } catch (err) {
       setError(
         err?.response?.data?.message ||
-          err?.message ||
-          "Registration failed. Please try again."
+        err?.message ||
+        "Registration failed. Please try again."
       );
     } finally {
       setIsSubmitting(false);
@@ -123,7 +123,7 @@ export default function SpecialArticleRegistrationModal({
 
         {/* <h2
           id="article-registration-title"
-          className="text-2xl font-bold text-[#263247]"
+          className="text-2xl font-semibold text-[#263247]"
         >
           Register to Access
         </h2> */}

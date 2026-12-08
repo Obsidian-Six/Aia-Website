@@ -38,27 +38,27 @@ export default function VisionMissionObjectives() {
 
   return (
     <section id="vision-mission" className="py-24 bg-white font-sans relative overflow-hidden text-left">
-      
+
       {/* Background Micro-Grid Texture */}
-      <div 
+      <div
         className="absolute inset-0 opacity-40 pointer-events-none bg-repeat bg-[length:360px_360px]"
         style={{ backgroundImage: `url('/grid-bg.png')` }}
       ></div>
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 space-y-28 lg:space-y-36">
-        
+
         {items.map((item, index) => {
           const isEven = index % 2 === 0 // Even index: Text Left, Image Right | Odd index: Image Left, Text Right
           const hasNext = index < items.length - 1
 
           return (
-            <div 
+            <div
               key={item._id || index}
               className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center max-w-6xl mx-auto"
             >
               {/* Text Block */}
               <div className={`lg:col-span-6 space-y-6 ${isEven ? 'order-1' : 'order-1 lg:order-2'}`}>
-                <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-[#1F2937] tracking-tight">
+                <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-[#1F2937] tracking-tight">
                   {item.heading}
                 </h2>
 
@@ -67,9 +67,9 @@ export default function VisionMissionObjectives() {
                 </p>
 
                 <div>
-                  <a 
+                  <a
                     href="#footer"
-                    className="inline-flex items-center justify-center px-6 py-2 rounded-xl border border-[#E37263] bg-white text-[#E37263] hover:bg-[#E37263] hover:text-white font-bold text-xs shadow-xs hover:shadow transition-all duration-200"
+                    className="inline-flex items-center justify-center px-6 py-2 rounded-xl border border-[#E37263] bg-white text-[#E37263] hover:bg-[#E37263] hover:text-white font-semibold text-xs shadow-xs hover:shadow transition-all duration-200"
                   >
                     Learn More
                   </a>
@@ -92,11 +92,11 @@ export default function VisionMissionObjectives() {
                     // Connector from Even (Right Image) to Odd (Left Image)
                     <div className="absolute -bottom-28 right-12 w-full max-w-[420px] h-32 pointer-events-none hidden lg:block overflow-visible z-20">
                       <svg className="w-full h-full" viewBox="0 0 350 120" fill="none">
-                        <path 
-                          d="M 280 10 C 280 80, 50 40, 20 115" 
-                          stroke="#E37263" 
-                          strokeWidth="2.5" 
-                          strokeDasharray="6 6" 
+                        <path
+                          d="M 280 10 C 280 80, 50 40, 20 115"
+                          stroke="#E37263"
+                          strokeWidth="2.5"
+                          strokeDasharray="6 6"
                           strokeLinecap="round"
                         />
                         <polygon points="12,112 24,120 22,106" fill="#E37263" />
@@ -106,11 +106,11 @@ export default function VisionMissionObjectives() {
                     // Connector from Odd (Left Image) to Even (Right Image)
                     <div className="absolute -bottom-32 left-12 w-full max-w-[420px] h-36 pointer-events-none hidden lg:block overflow-visible z-20">
                       <svg className="w-full h-full" viewBox="0 0 350 130" fill="none">
-                        <path 
-                          d="M 20 10 C 20 90, 260 50, 310 125" 
-                          stroke="#E37263" 
-                          strokeWidth="2.5" 
-                          strokeDasharray="6 6" 
+                        <path
+                          d="M 20 10 C 20 90, 260 50, 310 125"
+                          stroke="#E37263"
+                          strokeWidth="2.5"
+                          strokeDasharray="6 6"
                           strokeLinecap="round"
                         />
                         <polygon points="318,125 306,128 308,114" fill="#E37263" />

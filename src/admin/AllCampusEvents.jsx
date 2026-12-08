@@ -117,11 +117,11 @@ export default function AllCampusEvents({ onNavigate }) {
 
   return (
     <div className="w-full text-left space-y-6">
-      
+
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl border border-gray-200 shadow-xs">
         <div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#1E293B] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-semibold text-[#1E293B] tracking-tight">
             All Campus Events
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-1">
@@ -137,10 +137,10 @@ export default function AllCampusEvents({ onNavigate }) {
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
-          
+
           <button
             onClick={() => onNavigate('add-campus-event')}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs shadow-md transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-xs shadow-md transition"
           >
             <Plus className="w-4 h-4" />
             <span>Add Event</span>
@@ -163,10 +163,10 @@ export default function AllCampusEvents({ onNavigate }) {
         </div>
       ) : events.length === 0 ? (
         <div className="bg-white rounded-2xl p-12 text-center border border-gray-200">
-          <h3 className="text-base font-bold text-gray-700">No Events Found</h3>
+          <h3 className="text-base font-semibold text-gray-700">No Events Found</h3>
           <button
             onClick={() => onNavigate('add-campus-event')}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] text-white font-bold text-xs shadow mt-4"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] text-white font-semibold text-xs shadow mt-4"
           >
             <Plus className="w-4 h-4" />
             <span>Add First Event</span>
@@ -181,16 +181,16 @@ export default function AllCampusEvents({ onNavigate }) {
             >
               {/* Image Frame */}
               <div className="relative h-60 bg-slate-100 overflow-hidden">
-                <OptimizedImage 
-                  src={item.imageUrl} 
-                  alt={item.title} 
-                  className="w-full h-full object-cover" 
+                <OptimizedImage
+                  src={item.imageUrl}
+                  alt={item.title}
+                  className="w-full h-full object-cover"
                 />
               </div>
 
               {/* Details */}
               <div className="p-5 space-y-3">
-                <h3 className="text-lg font-black text-[#1E293B]">
+                <h3 className="text-lg font-semibold text-[#1E293B]">
                   {item.title}
                 </h3>
 
@@ -223,15 +223,15 @@ export default function AllCampusEvents({ onNavigate }) {
       {editingItem && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-gray-200 max-h-[90vh] overflow-y-auto">
-            <h3 className="text-xl font-black text-[#1E293B] mb-5">
+            <h3 className="text-xl font-semibold text-[#1E293B] mb-5">
               Edit Campus Event
             </h3>
 
             <form onSubmit={handleSaveEdit} className="space-y-4">
-              
+
               {/* Image Change */}
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1.5">
+                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
                   Event Photo
                 </label>
                 <div className="flex items-center gap-4">
@@ -249,7 +249,7 @@ export default function AllCampusEvents({ onNavigate }) {
                     <button
                       type="button"
                       onClick={() => editFileInputRef.current?.click()}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-gray-300 transition"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs border border-gray-300 transition"
                     >
                       <UploadCloud className="w-4 h-4 text-blue-600" />
                       <span>Change Image</span>
@@ -260,11 +260,11 @@ export default function AllCampusEvents({ onNavigate }) {
 
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <label className="block text-xs font-bold text-gray-700">Title</label>
+                  <label className="block text-xs font-semibold text-gray-700">Title</label>
                   <span className="text-[10px] text-gray-400">{editTitle.length}/{MAX_TITLE_LEN}</span>
                 </div>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   maxLength={MAX_TITLE_LEN}
                   value={editTitle}
                   onChange={(e) => setEditTitle(e.target.value)}
@@ -274,9 +274,9 @@ export default function AllCampusEvents({ onNavigate }) {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Redirect Link</label>
-                <input 
-                  type="text" 
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Redirect Link</label>
+                <input
+                  type="text"
                   value={editLink}
                   onChange={(e) => setEditLink(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl border border-gray-300 outline-none focus:ring-2 focus:ring-blue-500 text-sm"
@@ -294,7 +294,7 @@ export default function AllCampusEvents({ onNavigate }) {
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-6 py-2.5 rounded-xl bg-[#2563EB] text-white text-sm font-bold shadow hover:bg-blue-700 disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl bg-[#2563EB] text-white text-sm font-semibold shadow hover:bg-blue-700 disabled:opacity-50"
                 >
                   {isSaving ? 'Saving...' : 'Save Changes'}
                 </button>

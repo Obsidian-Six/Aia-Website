@@ -18,12 +18,20 @@ import {
   ChevronUp,
   Layers,
   FileText,
+  Save,
+  RotateCcw,
+  Clock,
 } from "lucide-react";
 
 import EventContentEditor, { appendEventContent, loadEventContent } from "./EventContentEditor";
 import EventSectionEditor, { appendEventSections, loadEventSections } from "./EventSectionEditor";
 
 import { createEvent, updateEvent } from "../services/api";
+import {
+  clearEventDraft,
+  loadEventDraft,
+  saveEventDraft,
+} from "../utils/eventDraftStorage";
 import OptimizedImage from "@/components/common/OptimizedImage";
 
 const categories = [
@@ -39,8 +47,270 @@ const MAX_TEXT_LEN = 220;
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 const MAX_PDF_SIZE = 20 * 1024 * 1024;
 
+const formatDraftTime = (timestamp) => {
+  if (!timestamp) return "";
+  try {
+    return new Date(timestamp).toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  } catch {
+    return "";
+  }
+};
+
+const parseIstDateTime = (value) => {
+  if (!value || typeof value !== "string") return null;
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  const hasZone = /(?:Z|[+-]\d{2}:\d{2})$/i.test(trimmed);
+  const parsed = new Date(hasZone ? trimmed : `${trimmed}+05:30`);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+};
+
+const formatIstScheduleFields = (startDateTime, endDateTime) => {
+  const start = parseIstDateTime(startDateTime);
+  if (!start) return { badgeDate: "", fullDate: "", timing: "" };
+
+  const end = parseIstDateTime(endDateTime);
+  const badgeDate = new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  }).format(start);
+
+  const fullFormatter = new Intl.DateTimeFormat("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  });
+  const dayKeyFormatter = new Intl.DateTimeFormat("en-CA", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    timeZone: "Asia/Kolkata",
+  });
+  const timeFormatter = new Intl.DateTimeFormat("en-IN", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "Asia/Kolkata",
+  });
+
+  const startFull = fullFormatter.format(start);
+  const sameDay = !end || dayKeyFormatter.format(start) === dayKeyFormatter.format(end);
+  const fullDate = sameDay ? startFull : `${startFull} – ${fullFormatter.format(end)}`;
+  const startTimeStr = timeFormatter.format(start).toUpperCase();
+  const timing = end
+    ? `${startTimeStr} – ${timeFormatter.format(end).toUpperCase()} IST`
+    : `${startTimeStr} IST`;
+
+  return { badgeDate, fullDate, timing };
+};
+
+const hasMeaningfulDraft = (snapshot) => {
+  if (!snapshot) return false;
+  if (
+    snapshot.heading?.trim() ||
+    snapshot.text?.trim() ||
+    snapshot.date?.trim() ||
+    snapshot.order?.trim() ||
+    snapshot.selectedFile ||
+    snapshot.heroImageFile ||
+    snapshot.agendaImageFile ||
+    snapshot.brochureFile
+  ) {
+    return true;
+  }
+
+  if (
+    Object.keys(snapshot.introductionBlockImages || {}).length > 0 ||
+    Object.keys(snapshot.contentSectionImages || {}).length > 0 ||
+    Object.keys(snapshot.partnerImageFiles || {}).length > 0
+  ) {
+    return true;
+  }
+
+  const dp = snapshot.detailPage || {};
+  if (
+    dp.hero?.title?.trim() ||
+    dp.hero?.subtitle?.trim() ||
+    dp.hero?.description?.trim() ||
+    dp.introduction?.description?.trim() ||
+    (dp.introduction?.blocks || []).length > 0 ||
+    (dp.introduction?.partners || []).length > 0 ||
+    (dp.introduction?.supporters || []).length > 0 ||
+    dp.agenda?.title?.trim() ||
+    (dp.agenda?.items || []).some((item) => item?.title?.trim() || item?.time?.trim() || item?.description?.trim()) ||
+    (dp.contentSections || []).length > 0
+  ) {
+    return true;
+  }
+
+  const es = snapshot.eventSections || {};
+  if ((es.speakers || []).length > 0 || (es.gallery || []).length > 0) {
+    return true;
+  }
+
+  const ec = snapshot.eventContent || {};
+  if (
+    (ec.highlights || []).length > 0 ||
+    (ec.takeaways || []).length > 0 ||
+    (ec.videos || []).length > 0 ||
+    (ec.resources || []).length > 0
+  ) {
+    return true;
+  }
+
+  return false;
+};
+
+const hasSnapshotFiles = (snapshot) => {
+  if (!snapshot) return false;
+  if (
+    snapshot.selectedFile ||
+    snapshot.heroImageFile ||
+    snapshot.agendaImageFile ||
+    snapshot.brochureFile ||
+    Object.keys(snapshot.introductionBlockImages || {}).length > 0 ||
+    Object.keys(snapshot.contentSectionImages || {}).length > 0 ||
+    Object.keys(snapshot.partnerImageFiles || {}).length > 0
+  ) {
+    return true;
+  }
+  const hasSectionFiles =
+    (snapshot.eventSections?.speakers || []).some((c) => Boolean(c?.file)) ||
+    (snapshot.eventSections?.gallery || []).some((g) =>
+      (g?.cards || []).some((c) => Boolean(c?.file || c?.pdfFile)),
+    );
+  const hasResourceFiles = (snapshot.eventContent?.resources || []).some((r) => Boolean(r?.file));
+  return hasSectionFiles || hasResourceFiles;
+};
+
+const snapshotSignature = (snapshot) => {
+  if (!snapshot) return "";
+  if (hasSnapshotFiles(snapshot)) return `files:${Date.now()}:${Math.random()}`;
+  return JSON.stringify({
+    heading: snapshot.heading || "",
+    text: snapshot.text || "",
+    date: snapshot.date || "",
+    category: snapshot.category || "Conference",
+    order: snapshot.order || "",
+    removeExistingBrochure: Boolean(snapshot.removeExistingBrochure),
+    detailPage: snapshot.detailPage || {},
+    eventContent: snapshot.eventContent || {},
+    eventSections: snapshot.eventSections || {},
+  });
+};
+
 const inputClass =
   "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-[#E25238] focus:ring-2 focus:ring-[#E25238]/20";
+
+const HOUR_OPTIONS = ["12", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11"];
+const MINUTE_OPTIONS = Array.from({ length: 60 }, (_, idx) => String(idx).padStart(2, "0"));
+
+function parseDateTimeParts(value = "", defaultHour24 = "10", defaultMinute = "00") {
+  const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/.exec(String(value || "").trim());
+  const datePart = match ? match[1] : "";
+  const hour24 = match ? Number(match[2]) : Number(defaultHour24);
+  const minutePart = match ? match[3] : defaultMinute;
+  const period = hour24 >= 12 ? "PM" : "AM";
+  const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
+
+  return {
+    datePart,
+    hour12: String(hour12).padStart(2, "0"),
+    minute: minutePart,
+    period,
+  };
+}
+
+function buildDateTimeValue(datePart, hour12Str, minuteStr, period) {
+  if (!datePart) return "";
+  let hour24 = Number(hour12Str) % 12;
+  if (period === "PM") hour24 += 12;
+  return `${datePart}T${String(hour24).padStart(2, "0")}:${String(minuteStr).padStart(2, "0")}`;
+}
+
+function IstDateTimeField({
+  label,
+  value,
+  onChange,
+  defaultHour24 = "10",
+  defaultMinute = "00",
+}) {
+  const { datePart, hour12, minute, period } = parseDateTimeParts(
+    value,
+    defaultHour24,
+    defaultMinute,
+  );
+
+  const selectClass =
+    "rounded-xl border border-gray-300 bg-white px-2.5 py-3 text-sm text-gray-800 outline-none transition focus:border-[#E25238] focus:ring-2 focus:ring-[#E25238]/20";
+
+  return (
+    <div>
+      <label className="mb-2 block text-xs font-bold text-gray-700">{label}</label>
+      <div className="flex flex-wrap items-center gap-1.5">
+        <input
+          type="date"
+          className={`${inputClass} min-w-[140px] flex-1 bg-white`}
+          value={datePart}
+          onChange={(e) => {
+            const nextDate = e.target.value;
+            onChange(nextDate ? buildDateTimeValue(nextDate, hour12, minute, period) : "");
+          }}
+        />
+        <select
+          aria-label={`${label} hour`}
+          className={selectClass}
+          value={hour12}
+          disabled={!datePart}
+          onChange={(e) =>
+            onChange(buildDateTimeValue(datePart, e.target.value, minute, period))
+          }
+        >
+          {HOUR_OPTIONS.map((h) => (
+            <option key={h} value={h}>
+              {h}
+            </option>
+          ))}
+        </select>
+        <span className="font-bold text-gray-500">:</span>
+        <select
+          aria-label={`${label} minute`}
+          className={selectClass}
+          value={minute}
+          disabled={!datePart}
+          onChange={(e) =>
+            onChange(buildDateTimeValue(datePart, hour12, e.target.value, period))
+          }
+        >
+          {MINUTE_OPTIONS.map((m) => (
+            <option key={m} value={m}>
+              {m}
+            </option>
+          ))}
+        </select>
+        <select
+          aria-label={`${label} AM or PM`}
+          className={`${selectClass} font-semibold`}
+          value={period}
+          disabled={!datePart}
+          onChange={(e) =>
+            onChange(buildDateTimeValue(datePart, hour12, minute, e.target.value))
+          }
+        >
+          <option value="AM">AM</option>
+          <option value="PM">PM</option>
+        </select>
+      </div>
+    </div>
+  );
+}
 
 const emptyAgendaItem = () => ({
   time: "",
@@ -176,32 +446,49 @@ export default function AddEvent({
 
   const [detailPageOpen, setDetailPageOpen] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [savingDraft, setSavingDraft] = useState(false);
   const [successMsg, setSuccessMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+  const [draftRecord, setDraftRecord] = useState(null);
+  const [draftSavedAt, setDraftSavedAt] = useState(null);
+  const [draftNotice, setDraftNotice] = useState(null);
 
-  // Load selected event in edit mode, including legacy root-level detail fields.
-  useEffect(() => {
-    if (!eventToEdit) return;
+  const editingEvent = eventToEdit || draftRecord;
+  const draftKey = editingEvent?._id ? `edit:${editingEvent._id}` : "new";
+  const skipNextAutoSaveRef = useRef(true);
+  const scheduleEditedRef = useRef(false);
+  const baselineSignatureRef = useRef("");
+  const latestSnapshotRef = useRef({ key: "new", snapshot: null, dirty: false });
 
-    setEventContent(loadEventContent(eventToEdit.eventContent));
-    setEventSections(loadEventSections(eventToEdit.eventSections));
-    const detail = eventToEdit.detailPage || {};
+  const hydrateFromEvent = (targetEvent) => {
+    skipNextAutoSaveRef.current = true;
+    scheduleEditedRef.current = false;
+    const nextEventContent = loadEventContent(targetEvent.eventContent);
+    const nextEventSections = loadEventSections(targetEvent.eventSections);
+    setEventContent(nextEventContent);
+    setEventSections(nextEventSections);
+    const detail = targetEvent.detailPage || {};
     const defaults = initialDetailPage();
     const hero = detail.hero || {};
     const intro = detail.introduction || {};
     const agenda = detail.agenda || {};
 
-    setHeading(eventToEdit.title || eventToEdit.heading || "");
-    setText(eventToEdit.description || eventToEdit.text || "");
-    setDate(eventToEdit.date || "");
-    setCategory(eventToEdit.category || "Conference");
-    setOrder(
-      eventToEdit.order === undefined || eventToEdit.order === null
+    const nextHeading = targetEvent.title || targetEvent.heading || "";
+    const nextText = targetEvent.description || targetEvent.text || "";
+    const nextDate = targetEvent.date || "";
+    const nextCategory = targetEvent.category || "Conference";
+    const nextOrder =
+      targetEvent.order === undefined || targetEvent.order === null
         ? ""
-        : String(eventToEdit.order),
-    );
+        : String(targetEvent.order);
 
-    setPreviewUrl(eventToEdit.imageUrl || eventToEdit.image || "");
+    setHeading(nextHeading);
+    setText(nextText);
+    setDate(nextDate);
+    setCategory(nextCategory);
+    setOrder(nextOrder);
+
+    setPreviewUrl(targetEvent.imageUrl || targetEvent.image || "");
     setSelectedFile(null);
     setHeroImagePreview(hero.imageUrl || hero.image || "");
     setHeroImageFile(null);
@@ -210,7 +497,7 @@ export default function AddEvent({
 
     const blocks = (intro.blocks || []).map((block, index) => ({
       ...block,
-      _key: block._key || block.key || `existing-${eventToEdit._id}-${index}`,
+      _key: block._key || block.key || `existing-${targetEvent._id}-${index}`,
       type: block.type || "paragraph",
     }));
 
@@ -219,11 +506,11 @@ export default function AddEvent({
       _sectionKey:
         section._sectionKey ||
         section.sectionKey ||
-        `existing-${eventToEdit._id}-${index}`,
+        `existing-${targetEvent._id}-${index}`,
       paragraphs: Array.isArray(section.paragraphs) ? section.paragraphs : [],
     }));
 
-    setDetailPage({
+    const nextDetailPage = {
       ...defaults,
       ...detail,
       hero: { ...defaults.hero, ...hero },
@@ -258,6 +545,20 @@ export default function AddEvent({
         items: Array.isArray(agenda.items) ? agenda.items : defaults.agenda.items,
       },
       contentSections: sections.length ? sections : [],
+    };
+
+    setDetailPage(nextDetailPage);
+
+    baselineSignatureRef.current = snapshotSignature({
+      heading: nextHeading,
+      text: nextText,
+      date: nextDate,
+      category: nextCategory,
+      order: nextOrder,
+      removeExistingBrochure: false,
+      detailPage: nextDetailPage,
+      eventContent: nextEventContent,
+      eventSections: nextEventSections,
     });
 
     setIntroductionBlockImages({});
@@ -277,13 +578,218 @@ export default function AddEvent({
       ),
     );
     setBrochureFile(null);
-    setBrochureFileName(eventToEdit.brochureFileName || "");
-    setHasExistingBrochure(Boolean(eventToEdit.hasBrochure || eventToEdit.brochureFileName));
+    setBrochureFileName(targetEvent.brochureFileName || "");
+    setHasExistingBrochure(Boolean(targetEvent.hasBrochure || targetEvent.brochureFileName));
     setRemoveExistingBrochure(false);
     setErrorMsg("");
     setSuccessMsg("");
     setDetailPageOpen(true);
+  };
+
+  const buildDraftSnapshot = () => ({
+    heading,
+    text,
+    date,
+    category,
+    order,
+    selectedFile,
+    existingPreviewUrl: previewUrl && !previewUrl.startsWith("blob:") ? previewUrl : "",
+    heroImageFile,
+    existingHeroPreviewUrl:
+      heroImagePreview && !heroImagePreview.startsWith("blob:") ? heroImagePreview : "",
+    agendaImageFile,
+    existingAgendaPreviewUrl:
+      agendaImagePreview && !agendaImagePreview.startsWith("blob:") ? agendaImagePreview : "",
+    introductionBlockImages,
+    existingIntroPreviews: Object.fromEntries(
+      Object.entries(introductionBlockPreviews).filter(([, url]) => url && !url.startsWith("blob:")),
+    ),
+    contentSectionImages,
+    existingContentPreviews: Object.fromEntries(
+      Object.entries(contentSectionPreviews).filter(([, url]) => url && !url.startsWith("blob:")),
+    ),
+    partnerImageFiles,
+    existingPartnerPreviews: Object.fromEntries(
+      Object.entries(partnerImagePreviews).filter(([, url]) => url && !url.startsWith("blob:")),
+    ),
+    brochureFile,
+    brochureFileName,
+    removeExistingBrochure,
+    eventContent,
+    eventSections,
+    detailPage,
+  });
+
+  const applyDraftSnapshot = (snapshot) => {
+    if (!snapshot) return;
+    skipNextAutoSaveRef.current = true;
+    setHeading(snapshot.heading || "");
+    setText(snapshot.text || "");
+    setDate(snapshot.date || "");
+    setCategory(snapshot.category || "Conference");
+    setOrder(snapshot.order || "");
+
+    const nextSelected = snapshot.selectedFile || null;
+    setSelectedFile(nextSelected);
+    setPreviewUrl(nextSelected ? URL.createObjectURL(nextSelected) : snapshot.existingPreviewUrl || "");
+
+    const nextHero = snapshot.heroImageFile || null;
+    setHeroImageFile(nextHero);
+    setHeroImagePreview(
+      nextHero ? URL.createObjectURL(nextHero) : snapshot.existingHeroPreviewUrl || "",
+    );
+
+    const nextAgenda = snapshot.agendaImageFile || null;
+    setAgendaImageFile(nextAgenda);
+    setAgendaImagePreview(
+      nextAgenda ? URL.createObjectURL(nextAgenda) : snapshot.existingAgendaPreviewUrl || "",
+    );
+
+    const nextIntroImages = snapshot.introductionBlockImages || {};
+    setIntroductionBlockImages(nextIntroImages);
+    const introPreviews = { ...(snapshot.existingIntroPreviews || {}) };
+    Object.entries(nextIntroImages).forEach(([key, file]) => {
+      if (file) introPreviews[key] = URL.createObjectURL(file);
+    });
+    setIntroductionBlockPreviews(introPreviews);
+
+    const nextContentImages = snapshot.contentSectionImages || {};
+    setContentSectionImages(nextContentImages);
+    const contentPreviews = { ...(snapshot.existingContentPreviews || {}) };
+    Object.entries(nextContentImages).forEach(([key, file]) => {
+      if (file) contentPreviews[key] = URL.createObjectURL(file);
+    });
+    setContentSectionPreviews(contentPreviews);
+
+    const nextPartnerImages = snapshot.partnerImageFiles || {};
+    setPartnerImageFiles(nextPartnerImages);
+    const partnerPreviews = { ...(snapshot.existingPartnerPreviews || {}) };
+    Object.entries(nextPartnerImages).forEach(([key, file]) => {
+      if (file) partnerPreviews[key] = URL.createObjectURL(file);
+    });
+    setPartnerImagePreviews(partnerPreviews);
+
+    setBrochureFile(snapshot.brochureFile || null);
+    setBrochureFileName(snapshot.brochureFileName || "");
+    setRemoveExistingBrochure(Boolean(snapshot.removeExistingBrochure));
+
+    if (snapshot.eventContent) setEventContent(snapshot.eventContent);
+    if (snapshot.eventSections) setEventSections(snapshot.eventSections);
+    if (snapshot.detailPage) setDetailPage(snapshot.detailPage);
+    setDetailPageOpen(true);
+  };
+
+  // Load selected event in edit mode and check local recovery drafts.
+  useEffect(() => {
+    let cancelled = false;
+    setDraftNotice(null);
+    setDraftSavedAt(null);
+
+    if (eventToEdit) {
+      setDraftRecord(null);
+      hydrateFromEvent(eventToEdit);
+
+      loadEventDraft(`edit:${eventToEdit._id}`).then((saved) => {
+        if (cancelled || !saved?.payload || !hasMeaningfulDraft(saved.payload)) return;
+        if (
+          baselineSignatureRef.current &&
+          snapshotSignature(saved.payload) === baselineSignatureRef.current
+        ) {
+          clearEventDraft(`edit:${eventToEdit._id}`);
+          return;
+        }
+        setDraftNotice({ mode: "available", record: saved });
+      });
+    } else {
+      setDraftRecord(null);
+      scheduleEditedRef.current = false;
+      baselineSignatureRef.current = "";
+      skipNextAutoSaveRef.current = true;
+      loadEventDraft("new").then((saved) => {
+        if (cancelled || !saved?.payload || !hasMeaningfulDraft(saved.payload)) return;
+        applyDraftSnapshot(saved.payload);
+        setDraftSavedAt(saved.updatedAt);
+        setDraftNotice({ mode: "restored", updatedAt: saved.updatedAt });
+      });
+    }
+
+    return () => {
+      cancelled = true;
+    };
   }, [eventToEdit]);
+
+  // Auto-save form changes to IndexedDB so network failures or tab closes never lose progress.
+  useEffect(() => {
+    const snapshot = buildDraftSnapshot();
+    const meaningful = hasMeaningfulDraft(snapshot);
+
+    if (skipNextAutoSaveRef.current) {
+      skipNextAutoSaveRef.current = false;
+      latestSnapshotRef.current = { key: draftKey, snapshot, dirty: false };
+      return;
+    }
+
+    if (
+      editingEvent?._id &&
+      baselineSignatureRef.current &&
+      snapshotSignature(snapshot) === baselineSignatureRef.current
+    ) {
+      latestSnapshotRef.current = { key: draftKey, snapshot, dirty: false };
+      return;
+    }
+
+    latestSnapshotRef.current = { key: draftKey, snapshot, dirty: meaningful };
+    if (!meaningful) return;
+
+    const timer = window.setTimeout(async () => {
+      const savedTime = await saveEventDraft(draftKey, snapshot);
+      if (savedTime) setDraftSavedAt(savedTime);
+    }, 600);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    draftKey,
+    heading,
+    text,
+    date,
+    category,
+    order,
+    selectedFile,
+    previewUrl,
+    heroImageFile,
+    heroImagePreview,
+    agendaImageFile,
+    agendaImagePreview,
+    introductionBlockImages,
+    contentSectionImages,
+    partnerImageFiles,
+    brochureFile,
+    brochureFileName,
+    removeExistingBrochure,
+    eventContent,
+    eventSections,
+    detailPage,
+  ]);
+
+  // Flush pending local draft immediately if tab closes or switches away.
+  useEffect(() => {
+    const flushDraft = () => {
+      const latest = latestSnapshotRef.current;
+      if (latest.dirty && latest.snapshot) {
+        saveEventDraft(latest.key, latest.snapshot);
+      }
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") flushDraft();
+    };
+    window.addEventListener("beforeunload", flushDraft);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      flushDraft();
+      window.removeEventListener("beforeunload", flushDraft);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
 
   // ------------------------------------------
   // IMAGE AND PDF VALIDATION
@@ -456,6 +962,42 @@ export default function AddEvent({
         },
       },
     }));
+
+  const handleScheduleChange = (field, value) => {
+    scheduleEditedRef.current = true;
+    const nextStart =
+      field === "startDateTime"
+        ? value
+        : detailPage.introduction.eventInfo?.startDateTime || "";
+    const nextEnd =
+      field === "endDateTime"
+        ? value
+        : detailPage.introduction.eventInfo?.endDateTime || "";
+
+    const { badgeDate, fullDate, timing } = formatIstScheduleFields(nextStart, nextEnd);
+
+    if (nextStart) {
+      setDate(badgeDate);
+    }
+
+    setDetailPage((previous) => ({
+      ...previous,
+      introduction: {
+        ...previous.introduction,
+        eventInfo: {
+          ...previous.introduction.eventInfo,
+          startDateTime: nextStart,
+          endDateTime: nextEnd,
+          ...(nextStart
+            ? {
+                date: fullDate,
+                time: timing,
+              }
+            : {}),
+        },
+      },
+    }));
+  };
 
   const updateContact = (field, value) =>
     setDetailPage((previous) => ({
@@ -741,7 +1283,16 @@ export default function AddEvent({
   // ------------------------------------------
   // RESET FORM
   // ------------------------------------------
-  const resetForm = () => {
+  const resetForm = ({ clearSavedDraft = true } = {}) => {
+    skipNextAutoSaveRef.current = true;
+    scheduleEditedRef.current = false;
+    baselineSignatureRef.current = "";
+    if (clearSavedDraft) {
+      clearEventDraft(draftKey);
+      setDraftSavedAt(null);
+      setDraftNotice(null);
+      setDraftRecord(null);
+    }
     removeEventImage();
     removeHeroImage();
     removeAgendaImage();
@@ -785,44 +1336,77 @@ export default function AddEvent({
   };
 
   // ------------------------------------------
-  // SUBMIT EVENT
+  // SUBMIT EVENT (PUBLISH OR SAVE AS DRAFT)
   // ------------------------------------------
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (e, { saveAsDraft = false } = {}) => {
+    e?.preventDefault?.();
     setErrorMsg("");
     setSuccessMsg("");
 
-    if (!heading.trim()) return setErrorMsg("Event heading is required.");
+    if (!heading.trim()) {
+      return setErrorMsg(
+        saveAsDraft
+          ? "Please enter at least an Event Heading to save as draft."
+          : "Event heading is required.",
+      );
+    }
     if (heading.trim().length > MAX_HEADING_LEN) {
       return setErrorMsg(`Heading cannot exceed ${MAX_HEADING_LEN} characters.`);
     }
-    if (!eventToEdit && !text.trim()) return setErrorMsg("Event description is required.");
     if (text.trim().length > MAX_TEXT_LEN) {
       return setErrorMsg(`Description cannot exceed ${MAX_TEXT_LEN} characters.`);
     }
-    if (!eventToEdit && !date.trim()) return setErrorMsg("Event date badge is required.");
-    if (!eventToEdit && !selectedFile && !previewUrl) {
-      return setErrorMsg("Please upload an event card image.");
+
+    const startDateTimeVal = detailPage.introduction.eventInfo?.startDateTime || "";
+    const endDateTimeVal = detailPage.introduction.eventInfo?.endDateTime || "";
+    const startParsed = parseIstDateTime(startDateTimeVal);
+    const endParsed = parseIstDateTime(endDateTimeVal);
+
+    if ((!editingEvent || scheduleEditedRef.current) && startParsed && endParsed && endParsed < startParsed) {
+      return setErrorMsg(
+        "Event End Date & Time (IST) must be after Start Date & Time. (Note: calendar picker uses 24-hour format, e.g. 5:30 PM = 17:30.)",
+      );
     }
-    if (!eventToEdit && !detailPage.hero.title.trim()) {
-      return setErrorMsg("Detail page hero title is required.");
-    }
-    if (
-      !eventToEdit &&
-      !heroImageFile &&
-      !detailPage.hero.imageUrl &&
-      !detailPage.hero.image
-    ) {
-      return setErrorMsg("Please upload a hero section image.");
+
+    if (!saveAsDraft) {
+      const requirePublishFields = !editingEvent || editingEvent.status === "draft";
+      if (requirePublishFields && !text.trim()) return setErrorMsg("Event description is required.");
+      if (requirePublishFields && !startDateTimeVal && !date.trim()) {
+        return setErrorMsg("Please select Event Start Date & Time (IST).");
+      }
+      if (requirePublishFields && !selectedFile && !previewUrl) {
+        return setErrorMsg("Please upload an event card image.");
+      }
+      if (requirePublishFields && !detailPage.hero.title.trim()) {
+        return setErrorMsg("Detail page hero title is required.");
+      }
+      if (
+        requirePublishFields &&
+        !heroImageFile &&
+        !detailPage.hero.imageUrl &&
+        !detailPage.hero.image
+      ) {
+        return setErrorMsg("Please upload a hero section image.");
+      }
     }
 
     if (order.trim() !== "" && (!Number.isInteger(Number(order)) || Number(order) < 0)) {
       return setErrorMsg("Display order must be a whole number greater than or equal to 0.");
     }
 
-    setLoading(true);
+    if (saveAsDraft) setSavingDraft(true);
+    else setLoading(true);
+
     try {
       const formData = new FormData();
+
+      const shouldSyncSchedule =
+        !editingEvent ||
+        scheduleEditedRef.current ||
+        !date.trim() ||
+        !detailPage.introduction.eventInfo?.date;
+      const syncedSchedule = formatIstScheduleFields(startDateTimeVal, endDateTimeVal);
+      const resolvedCardDate = (shouldSyncSchedule ? syncedSchedule.badgeDate : "") || date.trim();
 
       formData.append("title", heading.trim());
       formData.append("heading", heading.trim());
@@ -831,9 +1415,10 @@ export default function AddEvent({
       const eventDetailUrl = `/events/${createSlug(heading)}`;
       formData.append("eventLink", eventDetailUrl);
       formData.append("link", eventDetailUrl);
-      formData.append("date", date.trim());
+      formData.append("date", resolvedCardDate);
       formData.append("category", category);
-      formData.append("isActive", "true");
+      formData.append("status", saveAsDraft ? "draft" : "published");
+      formData.append("isActive", saveAsDraft ? "false" : "true");
       formData.append("slug", createSlug(heading));
 
       if (order.trim() !== "") formData.append("order", String(Number(order)));
@@ -876,34 +1461,67 @@ export default function AddEvent({
         agenda: { ...detailPage.agenda },
         introduction: {
           ...detailPage.introduction,
+          eventInfo: {
+            ...detailPage.introduction.eventInfo,
+            ...(shouldSyncSchedule && syncedSchedule.fullDate ? { date: syncedSchedule.fullDate } : {}),
+            ...(shouldSyncSchedule && syncedSchedule.timing ? { time: syncedSchedule.timing } : {}),
+          },
           blocks: (detailPage.introduction.blocks || []).map((block) => ({ ...block })),
         },
         contentSections: (detailPage.contentSections || []).map((section) => ({ ...section })),
       };
 
-      await appendEventSections(formData, eventSections);
-      appendEventContent(formData, eventContent);
+      await appendEventSections(formData, eventSections, { allowDraft: saveAsDraft });
+      appendEventContent(formData, eventContent, { allowDraft: saveAsDraft });
       formData.append("detailPage", JSON.stringify(detailPayload));
 
-      if (eventToEdit?._id) {
-        await updateEvent(eventToEdit._id, formData);
-        setSuccessMsg("Event and detail page updated successfully!");
+      let savedEvent;
+      if (editingEvent?._id) {
+        savedEvent = await updateEvent(editingEvent._id, formData);
       } else {
-        await createEvent(formData);
-        setSuccessMsg("Event and detail page published successfully!");
+        savedEvent = await createEvent(formData);
       }
 
-      if (onEventAdded) onEventAdded();
-      resetForm();
+      await clearEventDraft(draftKey);
+      if (savedEvent?._id) {
+        await clearEventDraft(`edit:${savedEvent._id}`);
+      }
+      setDraftNotice(null);
+      setDraftSavedAt(null);
+
+      if (saveAsDraft) {
+        if (savedEvent) {
+          setDraftRecord(savedEvent);
+          hydrateFromEvent(savedEvent);
+        }
+        setSuccessMsg(
+          "Event saved as draft! You can continue editing right here or resume later from All Events → Drafts.",
+        );
+      } else {
+        setSuccessMsg(
+          editingEvent && editingEvent.status !== "draft"
+            ? "Event and detail page updated successfully!"
+            : "Event and detail page published successfully!",
+        );
+        if (onEventAdded) onEventAdded();
+        resetForm({ clearSavedDraft: true });
+      }
     } catch (error) {
-      console.error("Create event error:", error);
+      console.error("Save event error:", error);
+      const snapshot = buildDraftSnapshot();
+      if (hasMeaningfulDraft(snapshot)) {
+        const savedTime = await saveEventDraft(draftKey, snapshot);
+        if (savedTime) setDraftSavedAt(savedTime);
+      }
       setErrorMsg(
-        error.response?.data?.message ||
-          error.message ||
-          "Failed to create event. Please try again.",
+        `${error.response?.data?.message ||
+        error.message ||
+        "Failed to save event. Please try again."
+        } Your progress is safely saved in your local draft.`,
       );
     } finally {
       setLoading(false);
+      setSavingDraft(false);
     }
   };
 
@@ -935,7 +1553,7 @@ export default function AddEvent({
   // REUSABLE UI
   // ------------------------------------------
   const FieldLabel = ({ children }) => (
-    <label className="mb-2 block text-xs font-bold text-gray-700">{children}</label>
+    <label className="mb-2 block text-xs font-semibold text-gray-700">{children}</label>
   );
 
   const SectionHeader = ({ icon: Icon, title, description }) => (
@@ -944,7 +1562,7 @@ export default function AddEvent({
         <Icon className="h-5 w-5" />
       </div>
       <div>
-        <h3 className="text-sm font-bold text-[#1E293B]">{title}</h3>
+        <h3 className="text-sm font-semibold text-[#1E293B]">{title}</h3>
         <p className="mt-1 text-xs text-gray-500">{description}</p>
       </div>
     </div>
@@ -975,7 +1593,7 @@ export default function AddEvent({
             <button
               type="button"
               onClick={onRemove}
-              className="absolute right-3 top-3 flex items-center gap-2 rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white shadow hover:bg-red-700"
+              className="absolute right-3 top-3 flex items-center gap-2 rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white shadow hover:bg-red-700"
             >
               <Trash2 className="h-4 w-4" />
               Remove
@@ -983,7 +1601,7 @@ export default function AddEvent({
             <button
               type="button"
               onClick={openFilePicker}
-              className="absolute bottom-3 right-3 rounded-lg bg-white px-3 py-2 text-xs font-bold text-gray-700 shadow hover:bg-gray-100"
+              className="absolute bottom-3 right-3 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-gray-700 shadow hover:bg-gray-100"
             >
               Replace Image
             </button>
@@ -995,7 +1613,7 @@ export default function AddEvent({
             className="flex min-h-[170px] w-full flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-[#E25238]/50 bg-orange-50/30 p-5 text-center transition hover:border-[#E25238] hover:bg-orange-50"
           >
             <UploadCloud className="h-9 w-9 text-[#E25238]" />
-            <span className="text-sm font-bold text-gray-700">Upload Image</span>
+            <span className="text-sm font-semibold text-gray-700">Upload Image</span>
             <span className="text-xs text-gray-400">JPG, PNG, WEBP, GIF — Maximum 5 MB</span>
           </button>
         )}
@@ -1010,23 +1628,94 @@ export default function AddEvent({
     <div className="w-full space-y-6 text-left">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-2xl font-black tracking-tight text-[#1E293B]">
-            {eventToEdit ? "Edit Event" : "Add New Event"}
-          </h2>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h2 className="text-2xl font-semibold tracking-tight text-[#1E293B]">
+              {editingEvent ? "Edit Event" : "Add New Event"}
+            </h2>
+            {editingEvent?.status === "draft" && (
+              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
+                Draft
+              </span>
+            )}
+          </div>
           <p className="mt-1 text-sm text-gray-500">
-            {eventToEdit
+            {editingEvent
               ? "Update the event and its complete detail page."
               : "Create an event and manage its complete detail page."}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => onNavigate?.("all-events")}
-          className="w-fit rounded-xl border border-gray-200 px-4 py-2.5 text-xs font-bold text-gray-600 transition hover:bg-gray-50"
-        >
-          View All Events
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          {draftSavedAt && (
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600">
+              <Clock className="h-3.5 w-3.5 text-[#E25238]" />
+              Auto-saved at {formatDraftTime(draftSavedAt)}
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => onNavigate?.("all-events")}
+            className="w-fit rounded-xl border border-gray-200 px-4 py-2.5 text-xs font-semibold text-gray-600 transition hover:bg-gray-50"
+          >
+            View All Events
+          </button>
+        </div>
       </div>
+
+      {draftNotice?.mode === "restored" && (
+        <div className="flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2.5">
+            <RotateCcw className="h-4 w-4 shrink-0 text-amber-700" />
+            <span>
+              Recovered your unsaved local draft from{" "}
+              <strong>{formatDraftTime(draftNotice.updatedAt) || "your last session"}</strong>.
+              You can continue right where you left off.
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => resetForm({ clearSavedDraft: true })}
+            className="w-fit shrink-0 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+          >
+            Discard Local Draft
+          </button>
+        </div>
+      )}
+
+      {draftNotice?.mode === "available" && (
+        <div className="flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2.5">
+            <RotateCcw className="h-4 w-4 shrink-0 text-amber-700" />
+            <span>
+              Unsaved local changes from{" "}
+              <strong>{formatDraftTime(draftNotice.record?.updatedAt) || "earlier"}</strong> were
+              found for this event.
+            </span>
+          </div>
+          <div className="flex shrink-0 gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                applyDraftSnapshot(draftNotice.record.payload);
+                setDraftSavedAt(draftNotice.record.updatedAt);
+                setDraftNotice(null);
+              }}
+              className="rounded-lg bg-amber-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-800"
+            >
+              Restore Unsaved Edits
+            </button>
+            <button
+              type="button"
+              onClick={async () => {
+                await clearEventDraft(draftKey);
+                setDraftNotice(null);
+              }}
+              className="rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
 
       {successMsg && (
         <div className="flex items-center gap-2 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700">
@@ -1070,7 +1759,7 @@ export default function AddEvent({
                 <div className="relative h-64 w-full overflow-hidden rounded-xl bg-slate-100">
                   <OptimizedImage src={previewUrl} alt="Event preview" className="h-full w-full object-cover" />
                   {date && (
-                    <span className="absolute bottom-3 right-3 rounded-md bg-[#E87568] px-3 py-2 text-xs font-bold text-white">
+                    <span className="absolute bottom-3 right-3 rounded-md bg-[#E87568] px-3 py-2 text-xs font-semibold text-white">
                       {date}
                     </span>
                   )}
@@ -1152,7 +1841,7 @@ export default function AddEvent({
                   aria-readonly="true"
                   className={`${inputClass} cursor-not-allowed bg-gray-50 pr-24 text-gray-600`}
                 />
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md bg-green-50 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-green-700">
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md bg-green-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-green-700">
                   Auto URL
                 </span>
               </div>
@@ -1161,21 +1850,54 @@ export default function AddEvent({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <FieldLabel>
+            <div className="space-y-4 rounded-xl border border-orange-200 bg-orange-50/30 p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="flex items-center text-xs font-bold text-[#1E293B]">
                   <Calendar className="mr-2 inline h-4 w-4 text-[#E25238]" />
-                  Date Badge
-                </FieldLabel>
-                <input
-                  type="text"
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  placeholder="16 Sep"
-                  required={!eventToEdit}
-                  className={inputClass}
+                  Event Date & Time (IST)
+                </span>
+                <span className="text-[11px] font-medium text-gray-500">
+                  Single source for Card Badge, Event Info & Calendar
+                </span>
+              </div>
+              <div className="grid grid-cols-1 gap-4">
+                <IstDateTimeField
+                  label="Event Start Date & Time (IST)"
+                  value={detailPage.introduction.eventInfo?.startDateTime || ""}
+                  defaultHour24="10"
+                  defaultMinute="00"
+                  onChange={(val) => handleScheduleChange("startDateTime", val)}
+                />
+                <IstDateTimeField
+                  label="Event End Date & Time (IST)"
+                  value={detailPage.introduction.eventInfo?.endDateTime || ""}
+                  defaultHour24="17"
+                  defaultMinute="00"
+                  onChange={(val) => handleScheduleChange("endDateTime", val)}
                 />
               </div>
+              {(date || detailPage.introduction.eventInfo?.date || detailPage.introduction.eventInfo?.time) && (
+                <div className="flex flex-wrap gap-2 text-xs text-slate-600">
+                  {date && (
+                    <span className="rounded-md bg-white px-2.5 py-1 border border-orange-200">
+                      <strong>Card Badge:</strong> {date}
+                    </span>
+                  )}
+                  {detailPage.introduction.eventInfo?.date && (
+                    <span className="rounded-md bg-white px-2.5 py-1 border border-orange-200">
+                      <strong>Full Date:</strong> {detailPage.introduction.eventInfo.date}
+                    </span>
+                  )}
+                  {detailPage.introduction.eventInfo?.time && (
+                    <span className="rounded-md bg-white px-2.5 py-1 border border-orange-200">
+                      <strong>Timing:</strong> {detailPage.introduction.eventInfo.time}
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <FieldLabel>
                   <Tag className="mr-2 inline h-4 w-4 text-[#E25238]" />
@@ -1189,24 +1911,22 @@ export default function AddEvent({
                   {categories.map((item) => <option key={item} value={item}>{item}</option>)}
                 </select>
               </div>
+              <div>
+                <FieldLabel>Event Display Order</FieldLabel>
+                <input
+                  type="number"
+                  min="0"
+                  step="1"
+                  value={order}
+                  onChange={(e) => setOrder(e.target.value)}
+                  placeholder={eventToEdit ? "Existing order" : "Leave blank for automatic order"}
+                  className={inputClass}
+                />
+              </div>
             </div>
-
-            {/* DISPLAY ORDER */}
-            <div>
-              <FieldLabel>Event Display Order</FieldLabel>
-              <input
-                type="number"
-                min="0"
-                step="1"
-                value={order}
-                onChange={(e) => setOrder(e.target.value)}
-                placeholder={eventToEdit ? "Existing order" : "Leave blank for automatic order"}
-                className={inputClass}
-              />
-              <p className="mt-1 text-xs text-gray-500">
-                Lower numbers appear first. Leave blank to keep the existing order when editing or use automatic order for a new event.
-              </p>
-            </div>
+            <p className="-mt-2 text-xs text-gray-500">
+              Lower numbers appear first. Leave order blank to keep the existing order when editing or use automatic order for a new event.
+            </p>
 
             {/* BROCHURE PDF (temporarily hidden; unused on frontend)
             <div className="space-y-3 rounded-xl border border-gray-200 p-4">
@@ -1238,14 +1958,14 @@ export default function AddEvent({
                     <button
                       type="button"
                       onClick={() => brochureInputRef.current?.click()}
-                      className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-bold text-gray-700 hover:bg-gray-50"
+                      className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50"
                     >
                       Replace PDF
                     </button>
                     <button
                       type="button"
                       onClick={removeBrochure}
-                      className="rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white hover:bg-red-700"
+                      className="rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white hover:bg-red-700"
                     >
                       Remove
                     </button>
@@ -1283,7 +2003,7 @@ export default function AddEvent({
                 <Layers className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="font-bold text-[#1E293B]">Event Detail Page CMS</h3>
+                <h3 className="font-semibold text-[#1E293B]">Event Detail Page CMS</h3>
                 <p className="mt-1 text-xs text-gray-500">Manage hero, introduction, agenda and content sections.</p>
               </div>
             </div>
@@ -1295,7 +2015,7 @@ export default function AddEvent({
               {/* HERO */}
               <div className="space-y-5">
                 <div>
-                  <h3 className="text-lg font-bold text-[#1E293B]">1. Hero Section</h3>
+                  <h3 className="text-lg font-semibold text-[#1E293B]">1. Hero Section</h3>
                   <p className="mt-1 text-xs text-gray-500">Main banner content for the event detail page.</p>
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -1328,7 +2048,7 @@ export default function AddEvent({
               {/* INTRODUCTION */}
               <div className="space-y-5">
                 <div>
-                  <h3 className="text-lg font-bold text-[#1E293B]">2. Introduction Section</h3>
+                  <h3 className="text-lg font-semibold text-[#1E293B]">2. Introduction Section</h3>
                   <p className="mt-1 text-xs text-gray-500">Add introductory content and image.</p>
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -1349,31 +2069,15 @@ export default function AddEvent({
                 {/* EVENT INFORMATION */}
                 <div className="space-y-5 rounded-2xl border border-orange-200 bg-orange-50/30 p-5">
                   <SectionHeader icon={Calendar} title="Event Information" description="These details appear in the event sidebar." />
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <FieldLabel>Full Event Date</FieldLabel>
-                      <input className={inputClass} value={detailPage.introduction.eventInfo?.date || ""} onChange={(e) => updateEventInfo("date", e.target.value)} placeholder="Friday, 16th Oct, 2026" />
-                    </div>
-                    <div>
-                      <FieldLabel>Event Timing</FieldLabel>
-                      <input className={inputClass} value={detailPage.introduction.eventInfo?.time || ""} onChange={(e) => updateEventInfo("time", e.target.value)} placeholder="From 10 am - 5 pm" />
-                    </div>
+                  <div className="rounded-xl border border-orange-200/80 bg-white px-4 py-3 text-xs text-slate-600">
+                    <span className="font-semibold text-[#1E293B]">Synced Event Date & Timing (IST): </span>
+                    {detailPage.introduction.eventInfo?.date || date || "Select Event Start Date & Time (IST) in the Event Card section above."}
+                    {detailPage.introduction.eventInfo?.time ? ` • ${detailPage.introduction.eventInfo.time}` : ""}
                   </div>
                   <div>
                     <FieldLabel>Venue / Complete Address</FieldLabel>
                     <textarea rows={3} className={inputClass} value={detailPage.introduction.eventInfo?.venue || ""} onChange={(e) => updateEventInfo("venue", e.target.value)} placeholder="Research and Innovation Park, IIT Delhi, Hauz Khas, New Delhi - 110016" />
                   </div>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <FieldLabel>Event Start Date & Time (IST)</FieldLabel>
-                      <input type="datetime-local" className={inputClass} value={detailPage.introduction.eventInfo?.startDateTime || ""} onChange={(e) => updateEventInfo("startDateTime", e.target.value)} />
-                    </div>
-                    <div>
-                      <FieldLabel>Event End Date & Time (IST)</FieldLabel>
-                      <input type="datetime-local" className={inputClass} value={detailPage.introduction.eventInfo?.endDateTime || ""} onChange={(e) => updateEventInfo("endDateTime", e.target.value)} />
-                    </div>
-                  </div>
-                  <p className="text-xs text-gray-500">Calendar times are entered in the event's local timezone. Configure the timezone when generating calendar links.</p>
                   <div>
                     <FieldLabel>Google Form Registration URL</FieldLabel>
                     <input type="url" className={inputClass} value={detailPage.introduction.eventInfo?.registrationLink || ""} onChange={(e) => updateEventInfo("registrationLink", e.target.value)} placeholder="https://docs.google.com/forms/d/e/..." />
@@ -1391,7 +2095,7 @@ export default function AddEvent({
                   { field: "supporters", title: "Supported By" },
                 ].map(({ field, title }) => (
                   <div key={field} className="space-y-4 rounded-2xl border border-gray-200 p-5">
-                    <h3 className="text-base font-bold text-[#1E293B]">{title}</h3>
+                    <h3 className="text-base font-semibold text-[#1E293B]">{title}</h3>
                     {(detailPage.introduction[field] || []).map((partner, index) => (
                       <div key={partner._id || index} className="space-y-3 rounded-xl border bg-gray-50 p-4">
                         <div className="flex items-center justify-between">
@@ -1410,7 +2114,7 @@ export default function AddEvent({
                         />
                       </div>
                     ))}
-                    <button type="button" onClick={() => addPartner(field)} className="inline-flex items-center gap-2 rounded-lg border border-[#E25238] px-4 py-2.5 text-xs font-bold text-[#E25238] hover:bg-orange-50">
+                    <button type="button" onClick={() => addPartner(field)} className="inline-flex items-center gap-2 rounded-lg border border-[#E25238] px-4 py-2.5 text-xs font-semibold text-[#E25238] hover:bg-orange-50">
                       <Plus size={16} /> Add {field === "partners" ? "Partner" : "Supporter"}
                     </button>
                   </div>
@@ -1418,7 +2122,7 @@ export default function AddEvent({
 
                 {/* CONTACT DETAILS */}
                 <div className="space-y-4 rounded-2xl border border-gray-200 p-5">
-                  <h3 className="text-base font-bold text-[#1E293B]">Event Contact Details</h3>
+                  <h3 className="text-base font-semibold text-[#1E293B]">Event Contact Details</h3>
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <FieldLabel>Contact Email</FieldLabel>
@@ -1441,7 +2145,7 @@ export default function AddEvent({
                     <div key={block._key || index} className="space-y-4 rounded-xl border border-gray-200 bg-white p-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <span className="text-xs font-bold uppercase text-[#E25238]">
+                          <span className="text-xs font-semibold uppercase text-[#E25238]">
                             {block.type === "heading" ? "Heading" : block.type === "image" ? "Image" : ["list", "bullet", "bullets"].includes(block.type) ? "Bullet Points" : "Paragraph"}
                           </span>
                           <span className="ml-2 text-xs text-gray-400">Block {index + 1}</span>
@@ -1478,7 +2182,7 @@ export default function AddEvent({
                               <button type="button" onClick={() => removeIntroductionListItem(index, itemIndex)} className="mt-1 rounded-lg border border-red-200 p-2 text-red-600 hover:bg-red-50" aria-label={`Remove bullet point ${itemIndex + 1}`}><Trash2 className="h-4 w-4" /></button>
                             </div>
                           ))}
-                          <button type="button" onClick={() => addIntroductionListItem(index)} className="inline-flex items-center gap-2 rounded-lg border border-[#E25238] bg-white px-4 py-2.5 text-xs font-bold text-[#E25238] hover:bg-orange-50"><Plus className="h-4 w-4" /> Add Bullet Point</button>
+                          <button type="button" onClick={() => addIntroductionListItem(index)} className="inline-flex items-center gap-2 rounded-lg border border-[#E25238] bg-white px-4 py-2.5 text-xs font-semibold text-[#E25238] hover:bg-orange-50"><Plus className="h-4 w-4" /> Add Bullet Point</button>
                         </div>
                       )}
                       {block.type === "image" && (
@@ -1496,14 +2200,14 @@ export default function AddEvent({
                               <div className="relative overflow-hidden rounded-xl border border-gray-200">
                                 <OptimizedImage src={introductionBlockPreviews[block._key || String(index)]} alt={block.imageAlt || "Introduction preview"} className="h-56 w-full object-cover" />
                                 <div className="absolute right-3 top-3 flex gap-2">
-                                  <button type="button" onClick={() => introductionBlockImageInputRefs.current[block._key || String(index)]?.click()} className="rounded-lg bg-white px-3 py-2 text-xs font-bold text-gray-700 shadow">Replace</button>
+                                  <button type="button" onClick={() => introductionBlockImageInputRefs.current[block._key || String(index)]?.click()} className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-gray-700 shadow">Replace</button>
                                   <button type="button" onClick={() => removeIntroductionBlockImage(block._key || String(index))} className="rounded-lg bg-red-600 p-2 text-white shadow" aria-label="Remove image"><Trash2 className="h-4 w-4" /></button>
                                 </div>
                               </div>
                             ) : (
                               <button type="button" onClick={() => introductionBlockImageInputRefs.current[block._key || String(index)]?.click()} className="flex min-h-[150px] w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#E25238]/50 bg-orange-50/30 p-5 hover:bg-orange-50">
                                 <UploadCloud className="h-8 w-8 text-[#E25238]" />
-                                <span className="text-sm font-bold text-gray-700">Upload Introduction Image</span>
+                                <span className="text-sm font-semibold text-gray-700">Upload Introduction Image</span>
                                 <span className="text-xs text-gray-400">JPG, PNG, WEBP, GIF — Maximum 5 MB</span>
                               </button>
                             )}
@@ -1523,11 +2227,11 @@ export default function AddEvent({
                 </div>
 
                 <div className="rounded-xl border border-dashed border-gray-300 bg-slate-50 p-4">
-                  <h4 className="mb-1 text-sm font-bold text-[#1E293B]">Add Introduction Content</h4>
+                  <h4 className="mb-1 text-sm font-semibold text-[#1E293B]">Add Introduction Content</h4>
                   <p className="mb-4 text-xs text-gray-500">Choose the content type you want to add. You can rearrange blocks anytime.</p>
                   <div className="flex flex-wrap gap-2">
                     {[["paragraph", "Paragraph"], ["list", "Bullet Points"], ["image", "Image"], ["heading", "Heading"]].map(([type, label]) => (
-                      <button key={type} type="button" onClick={() => addIntroductionBlock(type)} className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-xs font-bold text-gray-700 transition hover:border-[#E25238] hover:bg-orange-50 hover:text-[#E25238]">
+                      <button key={type} type="button" onClick={() => addIntroductionBlock(type)} className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-xs font-semibold text-gray-700 transition hover:border-[#E25238] hover:bg-orange-50 hover:text-[#E25238]">
                         <Plus className="h-4 w-4" /> Add {label}
                       </button>
                     ))}
@@ -1540,7 +2244,7 @@ export default function AddEvent({
               {/* AGENDA */}
               <div className="space-y-5">
                 <div>
-                  <h3 className="text-lg font-bold text-[#1E293B]">3. Event Agenda</h3>
+                  <h3 className="text-lg font-semibold text-[#1E293B]">3. Event Agenda</h3>
                   <p className="mt-1 text-xs text-gray-500">Add schedule items, timings and descriptions.</p>
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -1568,7 +2272,7 @@ export default function AddEvent({
                   {detailPage.agenda.items.map((item, index) => (
                     <div key={index} className="space-y-3 rounded-xl border border-gray-200 p-4">
                       <div className="flex items-center justify-between">
-                        <h4 className="text-sm font-bold text-gray-700">Agenda Item {index + 1}</h4>
+                        <h4 className="text-sm font-semibold text-gray-700">Agenda Item {index + 1}</h4>
                         <button type="button" onClick={() => removeAgendaItem(index)} className="rounded-lg p-2 text-red-600 hover:bg-red-50"><Trash2 className="h-4 w-4" /></button>
                       </div>
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -1587,7 +2291,7 @@ export default function AddEvent({
                     </div>
                   ))}
                 </div>
-                <button type="button" onClick={addAgendaItem} className="inline-flex items-center gap-2 rounded-lg border border-[#E25238] px-4 py-2.5 text-xs font-bold text-[#E25238] hover:bg-orange-50">
+                <button type="button" onClick={addAgendaItem} className="inline-flex items-center gap-2 rounded-lg border border-[#E25238] px-4 py-2.5 text-xs font-semibold text-[#E25238] hover:bg-orange-50">
                   <Plus className="h-4 w-4" /> Add Agenda Item
                 </button>
               </div>
@@ -1597,13 +2301,13 @@ export default function AddEvent({
               {/* ADDITIONAL CONTENT SECTIONS */}
               <div className="space-y-5">
                 <div>
-                  <h3 className="text-lg font-bold text-[#1E293B]">4. Additional Content Sections</h3>
+                  <h3 className="text-lg font-semibold text-[#1E293B]">4. Additional Content Sections</h3>
                   <p className="mt-1 text-xs text-gray-500">Every content section can have its own uploaded image.</p>
                 </div>
                 {detailPage.contentSections.map((section, index) => (
                   <div key={section._sectionKey || index} className="space-y-4 rounded-xl border border-gray-200 p-4">
                     <div className="flex items-center justify-between">
-                      <h4 className="text-sm font-bold text-gray-800">Content Section {index + 1}</h4>
+                      <h4 className="text-sm font-semibold text-gray-800">Content Section {index + 1}</h4>
                       <button type="button" onClick={() => removeContentSection(index)} className="rounded-lg p-2 text-red-600 hover:bg-red-50"><Trash2 className="h-4 w-4" /></button>
                     </div>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -1619,7 +2323,7 @@ export default function AddEvent({
                           <button type="button" onClick={() => removeContentParagraph(index, paragraphIndex)} className="rounded-lg border border-red-200 p-2 text-red-600 hover:bg-red-50"><X className="h-4 w-4" /></button>
                         </div>
                       ))}
-                      <button type="button" onClick={() => addContentParagraph(index)} className="inline-flex items-center gap-2 text-xs font-bold text-[#E25238]"><Plus className="h-4 w-4" /> Add Paragraph</button>
+                      <button type="button" onClick={() => addContentParagraph(index)} className="inline-flex items-center gap-2 text-xs font-semibold text-[#E25238]"><Plus className="h-4 w-4" /> Add Paragraph</button>
                     </div>
                     <ImageUploader
                       label={`Content Section ${index + 1} Image`}
@@ -1641,7 +2345,7 @@ export default function AddEvent({
                     </div>
                   </div>
                 ))}
-                <button type="button" onClick={addContentSection} className="inline-flex items-center gap-2 rounded-lg border border-[#E25238] px-4 py-2.5 text-xs font-bold text-[#E25238] hover:bg-orange-50">
+                <button type="button" onClick={addContentSection} className="inline-flex items-center gap-2 rounded-lg border border-[#E25238] px-4 py-2.5 text-xs font-semibold text-[#E25238] hover:bg-orange-50">
                   <Plus className="h-4 w-4" /> Add Content Section
                 </button>
               </div>
@@ -1656,24 +2360,44 @@ export default function AddEvent({
         <div className="flex flex-wrap gap-3 border-t border-gray-100 pt-5">
           <button
             type="submit"
-            disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E25238] px-7 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#C9452E] disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={loading || savingDraft}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E25238] px-7 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#C9452E] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                {eventToEdit ? "Updating..." : "Publishing..."}
+                {editingEvent && editingEvent.status !== "draft" ? "Updating..." : "Publishing..."}
               </>
-            ) : eventToEdit ? (
+            ) : editingEvent && editingEvent.status !== "draft" ? (
               "Update Event"
             ) : (
               "Publish Event"
             )}
           </button>
+
           <button
             type="button"
-            onClick={resetForm}
-            disabled={loading}
+            onClick={(e) => handleSubmit(e, { saveAsDraft: true })}
+            disabled={loading || savingDraft}
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#20466C] bg-white px-6 py-3 text-sm font-semibold text-[#20466C] transition hover:bg-[#20466C] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {savingDraft ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Saving Draft...
+              </>
+            ) : (
+              <>
+                <Save className="h-4 w-4" />
+                {editingEvent?.status === "draft" ? "Update Draft" : "Save as Draft"}
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => resetForm({ clearSavedDraft: true })}
+            disabled={loading || savingDraft}
             className="rounded-xl border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-600 transition hover:bg-gray-50 disabled:opacity-50"
           >
             Reset Form

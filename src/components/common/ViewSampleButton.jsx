@@ -221,7 +221,7 @@ export default function ViewSampleButton({
             </button>
 
             <div className="mb-6 pr-8">
-              <h2 className="text-2xl font-bold text-[#172033]">
+              <h2 className="text-2xl font-semibold text-[#172033]">
                 Access Sample
               </h2>
 

@@ -373,11 +373,11 @@ export default function AllPillarFootprints() {
         {/* HEADER */}
         <div className="mb-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#E52B18]">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#E52B18]">
               AIA Website CMS
             </p>
 
-            <h1 className="text-2xl font-bold text-[#17202B] sm:text-3xl">
+            <h1 className="text-2xl font-semibold text-[#17202B] sm:text-3xl">
               All Pillar Footprints
             </h1>
 
@@ -437,21 +437,21 @@ export default function AllPillarFootprints() {
         <div className="mb-7 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-md border border-gray-200 bg-white p-5">
             <p className="text-sm text-gray-500">Total Pillars</p>
-            <h3 className="mt-2 text-3xl font-bold text-[#17202B]">
+            <h3 className="mt-2 text-3xl font-semibold text-[#17202B]">
               {items.length}
             </h3>
           </div>
 
           <div className="rounded-md border border-gray-200 bg-white p-5">
             <p className="text-sm text-gray-500">Active Pillars</p>
-            <h3 className="mt-2 text-3xl font-bold text-green-600">
+            <h3 className="mt-2 text-3xl font-semibold text-green-600">
               {items.filter((item) => item.isActive !== false).length}
             </h3>
           </div>
 
           <div className="rounded-md border border-gray-200 bg-white p-5">
             <p className="text-sm text-gray-500">Brochures Uploaded</p>
-            <h3 className="mt-2 text-3xl font-bold text-[#E52B18]">
+            <h3 className="mt-2 text-3xl font-semibold text-[#E52B18]">
               {items.filter((item) => item.hasBrochure).length}
             </h3>
           </div>
@@ -488,7 +488,7 @@ export default function AllPillarFootprints() {
         {/* PILLAR LIST */}
         <div className="overflow-hidden rounded-md border border-gray-200 bg-white">
           <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
-            <h2 className="font-bold text-[#17202B]">
+            <h2 className="font-semibold text-[#17202B]">
               Pillar Footprints
             </h2>
 
@@ -547,7 +547,7 @@ export default function AllPillarFootprints() {
                       </div>
                     )}
 
-                    <span className="absolute left-2 top-2 rounded bg-black/70 px-2 py-1 text-[10px] font-bold text-white">
+                    <span className="absolute left-2 top-2 rounded bg-black/70 px-2 py-1 text-[10px] font-semibold text-white">
                       ORDER: {item.order ?? index}
                     </span>
                   </div>
@@ -555,23 +555,23 @@ export default function AllPillarFootprints() {
                   {/* CONTENT */}
                   <div className="min-w-0 flex-1">
                     <div className="mb-2 flex flex-wrap items-center gap-2">
-                      <h3 className="text-lg font-bold text-[#17202B]">
+                      <h3 className="text-lg font-semibold text-[#17202B]">
                         {item.title}
                       </h3>
 
                       {item.isHighlighted && (
-                        <span className="inline-flex items-center gap-1 rounded bg-orange-50 px-2 py-1 text-[10px] font-bold uppercase text-orange-600">
+                        <span className="inline-flex items-center gap-1 rounded bg-orange-50 px-2 py-1 text-[10px] font-semibold uppercase text-orange-600">
                           <Star size={11} />
                           Featured
                         </span>
                       )}
 
                       {item.isActive === false ? (
-                        <span className="rounded bg-gray-100 px-2 py-1 text-[10px] font-bold uppercase text-gray-500">
+                        <span className="rounded bg-gray-100 px-2 py-1 text-[10px] font-semibold uppercase text-gray-500">
                           Inactive
                         </span>
                       ) : (
-                        <span className="rounded bg-green-50 px-2 py-1 text-[10px] font-bold uppercase text-green-600">
+                        <span className="rounded bg-green-50 px-2 py-1 text-[10px] font-semibold uppercase text-green-600">
                           Active
                         </span>
                       )}
@@ -643,7 +643,7 @@ export default function AllPillarFootprints() {
             {/* MODAL HEADER */}
             <div className="flex items-center justify-between border-b border-gray-200 px-5 py-5 sm:px-7">
               <div>
-                <h2 className="text-xl font-bold text-[#17202B]">
+                <h2 className="text-xl font-semibold text-[#17202B]">
                   {editingId ? "Edit Pillar Footprint" : "Add New Pillar"}
                 </h2>
 
@@ -790,8 +790,8 @@ export default function AllPillarFootprints() {
                         {brochureFile
                           ? brochureFile.name
                           : existingBrochure
-                          ? existingBrochureName || "Existing brochure PDF"
-                          : "Upload brochure PDF"}
+                            ? existingBrochureName || "Existing brochure PDF"
+                            : "Upload brochure PDF"}
                       </p>
 
                       <p className="mt-1 text-xs text-gray-400">

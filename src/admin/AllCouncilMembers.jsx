@@ -80,11 +80,11 @@
 
 //   return (
 //     <div className="w-full text-left space-y-6">
-      
+
 //       {/* Header */}
 //       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl border border-gray-200 shadow-xs">
 //         <div>
-//           <h2 className="text-xl sm:text-2xl font-black text-[#1E293B] tracking-tight">
+//           <h2 className="text-xl sm:text-2xl font-semibold text-[#1E293B] tracking-tight">
 //             All Council Executive Members
 //           </h2>
 //           <p className="text-xs sm:text-sm text-gray-500 mt-1">
@@ -100,10 +100,10 @@
 //           >
 //             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
 //           </button>
-          
+
 //           <button
 //             onClick={() => onNavigate('add-council')}
-//             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs shadow-md transition"
+//             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-xs shadow-md transition"
 //           >
 //             <Plus className="w-4 h-4" />
 //             <span>Add New Member</span>
@@ -126,10 +126,10 @@
 //         </div>
 //       ) : members.length === 0 ? (
 //         <div className="bg-white rounded-2xl p-12 text-center border border-gray-200">
-//           <h3 className="text-base font-bold text-gray-700">No Council Members Found</h3>
+//           <h3 className="text-base font-semibold text-gray-700">No Council Members Found</h3>
 //           <button
 //             onClick={() => onNavigate('add-council')}
-//             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] text-white font-bold text-xs shadow mt-4"
+//             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] text-white font-semibold text-xs shadow mt-4"
 //           >
 //             <Plus className="w-4 h-4" />
 //             <span>Add First Executive</span>
@@ -149,7 +149,7 @@
 //                   alt={member.name} 
 //                   className="w-full h-full object-cover object-top" 
 //                 />
-//                 <span className="absolute top-3 right-3 bg-[#E37263] text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-xs">
+//                 <span className="absolute top-3 right-3 bg-[#E37263] text-white text-[10px] font-semibold px-2 py-0.5 rounded-md shadow-xs">
 //                   {member.role}
 //                 </span>
 //               </div>
@@ -157,10 +157,10 @@
 //               {/* Details */}
 //               <div className="p-5 space-y-2.5">
 //                 <div>
-//                   <h3 className="text-base font-black text-[#1E293B]">
+//                   <h3 className="text-base font-semibold text-[#1E293B]">
 //                     {member.name}
 //                   </h3>
-//                   <div className="text-xs font-bold text-[#E37263] mt-0.5">
+//                   <div className="text-xs font-semibold text-[#E37263] mt-0.5">
 //                     {member.role}
 //                   </div>
 //                 </div>
@@ -205,13 +205,13 @@
 //       {editingMember && (
 //         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
 //           <div className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-200">
-//             <h3 className="text-lg font-black text-[#1E293B] mb-5">
+//             <h3 className="text-lg font-semibold text-[#1E293B] mb-5">
 //               Edit Council Executive Member
 //             </h3>
 
 //             <form onSubmit={handleSaveEdit} className="space-y-4">
 //               <div>
-//                 <label className="block text-xs font-bold text-gray-700 mb-1">Name</label>
+//                 <label className="block text-xs font-semibold text-gray-700 mb-1">Name</label>
 //                 <input 
 //                   type="text" 
 //                   value={editName}
@@ -222,7 +222,7 @@
 //               </div>
 
 //               <div>
-//                 <label className="block text-xs font-bold text-gray-700 mb-1">Role</label>
+//                 <label className="block text-xs font-semibold text-gray-700 mb-1">Role</label>
 //                 <select
 //                   value={editRole}
 //                   onChange={(e) => setEditRole(e.target.value)}
@@ -238,7 +238,7 @@
 //               </div>
 
 //               <div>
-//                 <label className="block text-xs font-bold text-gray-700 mb-1">Corporate Title / Full Role</label>
+//                 <label className="block text-xs font-semibold text-gray-700 mb-1">Corporate Title / Full Role</label>
 //                 <input 
 //                   type="text" 
 //                   value={editFullRole}
@@ -248,7 +248,7 @@
 //               </div>
 
 //               <div>
-//                 <label className="block text-xs font-bold text-gray-700 mb-1">Company Name</label>
+//                 <label className="block text-xs font-semibold text-gray-700 mb-1">Company Name</label>
 //                 <input 
 //                   type="text" 
 //                   value={editCompanyName}
@@ -269,7 +269,7 @@
 //                 <button
 //                   type="submit"
 //                   disabled={isSaving}
-//                   className="px-6 py-2.5 rounded-xl bg-[#2563EB] text-white text-sm font-bold shadow hover:bg-blue-700 disabled:opacity-50"
+//                   className="px-6 py-2.5 rounded-xl bg-[#2563EB] text-white text-sm font-semibold shadow hover:bg-blue-700 disabled:opacity-50"
 //                 >
 //                   {isSaving ? 'Saving...' : 'Save Changes'}
 //                 </button>
@@ -509,7 +509,7 @@ export default function AllCouncilMembers({ onNavigate }) {
 
       setEditError(
         err.response?.data?.message ||
-          "Failed to update council member."
+        "Failed to update council member."
       );
     } finally {
       setIsSaving(false);
@@ -521,7 +521,7 @@ export default function AllCouncilMembers({ onNavigate }) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-gray-200 shadow-sm">
         <div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#1E293B] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-semibold text-[#1E293B] tracking-tight">
             All Council Executive Members
           </h2>
 
@@ -544,16 +544,15 @@ export default function AllCouncilMembers({ onNavigate }) {
             title="Refresh"
           >
             <RefreshCw
-              className={`w-4 h-4 ${
-                loading ? "animate-spin" : ""
-              }`}
+              className={`w-4 h-4 ${loading ? "animate-spin" : ""
+                }`}
             />
           </button>
 
           <button
             type="button"
             onClick={() => onNavigate?.("add-council")}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs shadow-md transition flex-1 sm:flex-none"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-xs shadow-md transition flex-1 sm:flex-none"
           >
             <Plus className="w-4 h-4" />
             Add New Member
@@ -591,7 +590,7 @@ export default function AllCouncilMembers({ onNavigate }) {
             <ImageIcon className="w-6 h-6" />
           </div>
 
-          <h3 className="text-base font-bold text-gray-700">
+          <h3 className="text-base font-semibold text-gray-700">
             No Council Members Found
           </h3>
 
@@ -602,7 +601,7 @@ export default function AllCouncilMembers({ onNavigate }) {
           <button
             type="button"
             onClick={() => onNavigate?.("add-council")}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] text-white font-bold text-xs shadow mt-5"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] text-white font-semibold text-xs shadow mt-5"
           >
             <Plus className="w-4 h-4" />
             Add First Executive
@@ -624,7 +623,7 @@ export default function AllCouncilMembers({ onNavigate }) {
                   loading="lazy"
                 />
 
-                <span className="absolute top-3 right-3 bg-[#E37263] text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm">
+                <span className="absolute top-3 right-3 bg-[#E37263] text-white text-[10px] font-semibold px-2.5 py-1 rounded-md shadow-sm">
                   {member.role}
                 </span>
 
@@ -636,11 +635,11 @@ export default function AllCouncilMembers({ onNavigate }) {
               {/* Details */}
               <div className="p-5 flex flex-col flex-1">
                 <div className="space-y-1">
-                  <h3 className="text-base font-black text-[#1E293B]">
+                  <h3 className="text-base font-semibold text-[#1E293B]">
                     {member.name}
                   </h3>
 
-                  <p className="text-xs font-bold text-[#E37263]">
+                  <p className="text-xs font-semibold text-[#E37263]">
                     {member.role}
                   </p>
                 </div>
@@ -662,7 +661,7 @@ export default function AllCouncilMembers({ onNavigate }) {
                   <button
                     type="button"
                     onClick={() => openEditModal(member)}
-                    className="inline-flex items-center gap-2 px-3 py-2 text-blue-600 hover:bg-blue-50 rounded-lg transition text-xs font-bold"
+                    className="inline-flex items-center gap-2 px-3 py-2 text-blue-600 hover:bg-blue-50 rounded-lg transition text-xs font-semibold"
                   >
                     <Edit className="w-4 h-4" />
                     Edit Member
@@ -703,7 +702,7 @@ export default function AllCouncilMembers({ onNavigate }) {
             {/* Modal Header */}
             <div className="px-5 sm:px-7 py-4 sm:py-5 border-b border-gray-100 flex items-center justify-between gap-4 shrink-0">
               <div>
-                <h3 className="text-lg sm:text-xl font-black text-[#1E293B]">
+                <h3 className="text-lg sm:text-xl font-semibold text-[#1E293B]">
                   Edit Council Executive Member
                 </h3>
                 <p className="text-xs text-gray-500 mt-1">
@@ -731,7 +730,7 @@ export default function AllCouncilMembers({ onNavigate }) {
               <div className="px-5 sm:px-7 py-5 sm:py-6 space-y-5 overflow-y-auto">
                 {/* Name */}
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1.5">
+                  <label className="block text-xs font-semibold text-gray-700 mb-1.5">
                     Executive Name *
                   </label>
 
@@ -747,7 +746,7 @@ export default function AllCouncilMembers({ onNavigate }) {
 
                 {/* Role */}
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1.5">
+                  <label className="block text-xs font-semibold text-gray-700 mb-1.5">
                     Council Role *
                   </label>
 
@@ -769,7 +768,7 @@ export default function AllCouncilMembers({ onNavigate }) {
 
                 {/* Full Role */}
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1.5">
+                  <label className="block text-xs font-semibold text-gray-700 mb-1.5">
                     Corporate Designation / Full Role
                   </label>
 
@@ -784,7 +783,7 @@ export default function AllCouncilMembers({ onNavigate }) {
 
                 {/* Company */}
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1.5">
+                  <label className="block text-xs font-semibold text-gray-700 mb-1.5">
                     Company / Organization Name *
                   </label>
 
@@ -802,7 +801,7 @@ export default function AllCouncilMembers({ onNavigate }) {
 
                 {/* Display Order */}
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1.5">
+                  <label className="block text-xs font-semibold text-gray-700 mb-1.5">
                     Display Order
                   </label>
 
@@ -822,7 +821,7 @@ export default function AllCouncilMembers({ onNavigate }) {
 
                 {/* Image */}
                 <div className="space-y-3">
-                  <label className="block text-xs font-bold text-gray-700">
+                  <label className="block text-xs font-semibold text-gray-700">
                     Executive Photograph
                   </label>
 
@@ -852,7 +851,7 @@ export default function AllCouncilMembers({ onNavigate }) {
                       >
                         <UploadCloud className="w-6 h-6 text-blue-600" />
 
-                        <span className="text-xs font-bold text-gray-700">
+                        <span className="text-xs font-semibold text-gray-700">
                           Click to upload or drop image
                         </span>
 
@@ -921,7 +920,7 @@ export default function AllCouncilMembers({ onNavigate }) {
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-[#2563EB] text-white text-sm font-bold shadow hover:bg-blue-700 transition disabled:opacity-50"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-[#2563EB] text-white text-sm font-semibold shadow hover:bg-blue-700 transition disabled:opacity-50"
                 >
                   {isSaving ? (
                     <>

@@ -50,7 +50,7 @@
 //         />
 //       )}
 //       <h4
-//         className={`mt-3 break-words text-sm font-bold ${href ? "underline underline-offset-2" : ""}`}
+//         className={`mt-3 break-words text-sm font-semibold ${href ? "underline underline-offset-2" : ""}`}
 //       >
 //         {card.name}
 //       </h4>
@@ -106,7 +106,7 @@
 //           aria-labelledby="featured-speakers"
 //         >
 //           <div className="mx-auto max-w-6xl">
-//             <h2 id="featured-speakers" className="text-2xl font-bold">
+//             <h2 id="featured-speakers" className="text-2xl font-semibold">
 //               Featured Speakers
 //             </h2>
 //             <div
@@ -127,13 +127,13 @@
 //           aria-labelledby="event-gallery"
 //         >
 //           <div className="mx-auto max-w-6xl">
-//             <h2 id="event-gallery" className="text-center text-2xl font-bold">
+//             <h2 id="event-gallery" className="text-center text-2xl font-semibold">
 //               Event Gallery
 //             </h2>
 //             <div className="mt-8 space-y-10">
 //               {gallery.map((group, index) => (
 //                 <div key={group._id || index}>
-//                   <h3 className="text-center text-base font-bold tracking-wide flex item-center w-full justify-center uppercase">
+//                   <h3 className="text-center text-base font-semibold tracking-wide flex item-center w-full justify-center uppercase">
 //                     <span className="mb-1 block font-semibold uppercase text-[#E25238]">
 //                       Session {String(index + 1).padStart(2, "0")} : &nbsp;
 //                     </span>
@@ -195,10 +195,10 @@ function EventCard({ card, speaker, onDownloadPdf }) {
 
   const linkProps = href
     ? {
-        href,
-        target: "_blank",
-        rel: "noopener noreferrer",
-      }
+      href,
+      target: "_blank",
+      rel: "noopener noreferrer",
+    }
     : {};
 
   const imageNode = src && (
@@ -219,7 +219,7 @@ function EventCard({ card, speaker, onDownloadPdf }) {
   const textNode = (
     <>
       <h4
-        className={`${showPdfButton ? "" : "mt-3 "}break-words text-sm font-bold ${href ? "underline underline-offset-2" : ""}`}
+        className={`${showPdfButton ? "" : "mt-3 "}break-words text-sm font-semibold ${href ? "underline underline-offset-2" : ""}`}
       >
         {card.name}
       </h4>
@@ -320,7 +320,7 @@ export default function EventTemplateSections({
           aria-labelledby="featured-speakers"
         >
           <div className="mx-auto max-w-6xl">
-            <h2 id="featured-speakers" className="text-2xl font-bold">
+            <h2 id="featured-speakers" className="text-2xl font-semibold">
               Featured Speakers
             </h2>
             <div
@@ -341,7 +341,7 @@ export default function EventTemplateSections({
           aria-labelledby="event-gallery"
         >
           <div className="mx-auto max-w-6xl">
-            <h2 id="event-gallery" className="text-center text-2xl font-bold">
+            <h2 id="event-gallery" className="text-center text-2xl font-semibold">
               Event Gallery
             </h2>
             <div className="mt-6 space-y-10">

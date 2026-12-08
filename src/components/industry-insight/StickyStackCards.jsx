@@ -186,7 +186,7 @@ function StickyCard({
 
           {item.title && (
             <h2
-              className={`max-w-[850px] text-[24px] font-bold leading-[1.25] tracking-[0.02em] sm:text-[17px] md:text-[20px] lg:text-[32px] xl:text-[32px] mb-5
+              className={`max-w-[850px] text-[24px] font-semibold leading-[1.25] tracking-[0.02em] sm:text-[17px] md:text-[20px] lg:text-[32px] xl:text-[32px] mb-5
                 
 
                 ${item.titleClassName}

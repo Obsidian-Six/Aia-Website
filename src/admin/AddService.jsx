@@ -52,22 +52,22 @@ export default function AddService({ onServiceAdded, onNavigate }) {
 
   return (
     <div className="max-w-3xl mx-auto p-4 sm:p-6 lg:p-8 text-left">
-      
+
       {/* Form Card matching Image 4 */}
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-10 space-y-6">
-        
+
         {/* Title matching Image 4 in bold blue text */}
         <div className="text-center pb-2">
-          <h2 className="text-2xl sm:text-[28px] font-black text-[#2563EB] tracking-tight">
+          <h2 className="text-2xl sm:text-[28px] font-semibold text-[#2563EB] tracking-tight">
             Add New Academic Program
           </h2>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-          
+
           {/* Program Title Input matching Image 4 */}
           <div>
-            <input 
+            <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -79,7 +79,7 @@ export default function AddService({ onServiceAdded, onNavigate }) {
 
           {/* Program Duration Input matching Image 4 */}
           <div>
-            <input 
+            <input
               type="text"
               value={duration}
               onChange={(e) => setDuration(e.target.value)}
@@ -90,7 +90,7 @@ export default function AddService({ onServiceAdded, onNavigate }) {
 
           {/* Program Description Textarea matching Image 4 */}
           <div>
-            <textarea 
+            <textarea
               rows={4}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -102,10 +102,10 @@ export default function AddService({ onServiceAdded, onNavigate }) {
 
           {/* Highlights (comma separated) Input matching Image 4 */}
           <div className="space-y-1">
-            <label className="block text-xs font-bold text-gray-800">
+            <label className="block text-xs font-semibold text-gray-800">
               Highlights (comma separated)
             </label>
-            <input 
+            <input
               type="text"
               value={highlights}
               onChange={(e) => setHighlights(e.target.value)}
@@ -119,7 +119,7 @@ export default function AddService({ onServiceAdded, onNavigate }) {
 
           {/* Icon Selector (Optional enhancement) */}
           <div className="pt-1">
-            <label className="block text-xs font-bold text-gray-800 mb-2">
+            <label className="block text-xs font-semibold text-gray-800 mb-2">
               Service / Program Icon Category
             </label>
             <div className="flex flex-wrap gap-2">
@@ -133,11 +133,10 @@ export default function AddService({ onServiceAdded, onNavigate }) {
                   type="button"
                   key={item.id}
                   onClick={() => setIcon(item.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                    icon === item.id 
-                      ? 'bg-blue-100 text-blue-800 border border-blue-300' 
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${icon === item.id
+                      ? 'bg-blue-100 text-blue-800 border border-blue-300'
                       : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                  }`}
+                    }`}
                 >
                   {item.label}
                 </button>
@@ -165,7 +164,7 @@ export default function AddService({ onServiceAdded, onNavigate }) {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all duration-200 active:scale-95 disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm shadow-md transition-all duration-200 active:scale-95 disabled:opacity-50"
             >
               {loading ? (
                 <>

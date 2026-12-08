@@ -45,17 +45,17 @@ export default function AboutAIAOverview() {
 
   return (
     <section id="about-overview" className="py-24 bg-white font-sans relative overflow-hidden text-center">
-      
+
       {/* Background Micro-Grid Texture */}
-      <div 
+      <div
         className="absolute inset-0 opacity-40 pointer-events-none bg-repeat bg-[length:360px_360px]"
         style={{ backgroundImage: `url('/grid-bg.png')` }}
       ></div>
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        
+
         {/* Section Heading */}
-        <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-[#1F2937] tracking-tight text-center mb-16 font-semibold">
+        <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-[#1F2937] tracking-tight text-center mb-16 font-semibold">
           About AIA
         </h2>
 
@@ -67,9 +67,8 @@ export default function AboutAIAOverview() {
               <div
                 key={card._id}
                 onClick={() => setSelectedCard(card._id)}
-                className={`relative cursor-pointer rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between bg-white border border-red-100/70 ${
-                  isSelected ? 'ring-2 ring-[#E37263]/60 shadow-xl' : ''
-                }`}
+                className={`relative cursor-pointer rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between bg-white border border-red-100/70 ${isSelected ? 'ring-2 ring-[#E37263]/60 shadow-xl' : ''
+                  }`}
               >
                 {/* If it's a pre-rendered composite image or uploaded custom card */}
                 {card.imageUrl.includes('about-card-') ? (
@@ -94,11 +93,10 @@ export default function AboutAIAOverview() {
                     </div>
 
                     <div className="pt-2">
-                      <button className={`px-6 py-2 rounded-xl text-xs font-bold transition ${
-                        isSelected 
-                          ? 'bg-[#E37263] text-white shadow-md' 
-                          : 'border border-[#E37263] text-[#E37263] bg-white hover:bg-[#E37263] hover:text-white'
-                      }`}>
+                      <button className={`px-6 py-2 rounded-xl text-xs font-semibold transition ${isSelected
+                        ? 'bg-[#E37263] text-white shadow-md'
+                        : 'border border-[#E37263] text-[#E37263] bg-white hover:bg-[#E37263] hover:text-white'
+                        }`}>
                         Learn More
                       </button>
                     </div>

@@ -8,7 +8,7 @@ export default function AllServices({ onNavigate }) {
   const [loading, setLoading] = useState(true)
   const [actionLoading, setActionLoading] = useState('')
   const [msg, setMsg] = useState('')
-  
+
   // Edit Modal State
   const [editingService, setEditingService] = useState(null)
   const [editTitle, setEditTitle] = useState('')
@@ -94,11 +94,11 @@ export default function AllServices({ onNavigate }) {
 
   return (
     <div className="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 text-left space-y-6">
-      
+
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl border border-gray-200 shadow-xs">
         <div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#1E293B] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-semibold text-[#1E293B] tracking-tight">
             All Services & Programs
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-1">
@@ -114,10 +114,10 @@ export default function AllServices({ onNavigate }) {
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
-          
+
           <button
             onClick={() => onNavigate('add-service')}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs shadow-md transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-xs shadow-md transition"
           >
             <Plus className="w-4 h-4" />
             <span>Add New Service</span>
@@ -140,13 +140,13 @@ export default function AllServices({ onNavigate }) {
         </div>
       ) : services.length === 0 ? (
         <div className="bg-white rounded-2xl p-12 text-center border border-gray-200">
-          <h3 className="text-base font-bold text-gray-700">No Services Found</h3>
+          <h3 className="text-base font-semibold text-gray-700">No Services Found</h3>
           <p className="text-xs text-gray-400 max-w-sm mx-auto mt-1 mb-6">
             Click below to add your first service or program.
           </p>
           <button
             onClick={() => onNavigate('add-service')}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] text-white font-bold text-xs shadow"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] text-white font-semibold text-xs shadow"
           >
             <Plus className="w-4 h-4" />
             <span>Add First Service</span>
@@ -162,12 +162,11 @@ export default function AllServices({ onNavigate }) {
               <div className="space-y-4">
                 {/* Header & Status */}
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-lg font-bold text-[#1E293B] leading-snug">
+                  <h3 className="text-lg font-semibold text-[#1E293B] leading-snug">
                     {service.title}
                   </h3>
-                  <span className={`px-2 py-0.5 rounded text-[11px] font-bold shrink-0 ${
-                    service.isActive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'
-                  }`}>
+                  <span className={`px-2 py-0.5 rounded text-[11px] font-semibold shrink-0 ${service.isActive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'
+                    }`}>
                     {service.isActive ? 'Active' : 'Hidden'}
                   </span>
                 </div>
@@ -188,7 +187,7 @@ export default function AllServices({ onNavigate }) {
                 {/* Highlights list */}
                 {service.highlights && service.highlights.length > 0 && (
                   <div className="pt-2">
-                    <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                    <div className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-2">
                       Key Highlights
                     </div>
                     <div className="flex flex-wrap gap-1.5">
@@ -241,15 +240,15 @@ export default function AllServices({ onNavigate }) {
       {editingService && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-gray-200 max-h-[90vh] overflow-y-auto">
-            <h3 className="text-xl font-bold text-[#1E293B] mb-6">
+            <h3 className="text-xl font-semibold text-[#1E293B] mb-6">
               Edit Service / Academic Program
             </h3>
 
             <form onSubmit={handleSaveEdit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Title</label>
-                <input 
-                  type="text" 
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Title</label>
+                <input
+                  type="text"
                   value={editTitle}
                   onChange={(e) => setEditTitle(e.target.value)}
                   required
@@ -258,9 +257,9 @@ export default function AllServices({ onNavigate }) {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Duration</label>
-                <input 
-                  type="text" 
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Duration</label>
+                <input
+                  type="text"
                   value={editDuration}
                   onChange={(e) => setEditDuration(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl border border-gray-300 outline-none focus:ring-2 focus:ring-blue-500 text-sm"
@@ -268,8 +267,8 @@ export default function AllServices({ onNavigate }) {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Description</label>
-                <textarea 
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Description</label>
+                <textarea
                   rows={4}
                   value={editDescription}
                   onChange={(e) => setEditDescription(e.target.value)}
@@ -279,9 +278,9 @@ export default function AllServices({ onNavigate }) {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Highlights (comma separated)</label>
-                <input 
-                  type="text" 
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Highlights (comma separated)</label>
+                <input
+                  type="text"
                   value={editHighlights}
                   onChange={(e) => setEditHighlights(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl border border-gray-300 outline-none focus:ring-2 focus:ring-blue-500 text-sm"
@@ -299,7 +298,7 @@ export default function AllServices({ onNavigate }) {
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-6 py-2.5 rounded-xl bg-[#2563EB] text-white text-sm font-bold shadow hover:bg-blue-700 disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl bg-[#2563EB] text-white text-sm font-semibold shadow hover:bg-blue-700 disabled:opacity-50"
                 >
                   {isSaving ? 'Saving...' : 'Save Changes'}
                 </button>

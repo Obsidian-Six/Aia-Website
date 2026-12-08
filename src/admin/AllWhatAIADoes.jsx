@@ -170,7 +170,7 @@
 //     <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
 //       <div className="flex flex-wrap items-center justify-between gap-3">
 //         <div>
-//           <h1 className="text-2xl font-bold text-slate-800">
+//           <h1 className="text-2xl font-semibold text-slate-800">
 //             All What AIA Does Cards
 //           </h1>
 //           <p className="mt-1 text-sm text-slate-500">
@@ -581,7 +581,7 @@ export default function AllWhatAIADoes() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-800">
+          <h1 className="text-2xl font-semibold text-slate-800">
             All What AIA Does Cards
           </h1>
 
@@ -661,11 +661,10 @@ export default function AllWhatAIADoes() {
                 </h2>
 
                 <span
-                  className={`rounded-full px-2.5 py-1 text-xs font-medium ${
-                    card.isActive
+                  className={`rounded-full px-2.5 py-1 text-xs font-medium ${card.isActive
                       ? "bg-green-50 text-green-700"
                       : "bg-slate-100 text-slate-500"
-                  }`}
+                    }`}
                 >
                   {card.isActive ? "Published" : "Hidden"}
                 </span>

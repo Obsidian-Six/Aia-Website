@@ -12,7 +12,7 @@
 //       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
 
 //         {/* Main Section Heading */}
-//         <h2 className="text-4xl sm:text-5xl font-black text-[#1F2937] tracking-tight mb-16 font-semibold">
+//         <h2 className="text-4xl sm:text-5xl font-semibold text-[#1F2937] tracking-tight mb-16 font-semibold">
 //           National Priority
 //         </h2>
 
@@ -166,7 +166,7 @@ export default function GovernmentInitiative() {
 
             {/* Popup Content */}
             <div className="pr-8">
-              <span className="mb-3 inline-block text-xs font-bold uppercase tracking-[0.15em] text-[#E37263]">
+              <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-[0.15em] text-[#E37263]">
                 National Priority
               </span>
 
@@ -185,7 +185,7 @@ export default function GovernmentInitiative() {
                 The Samarth Udyog
                 Bharat 4.0 Initiative reflects India's commitment to
                 accelerating the adoption of Industry 4.0 technologies across
-                the manufacturing sector. 
+                the manufacturing sector.
                 <br />
                 As a contributor to this mission, the
                 Automation Industry Association (AIA) supports the advancement
@@ -202,9 +202,9 @@ export default function GovernmentInitiative() {
                 <br />
                 <strong>
                   Building a smarter, more
-                connected and globally competitive manufacturing ecosystem for
-                India.
-                  </strong>
+                  connected and globally competitive manufacturing ecosystem for
+                  India.
+                </strong>
               </p>
             </div>
 

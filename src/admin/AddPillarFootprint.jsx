@@ -172,7 +172,7 @@ export default function AddPillarFootprint({
 
       setErrorMsg(
         err.response?.data?.message ||
-          "Failed to save pillar footprint."
+        "Failed to save pillar footprint."
       );
     } finally {
       setLoading(false);
@@ -182,7 +182,7 @@ export default function AddPillarFootprint({
   return (
     <div className="w-full text-left space-y-6">
       <div className="text-center pb-2">
-        <h2 className="text-2xl sm:text-3xl font-black text-[#1E293B] tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-semibold text-[#1E293B] tracking-tight">
           Add Pillar Footprint
         </h2>
 
@@ -202,7 +202,7 @@ export default function AddPillarFootprint({
               <ImageIcon className="w-5 h-5 text-blue-600" />
 
               <div>
-                <h3 className="text-sm font-bold text-[#1E293B]">
+                <h3 className="text-sm font-semibold text-[#1E293B]">
                   Pillar Image
                 </h3>
                 <p className="text-[10px] text-gray-400">
@@ -267,7 +267,7 @@ export default function AddPillarFootprint({
               <FileText className="w-5 h-5 text-[#E25238]" />
 
               <div>
-                <h3 className="text-sm font-bold text-[#1E293B]">
+                <h3 className="text-sm font-semibold text-[#1E293B]">
                   Pillar Brochure PDF
                 </h3>
 
@@ -291,7 +291,7 @@ export default function AddPillarFootprint({
                   <FileText className="w-8 h-8 text-red-500 shrink-0" />
 
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-gray-800 truncate">
+                    <p className="text-sm font-semibold text-gray-800 truncate">
                       {selectedPdf.name}
                     </p>
 
@@ -332,7 +332,7 @@ export default function AddPillarFootprint({
           <div className="lg:col-span-7 space-y-4">
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="text-xs font-bold text-gray-800">
+                <label className="text-xs font-semibold text-gray-800">
                   Pillar Title
                 </label>
 
@@ -354,7 +354,7 @@ export default function AddPillarFootprint({
 
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="text-xs font-bold text-gray-800">
+                <label className="text-xs font-semibold text-gray-800">
                   Description
                 </label>
 
@@ -409,7 +409,7 @@ export default function AddPillarFootprint({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-sm shadow-md transition disabled:opacity-50"
+                className="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm shadow-md transition disabled:opacity-50"
               >
                 {loading ? (
                   <span className="flex items-center gap-2">

@@ -1,18 +1,18 @@
 "use client";
 import React, { useState, useEffect } from 'react'
-import { 
-  Search, 
-  ChevronRight, 
-  ChevronLeft, 
-  ExternalLink, 
-  X, 
-  Calendar, 
-  Tag, 
-  User, 
-  BookOpen, 
-  Layers, 
-  Share2, 
-  Check, 
+import {
+  Search,
+  ChevronRight,
+  ChevronLeft,
+  ExternalLink,
+  X,
+  Calendar,
+  Tag,
+  User,
+  BookOpen,
+  Layers,
+  Share2,
+  Check,
   ArrowUpRight,
   Filter,
   Sparkles,
@@ -61,7 +61,7 @@ export default function PublicationPage() {
   // Filter & search
   const filteredPublications = publications.filter((pub) => {
     const matchesCategory = selectedCategory === 'All' || pub.category === selectedCategory
-    const matchesSearch = 
+    const matchesSearch =
       (pub.title || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
       (pub.description || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
       (pub.category || '').toLowerCase().includes(searchQuery.toLowerCase())
@@ -102,14 +102,14 @@ export default function PublicationPage() {
 
   return (
     <div className="w-full bg-[#F8FAFC] min-h-screen font-sans text-left">
-      
+
       {/* 1. HERO BANNER (Image 1 & Image 2 design) */}
       <section className="relative w-full h-[480px] sm:h-[540px] lg:h-[620px] bg-[#070F1A] overflow-hidden flex items-center justify-center">
         {/* Background Image with Dark Contrast Overlay */}
         <div className="absolute inset-0 z-0">
-          <OptimizedImage 
-            src="/publication-banner.jpg" 
-            alt="Process control and automation in steel banner" 
+          <OptimizedImage
+            src="/publication-banner.jpg"
+            alt="Process control and automation in steel banner"
             className="w-full h-full object-cover object-center brightness-75 contrast-110"
             onError={(e) => {
               e.target.src = 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&h=900&fit=crop'
@@ -122,8 +122,8 @@ export default function PublicationPage() {
 
         {/* Hero Content matching Image 2 */}
         <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-8 text-center flex flex-col items-center justify-center space-y-6 pt-10">
-          
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#FF8E7C] text-xs font-bold tracking-wider uppercase animate-fade-in">
+
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#FF8E7C] text-xs font-semibold tracking-wider uppercase animate-fade-in">
             <Sparkles className="w-3.5 h-3.5" />
             <span>AIA Knowledge Hub & Publications</span>
           </div>
@@ -149,11 +149,11 @@ export default function PublicationPage() {
       {/* 2. SEARCH & FILTER STRIP */}
       <section className="relative z-20 -mt-8 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-xl border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-4">
-          
+
           {/* Real-time Search */}
           <div className="relative w-full md:w-80 lg:w-96">
             <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input 
+            <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -161,9 +161,9 @@ export default function PublicationPage() {
               className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-gray-200 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#E25238] focus:bg-white transition"
             />
             {searchQuery && (
-              <button 
+              <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs font-bold"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs font-semibold"
               >
                 Clear
               </button>
@@ -176,11 +176,10 @@ export default function PublicationPage() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap ${
-                  selectedCategory === cat 
-                    ? 'bg-[#E25238] text-white shadow-md' 
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                }`}
+                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap ${selectedCategory === cat
+                  ? 'bg-[#E25238] text-white shadow-md'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
               >
                 {cat}
               </button>
@@ -192,19 +191,19 @@ export default function PublicationPage() {
 
       {/* 3. PUBLICATIONS GRID (Image 3 Design) */}
       <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16">
-        
+
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <span className="text-xs font-bold text-[#E25238] tracking-widest uppercase">
+            <span className="text-xs font-semibold text-[#E25238] tracking-widest uppercase">
               Curated Insights
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0B131E] tracking-tight mt-1">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-[#0B131E] tracking-tight mt-1">
               All Technical Publications
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-gray-500 font-medium">
-            Showing <span className="font-bold text-gray-800">{filteredPublications.length}</span> publications
+            Showing <span className="font-semibold text-gray-800">{filteredPublications.length}</span> publications
           </p>
         </div>
 
@@ -224,13 +223,13 @@ export default function PublicationPage() {
             <div className="w-14 h-14 rounded-full bg-orange-50 text-[#E25238] flex items-center justify-center mx-auto">
               <BookOpen className="w-7 h-7" />
             </div>
-            <h3 className="text-lg font-bold text-gray-900">No Publications Found</h3>
+            <h3 className="text-lg font-semibold text-gray-900">No Publications Found</h3>
             <p className="text-xs text-gray-500">
               No matching publications for "{searchQuery}" under "{selectedCategory}". Try changing filters or clear search.
             </p>
             <button
               onClick={() => { setSearchQuery(''); setSelectedCategory('All'); }}
-              className="px-4 py-2 rounded-xl bg-[#E25238] text-white text-xs font-bold hover:bg-[#c9452e] transition shadow"
+              className="px-4 py-2 rounded-xl bg-[#E25238] text-white text-xs font-semibold hover:bg-[#c9452e] transition shadow"
             >
               Reset Filters
             </button>
@@ -261,10 +260,10 @@ export default function PublicationPage() {
 
                     {/* Top Overlay Badges */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-                      <span className="px-2.5 py-1 rounded-md bg-[#0B131E]/80 backdrop-blur-md text-white text-[11px] font-bold tracking-wide border border-white/10">
+                      <span className="px-2.5 py-1 rounded-md bg-[#0B131E]/80 backdrop-blur-md text-white text-[11px] font-semibold tracking-wide border border-white/10">
                         {pub.category || 'Article'}
                       </span>
-                      
+
                       {imageCount > 1 && (
                         <span className="px-2 py-0.5 rounded-md bg-white/90 backdrop-blur-md text-[#0B131E] text-[10px] font-extrabold flex items-center gap-1 shadow-sm">
                           <Layers className="w-3 h-3 text-[#E25238]" />
@@ -275,7 +274,7 @@ export default function PublicationPage() {
 
                     {/* Hover Prompt Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                      <span className="text-xs font-bold text-white flex items-center gap-1.5 drop-shadow">
+                      <span className="text-xs font-semibold text-white flex items-center gap-1.5 drop-shadow">
                         <span>Click to view full publication</span>
                         <ArrowUpRight className="w-3.5 h-3.5 text-[#FF8E7C]" />
                       </span>
@@ -286,10 +285,10 @@ export default function PublicationPage() {
                   <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                     <div>
                       {/* Publication Title with 2-line clamp */}
-                      <h3 className="text-base sm:text-lg font-bold text-[#0B131E] group-hover:text-[#E25238] transition-colors leading-snug line-clamp-2">
+                      <h3 className="text-base sm:text-lg font-semibold text-[#0B131E] group-hover:text-[#E25238] transition-colors leading-snug line-clamp-2">
                         {pub.title}
                       </h3>
-                      
+
                       {/* Brief description snippet */}
                       <p className="text-xs text-gray-500 mt-2 line-clamp-2 leading-relaxed">
                         {pub.description}
@@ -303,7 +302,7 @@ export default function PublicationPage() {
                         <span>{pub.date || 'Aug 2026'}</span>
                       </div>
 
-                      <span className="font-bold text-[#E25238] group-hover:underline flex items-center gap-0.5">
+                      <span className="font-semibold text-[#E25238] group-hover:underline flex items-center gap-0.5">
                         <span>Read More</span>
                         <ChevronRight className="w-3 h-3" />
                       </span>
@@ -320,17 +319,17 @@ export default function PublicationPage() {
       {/* 4. INTERACTIVE PUBLICATION DETAIL MODAL */}
       {activeModalPub && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-10 bg-black/75 backdrop-blur-sm animate-fade-in">
-          
+
           {/* Modal Card Backdrop click */}
           <div className="absolute inset-0" onClick={closeModal}></div>
 
           {/* Modal Dialog Content */}
           <div className="relative z-10 w-full max-w-4xl max-h-[90vh] bg-white rounded-3xl shadow-2xl overflow-y-auto border border-gray-200 flex flex-col text-left animate-scale-up">
-            
+
             {/* Modal Header */}
             <div className="sticky top-0 bg-white/95 backdrop-blur-md border-b border-gray-100 px-6 py-4 flex items-center justify-between z-20">
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-orange-100 text-[#E25238] font-bold text-xs">
+                <span className="px-3 py-1 rounded-full bg-orange-100 text-[#E25238] font-semibold text-xs">
                   {activeModalPub.category || 'Publication'}
                 </span>
                 <span className="text-xs text-gray-400 font-medium">
@@ -361,14 +360,14 @@ export default function PublicationPage() {
 
             {/* Modal Body */}
             <div className="p-6 sm:p-8 space-y-6">
-              
+
               {/* Image Gallery / Slider */}
               {activeModalPub.images && activeModalPub.images.length > 0 && (
                 <div className="space-y-3">
                   {/* Main Active Large Image */}
                   <div className="relative w-full h-72 sm:h-96 bg-slate-950 rounded-2xl overflow-hidden border border-gray-200 shadow-inner flex items-center justify-center">
-                    <OptimizedImage 
-                      src={activeModalPub.images[activeImageIndex] || activeModalPub.images[0]} 
+                    <OptimizedImage
+                      src={activeModalPub.images[activeImageIndex] || activeModalPub.images[0]}
                       alt={`Publication view ${activeImageIndex + 1}`}
                       className="w-full h-full object-contain"
                     />
@@ -399,9 +398,8 @@ export default function PublicationPage() {
                         <button
                           key={idx}
                           onClick={() => setActiveImageIndex(idx)}
-                          className={`relative w-20 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition ${
-                            activeImageIndex === idx ? 'border-[#E25238] shadow-md scale-105' : 'border-transparent opacity-70 hover:opacity-100'
-                          }`}
+                          className={`relative w-20 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition ${activeImageIndex === idx ? 'border-[#E25238] shadow-md scale-105' : 'border-transparent opacity-70 hover:opacity-100'
+                            }`}
                         >
                           <OptimizedImage src={imgUrl} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
                         </button>
@@ -444,7 +442,7 @@ export default function PublicationPage() {
                     href={activeModalPub.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#E25238] hover:bg-[#c9452e] text-white font-bold text-sm shadow-md hover:shadow-lg transition active:scale-95"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#E25238] hover:bg-[#c9452e] text-white font-semibold text-sm shadow-md hover:shadow-lg transition active:scale-95"
                   >
                     <span>Read Full Paper / Source Article</span>
                     <ExternalLink className="w-4 h-4" />
@@ -455,7 +453,7 @@ export default function PublicationPage() {
 
                 <button
                   onClick={closeModal}
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition"
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition"
                 >
                   Close Reader
                 </button>

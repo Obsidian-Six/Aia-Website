@@ -8,7 +8,7 @@ export default function MembershipPartners({ partners = [] }) {
 
   return (
     <div className="rounded-lg border border-[#F2D5D1] bg-white p-4">
-      <h3 className="mb-3 text-xs font-bold text-[#E87565]">
+      <h3 className="mb-3 text-xs font-semibold text-[#E87565]">
         Contributing Partners
       </h3>
 
@@ -28,9 +28,9 @@ export default function MembershipPartners({ partners = [] }) {
           </div>
         ))}
       </div>
-        <button className="mt-2 group inline-flex items-center justify-center gap-2 rounded-md bg-[#E52B18] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#C92313] active:scale-95">
-          <Link href={"/membership/member-directory"}>Explore MemberDirectory</Link>
-        </button>
+      <button className="mt-2 group inline-flex items-center justify-center gap-2 rounded-md bg-[#E52B18] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#C92313] active:scale-95">
+        <Link href={"/membership/member-directory"}>Explore MemberDirectory</Link>
+      </button>
     </div>
   );
 }

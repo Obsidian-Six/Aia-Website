@@ -13,7 +13,7 @@ export default function GeneralInquiryForm({
       <div className="relative mx-auto max-w-[1200px]">
         <div className="mb-6 border-t border-dotted border-white/40" />
 
-       <div className="grid grid-cols-1 items-center gap-7 rounded-md border border-black bg-white p-5 shadow-xl sm:p-7 lg:grid-cols-[0.65fr_1.35fr] lg:gap-10 lg:p-10">
+        <div className="grid grid-cols-1 items-center gap-7 rounded-md border border-black bg-white p-5 shadow-xl sm:p-7 lg:grid-cols-[0.65fr_1.35fr] lg:gap-10 lg:p-10">
           <div className="flex items-center justify-center">
             <OptimizedImage
               src={logo}
@@ -25,7 +25,7 @@ export default function GeneralInquiryForm({
           </div>
 
           <div className="min-w-0">
-            <h2 className="mb-5 text-left text-xl font-bold text-[#263247]">
+            <h2 className="mb-5 text-left text-xl font-semibold text-[#263247]">
               General Inquiry
             </h2>
 

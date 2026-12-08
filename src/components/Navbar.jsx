@@ -39,7 +39,7 @@
 //           {/* Admin CMS Direct Shortcut */}
 //           <Link
 //             href="/admin"
-//             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-600/30 hover:bg-blue-600 border border-blue-400/40 text-blue-200 hover:text-white transition text-[11px] font-bold"
+//             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-600/30 hover:bg-blue-600 border border-blue-400/40 text-blue-200 hover:text-white transition text-[11px] font-semibold"
 //           >
 //             <ShieldCheck className="w-3.5 h-3.5" />
 //             <span>Admin CMS</span>
@@ -70,7 +70,7 @@
 //               target="_blank"
 //               rel="noreferrer"
 //               aria-label="LinkedIn"
-//               className="w-5 h-5 rounded-full border border-gray-400/40 flex items-center justify-center text-gray-300 hover:text-white hover:border-white transition-colors text-[10px] font-bold"
+//               className="w-5 h-5 rounded-full border border-gray-400/40 flex items-center justify-center text-gray-300 hover:text-white hover:border-white transition-colors text-[10px] font-semibold"
 //             >
 //               in
 //             </a>
@@ -257,7 +257,7 @@
 //         <div className="hidden sm:flex items-center gap-3">
 //           <a
 //             href="/#build-factory"
-//             className="px-5 py-2 rounded-lg bg-white text-[#E25238] font-bold text-xs tracking-wide shadow-md hover:bg-gray-50 transition-all hover:scale-105 active:scale-95"
+//             className="px-5 py-2 rounded-lg bg-white text-[#E25238] font-semibold text-xs tracking-wide shadow-md hover:bg-gray-50 transition-all hover:scale-105 active:scale-95"
 //           >
 //             Join Now
 //           </a>
@@ -342,12 +342,12 @@
 //           <Link
 //             href="/admin"
 //             onClick={closeMobile}
-//             className="block w-full text-left px-3 py-2 rounded-lg text-sm text-blue-300 hover:text-white font-bold"
+//             className="block w-full text-left px-3 py-2 rounded-lg text-sm text-blue-300 hover:text-white font-semibold"
 //           >
 //             Admin CMS Dashboard
 //           </Link>
 //           <div className="pt-3 border-t border-white/10 flex items-center gap-3">
-//             <a href="/#build-factory" onClick={closeMobile} className="flex-1 py-2.5 text-center text-xs font-bold text-[#E25238] bg-white rounded-lg shadow">
+//             <a href="/#build-factory" onClick={closeMobile} className="flex-1 py-2.5 text-center text-xs font-semibold text-[#E25238] bg-white rounded-lg shadow">
 //               Join Now
 //             </a>
 //           </div>
@@ -403,7 +403,7 @@ const navigation = [
   {
     label: "Industry Insights",
     to: "/industry-insight",
-     children: [
+    children: [
       { label: "All-entries", to: "/industry-insight/all-entries" },
       { label: "Articles", to: "/industry-insight/articles" },
       { label: "News", to: "/industry-insight/news" },
@@ -550,7 +550,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-6 w-6 items-center justify-center rounded-full border border-white/30 text-[10px] font-bold text-gray-300 transition hover:border-white hover:text-white"
+                className="flex h-6 w-6 items-center justify-center rounded-full border border-white/30 text-[10px] font-semibold text-gray-300 transition hover:border-white hover:text-white"
               >
                 in
               </a>
@@ -596,11 +596,10 @@ export default function Navbar() {
 
                   <Link
                     href={item.to}
-                    className={`relative flex items-center gap-1 whitespace-nowrap py-5 text-[13px] transition-colors duration-200 ${
-                      active
+                    className={`relative flex items-center gap-1 whitespace-nowrap py-5 text-[13px] transition-colors duration-200 ${active
                         ? "font-semibold text-[#F16B5E]"
                         : "hover:text-white"
-                    }`}
+                      }`}
                   >
                     {item.label}
 
@@ -628,11 +627,10 @@ export default function Navbar() {
                             <Link
                               key={child.label}
                               href={child.to}
-                              className={`rounded px-3 py-2.5 text-[11px] transition-all duration-200 ${
-                                childActive
+                              className={`rounded px-3 py-2.5 text-[11px] transition-all duration-200 ${childActive
                                   ? "bg-white text-[#E87565]"
                                   : "text-white hover:bg-white hover:text-[#E87565]"
-                              }`}
+                                }`}
                             >
                               {child.label}
                             </Link>
@@ -699,11 +697,10 @@ export default function Navbar() {
                     <Link
                       href={item.to}
                       onClick={closeMobile}
-                      className={`flex-1 py-3 text-sm transition-colors ${
-                        active
+                      className={`flex-1 py-3 text-sm transition-colors ${active
                           ? "font-semibold text-[#F16B5E]"
                           : "text-gray-300 hover:text-white"
-                      }`}
+                        }`}
                     >
                       {item.label}
                     </Link>
@@ -718,9 +715,8 @@ export default function Navbar() {
                       >
                         <ChevronDown
                           size={17}
-                          className={`transition-transform duration-300 ${
-                            expanded ? "rotate-180" : ""
-                          }`}
+                          className={`transition-transform duration-300 ${expanded ? "rotate-180" : ""
+                            }`}
                         />
                       </button>
                     )}
@@ -737,11 +733,10 @@ export default function Navbar() {
                           key={child.label}
                           href={child.to}
                           onClick={closeMobile}
-                          className={`rounded-md px-3 py-2.5 text-xs transition-colors ${
-                            isActive(child.to)
+                          className={`rounded-md px-3 py-2.5 text-xs transition-colors ${isActive(child.to)
                               ? "bg-white text-[#E87565]"
                               : "text-gray-400 hover:bg-white/10 hover:text-white"
-                          }`}
+                            }`}
                         >
                           {child.label}
                         </Link>
@@ -772,7 +767,7 @@ export default function Navbar() {
               <Link
                 href="/membership"
                 onClick={closeMobile}
-                className="rounded-md bg-white px-4 py-3 text-center text-xs font-bold text-[#E25238] transition hover:bg-gray-100"
+                className="rounded-md bg-white px-4 py-3 text-center text-xs font-semibold text-[#E25238] transition hover:bg-gray-100"
               >
                 Join Now
               </Link>

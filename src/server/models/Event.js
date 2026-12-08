@@ -45,12 +45,12 @@ const contentSectionSchema = new Schema({
 });
 
 const cardSchema = new Schema({
-  name: { type: String, required: true, trim: true },
+  name: { type: String, trim: true, default: "" },
   subtitle: { type: String, trim: true },
   description: { type: String, trim: true },
   imageAlt: { type: String, trim: true },
   url: { type: String, trim: true },
-  imageUrl: { type: String, required: true },
+  imageUrl: { type: String, default: "" },
   imagePublicId: String,
   pdfPublicId: { type: String, default: "" },
   pdfFileName: { type: String, trim: true, default: "" },
@@ -60,7 +60,7 @@ const eventSectionsSchema = new Schema({
   format: { type: String, enum: ["", "conference", "workshop"], default: "" },
   speakers: { type: [cardSchema], default: [] },
   gallery: [{
-    heading: { type: String, required: true, trim: true },
+    heading: { type: String, trim: true, default: "" },
     description: { type: String, trim: true },
     cards: { type: [cardSchema], default: [] },
   }],
@@ -93,7 +93,7 @@ const eventSchema = new Schema({
   title: { type: String, required: true, trim: true, maxlength: 70 },
   slug: { type: String, required: true, unique: true, trim: true },
   description: { type: String, default: "", trim: true, maxlength: 220 },
-  imageUrl: { type: String, required: true },
+  imageUrl: { type: String, default: "" },
   imagePublicId: { type: String, default: "" },
   eventLink: { type: String, default: "" },
   date: { type: String, default: "" },
@@ -171,6 +171,11 @@ const eventSchema = new Schema({
       message: "Event order must be a non-negative integer.",
     },
   },
+  status: {
+    type: String,
+    enum: ["draft", "published"],
+    default: "published",
+  },
   isActive: { type: Boolean, default: true },
 }, {
   timestamps: true,
@@ -178,5 +183,9 @@ const eventSchema = new Schema({
 });
 
 eventSchema.index({ isActive: 1, order: 1, createdAt: -1 });
+
+if (process.env.NODE_ENV !== "production" && mongoose.models.Event) {
+  mongoose.deleteModel("Event");
+}
 
 export const Event = mongoose.models.Event || mongoose.model("Event", eventSchema);

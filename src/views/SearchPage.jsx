@@ -194,11 +194,11 @@ export default function SearchPage() {
         <div className="pointer-events-none absolute -bottom-40 -left-20 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl" />
 
         <div className="relative mx-auto max-w-4xl text-center">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-[#F16B5E]">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#F16B5E]">
             AIA Website
           </p>
 
-          <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
             Search AIA
           </h1>
 
@@ -248,7 +248,7 @@ export default function SearchPage() {
               <Search size={27} />
             </div>
 
-            <h2 className="mt-5 text-xl font-bold text-[#172033]">
+            <h2 className="mt-5 text-xl font-semibold text-[#172033]">
               What are you looking for?
             </h2>
 
@@ -260,7 +260,7 @@ export default function SearchPage() {
           <>
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-xl font-bold text-[#172033]">
+                <h2 className="text-xl font-semibold text-[#172033]">
                   Search Results
                 </h2>
 
@@ -290,19 +290,18 @@ export default function SearchPage() {
                     category === "All"
                       ? results.length
                       : results.filter(
-                          (item) => item.type === category
-                        ).length;
+                        (item) => item.type === category
+                      ).length;
 
                   return (
                     <button
                       key={category}
                       type="button"
                       onClick={() => setActiveCategory(category)}
-                      className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${
-                        selected
+                      className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${selected
                           ? "border-[#E25238] bg-[#E25238] text-white"
                           : "border-gray-200 bg-white text-gray-600 hover:border-[#E25238] hover:text-[#E25238]"
-                      }`}
+                        }`}
                     >
                       {category} ({count})
                     </button>
@@ -338,7 +337,7 @@ export default function SearchPage() {
               <div className="rounded-xl border border-gray-200 bg-white px-5 py-14 text-center">
                 <Search className="mx-auto text-gray-300" size={36} />
 
-                <h3 className="mt-4 text-lg font-bold text-[#172033]">
+                <h3 className="mt-4 text-lg font-semibold text-[#172033]">
                   No results found
                 </h3>
 
@@ -382,7 +381,7 @@ export default function SearchPage() {
 
                           <div className="p-5">
                             <div className="mb-3 flex flex-wrap items-center gap-2">
-                              <span className="rounded-full bg-[#FFF0ED] px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-[#D94E38]">
+                              <span className="rounded-full bg-[#FFF0ED] px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#D94E38]">
                                 {item.type}
                               </span>
 
@@ -393,7 +392,7 @@ export default function SearchPage() {
                               )}
                             </div>
 
-                            <h3 className="line-clamp-2 text-base font-bold leading-6 text-[#172033] transition group-hover:text-[#E25238]">
+                            <h3 className="line-clamp-2 text-base font-semibold leading-6 text-[#172033] transition group-hover:text-[#E25238]">
                               {item.title}
                             </h3>
 
@@ -408,7 +407,7 @@ export default function SearchPage() {
                                 {formatDate(item.date)}
                               </span>
 
-                              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#E25238]">
+                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#E25238]">
                                 View Details
                                 <ArrowUpRight size={14} />
                               </span>

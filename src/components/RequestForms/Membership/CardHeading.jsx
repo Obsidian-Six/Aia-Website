@@ -40,7 +40,7 @@ export default function CardHeading({
 }) {
   return (
     <div className="mb-5">
-      <h2 className="text-lg font-bold leading-[1.3] text-[#263247] sm:text-[16px] lg:text-[18px]">
+      <h2 className="text-lg font-semibold leading-[1.3] text-[#263247] sm:text-[16px] lg:text-[18px]">
         {children}
       </h2>
 

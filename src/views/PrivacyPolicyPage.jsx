@@ -128,7 +128,7 @@ export default function PrivacyPolicyPage() {
             Legal & Data Protection
           </div>
 
-          <h1 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
             Privacy Policy
           </h1>
 
@@ -149,7 +149,7 @@ export default function PrivacyPolicyPage() {
         <div className="grid gap-8 lg:grid-cols-[270px_1fr] lg:items-start">
           {/* Sidebar Table of Contents */}
           <aside className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-24">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#263247]">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#263247]">
               On This Page
             </h2>
             <div
@@ -188,7 +188,7 @@ export default function PrivacyPolicyPage() {
                 id={section.id}
                 className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
               >
-                <h2 className="text-xl font-bold text-[#263247] sm:text-2xl">
+                <h2 className="text-xl font-semibold text-[#263247] sm:text-2xl">
                   {section.title}
                 </h2>
                 <div
@@ -228,7 +228,7 @@ export default function PrivacyPolicyPage() {
               id="contact-privacy"
               className="scroll-mt-24 rounded-2xl border border-[#20466C]/15 bg-[#20466C] p-6 text-white shadow-sm sm:p-8"
             >
-              <h2 className="text-xl font-bold sm:text-2xl">
+              <h2 className="text-xl font-semibold sm:text-2xl">
                 9. Questions or Privacy Requests
               </h2>
               <div

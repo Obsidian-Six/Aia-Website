@@ -235,8 +235,8 @@ export default function AddMember({ editingMember, onNavigate }) {
 
       setMessage(
         error.response?.data?.message ||
-          error.message ||
-          "Something went wrong."
+        error.message ||
+        "Something went wrong."
       );
     } finally {
       setLoading(false);
@@ -255,7 +255,7 @@ export default function AddMember({ editingMember, onNavigate }) {
   return (
     <div className="max-w-6xl mx-auto p-4 md:p-7 space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#202A3A]">
+        <h1 className="text-2xl font-semibold text-[#202A3A]">
           {editingMember ? "Edit Member" : "Add New Member"}
         </h1>
         <p className="text-sm text-gray-500 mt-1">
@@ -268,7 +268,7 @@ export default function AddMember({ editingMember, onNavigate }) {
         {/* SECTION 1: MEMBER CARD DETAILS */}
         <section className={sectionClass}>
           <div>
-            <h2 className="text-lg font-bold text-[#202A3A]">
+            <h2 className="text-lg font-semibold text-[#202A3A]">
               01. Member Card Details
             </h2>
             <p className="text-xs text-gray-500 mt-1">
@@ -385,7 +385,7 @@ export default function AddMember({ editingMember, onNavigate }) {
         {/* SECTION 2: MEMBER DETAILS */}
         <section className={sectionClass}>
           <div>
-            <h2 className="text-lg font-bold text-[#202A3A]">
+            <h2 className="text-lg font-semibold text-[#202A3A]">
               02. Member Details Page
             </h2>
             <p className="text-xs text-gray-500 mt-1">
@@ -407,7 +407,7 @@ export default function AddMember({ editingMember, onNavigate }) {
           {/* SERVICES */}
           <div className="space-y-4">
             <div className="flex justify-between items-center">
-              <h3 className="font-bold text-gray-800">Services</h3>
+              <h3 className="font-semibold text-gray-800">Services</h3>
               <button
                 type="button"
                 onClick={addService}
@@ -513,7 +513,7 @@ export default function AddMember({ editingMember, onNavigate }) {
         {/* SECTION 3: AIA FAMILY MEMBER */}
         <section className={sectionClass}>
           <div>
-            <h2 className="text-lg font-bold text-[#202A3A]">
+            <h2 className="text-lg font-semibold text-[#202A3A]">
               03. AIA Family Member
             </h2>
             <p className="text-xs text-gray-500 mt-1">
@@ -600,11 +600,10 @@ export default function AddMember({ editingMember, onNavigate }) {
         {/* MESSAGE */}
         {message && (
           <div
-            className={`p-4 rounded-lg text-sm ${
-              message.toLowerCase().includes("successfully")
+            className={`p-4 rounded-lg text-sm ${message.toLowerCase().includes("successfully")
                 ? "bg-green-50 text-green-700"
                 : "bg-red-50 text-red-700"
-            }`}
+              }`}
           >
             {message}
           </div>

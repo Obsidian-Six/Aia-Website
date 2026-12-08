@@ -76,9 +76,9 @@ export default function AddRoadmap({ onRoadmapAdded, onNavigate }) {
 
   return (
     <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 text-left space-y-6">
-      
+
       <div className="text-center pb-2">
-        <h2 className="text-2xl sm:text-3xl font-black text-[#1E293B] tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-semibold text-[#1E293B] tracking-tight">
           Add Roadmap & Vision Milestone
         </h2>
         <p className="text-xs sm:text-sm text-gray-500 mt-1">
@@ -88,11 +88,11 @@ export default function AddRoadmap({ onRoadmapAdded, onNavigate }) {
 
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
         <form onSubmit={handleSubmit} className="space-y-6">
-          
+
           {/* Milestone Category & Heading */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1.5">
+              <label className="block text-xs font-semibold text-gray-700 mb-1.5">
                 Category
               </label>
               <select
@@ -113,7 +113,7 @@ export default function AddRoadmap({ onRoadmapAdded, onNavigate }) {
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-gray-700 mb-1.5">
+              <label className="block text-xs font-semibold text-gray-700 mb-1.5">
                 Milestone Heading
               </label>
               <input
@@ -129,7 +129,7 @@ export default function AddRoadmap({ onRoadmapAdded, onNavigate }) {
 
           {/* Description */}
           <div>
-            <label className="block text-xs font-bold text-gray-700 mb-1.5">
+            <label className="block text-xs font-semibold text-gray-700 mb-1.5">
               Description / Actionable Strategy
             </label>
             <textarea
@@ -144,7 +144,7 @@ export default function AddRoadmap({ onRoadmapAdded, onNavigate }) {
 
           {/* Image Upload Box */}
           <div>
-            <label className="block text-xs font-bold text-gray-700 mb-1.5">
+            <label className="block text-xs font-semibold text-gray-700 mb-1.5">
               Milestone Photograph
             </label>
             <div
@@ -205,7 +205,7 @@ export default function AddRoadmap({ onRoadmapAdded, onNavigate }) {
             <button
               type="submit"
               disabled={loading}
-              className="px-8 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-sm shadow-md transition disabled:opacity-50 active:scale-95"
+              className="px-8 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm shadow-md transition disabled:opacity-50 active:scale-95"
             >
               {loading ? 'Saving...' : 'Submit Roadmap Milestone'}
             </button>

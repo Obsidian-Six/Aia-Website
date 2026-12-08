@@ -99,7 +99,7 @@ export default function PillarsSection({ brochureLink = "#" }) {
           </div>
 
           <h2
-            className="mt-4 text-2xl font-bold leading-tight tracking-tight sm:text-3xl lg:text-4xl"
+            className="mt-4 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl lg:text-4xl"
             style={{ color: INK }}
           >
             3 Pillars for an Effective Pan-India Footprint
@@ -130,11 +130,11 @@ export default function PillarsSection({ brochureLink = "#" }) {
               className="transition-transform duration-300 group-hover:translate-x-1"
             />
           </a> */}
-           <BrochureButton
-              href="/aims-objectives/campus+connect+brochure.pdf"
-              label="View Brochure"
-              fileName="AIA-Brochure.pdf"
-            />
+          <BrochureButton
+            href="/aims-objectives/campus+connect+brochure.pdf"
+            label="View Brochure"
+            fileName="AIA-Brochure.pdf"
+          />
         </div>
       </div>
     </section>

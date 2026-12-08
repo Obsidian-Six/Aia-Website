@@ -24,7 +24,7 @@ export default function DynamicContentSection({
         <div className="mx-auto max-w-[700px] text-center">
 
           {title && (
-            <h2 className="text-[25px] font-bold leading-tight tracking-[-0.035em] text-[#252D3B] sm:text-[30px] md:text-[34px] lg:text-[36px]">
+            <h2 className="text-[25px] font-semibold leading-tight tracking-[-0.035em] text-[#252D3B] sm:text-[30px] md:text-[34px] lg:text-[36px]">
               {title}
             </h2>
           )}

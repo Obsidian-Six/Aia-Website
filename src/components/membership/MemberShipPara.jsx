@@ -7,7 +7,7 @@ export default function MemberShipPara() {
     >
       <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 space-y-24 sm:space-y-32">
         <div className="relative">
-          <h1 className="flex justify-center text-4xl sm:text-5xl lg:text-[54px] font-black text-[#1F2937] tracking-tight mb-8 sm:mb-20">
+          <h1 className="flex justify-center text-4xl sm:text-5xl lg:text-[54px] font-semibold text-[#1F2937] tracking-tight mb-8 sm:mb-20">
             Memeber
           </h1>
 

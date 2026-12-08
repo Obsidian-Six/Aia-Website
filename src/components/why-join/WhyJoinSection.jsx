@@ -343,7 +343,7 @@
 //     >
 //       <div className="mx-auto max-w-6xl">
 //         <header className="mb-8 text-center sm:mb-10">
-//           <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-[#1F2937] tracking-tight">
+//           <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-[#1F2937] tracking-tight">
 //             {heading}
 //           </h2>
 
@@ -378,7 +378,7 @@
 //                         : "md:order-1 md:pr-2"
 //                     }`}
 //                   >
-//                     <h2 className="text-4xl sm:text-5xl lg:text-[34px] font-black text-[#1F2937] tracking-tight">
+//                     <h2 className="text-4xl sm:text-5xl lg:text-[34px] font-semibold text-[#1F2937] tracking-tight">
 //                       {item.title}
 //                     </h2>
 
@@ -391,7 +391,7 @@
 //                     {item.link && (
 //                       <a
 //                         href={item.link}
-//                         className="w-fit inline-flex items-center justify-center px-6 py-2 rounded-xl border border-[#E37263] bg-white text-[#E37263] hover:bg-[#E37263] hover:text-white font-bold text-xs shadow-xs hover:shadow transition-all duration-200 mt-5"
+//                         className="w-fit inline-flex items-center justify-center px-6 py-2 rounded-xl border border-[#E37263] bg-white text-[#E37263] hover:bg-[#E37263] hover:text-white font-semibold text-xs shadow-xs hover:shadow transition-all duration-200 mt-5"
 //                       >
 //                         {item.linkText || "Learn More"}
 //                       </a>
@@ -529,7 +529,7 @@ export default function WhyJoinSection({
         {(heading || subtitle) && (
           <header className="mb-10 text-center sm:mb-14">
             {heading && (
-              <h2 className="text-3xl font-black tracking-tight text-[#1F2937] sm:text-4xl lg:text-5xl font-semibold">
+              <h2 className="text-3xl font-semibold tracking-tight text-[#1F2937] sm:text-4xl lg:text-5xl font-semibold">
                 {heading}
               </h2>
             )}
@@ -558,11 +558,10 @@ export default function WhyJoinSection({
                 >
                   {/* Text */}
                   <div
-                    className={`flex flex-col justify-center ${
-                      imageFirst ? "md:order-2 md:pl-3" : "md:order-1 md:pr-4"
-                    }`}
+                    className={`flex flex-col justify-center ${imageFirst ? "md:order-2 md:pl-3" : "md:order-1 md:pr-4"
+                      }`}
                   >
-                    <h3 className="text-xl font-bold leading-tight tracking-tight text-[#1F2937] sm:text-2xl lg:text-[25px]">
+                    <h3 className="text-xl font-semibold leading-tight tracking-tight text-[#1F2937] sm:text-2xl lg:text-[25px]">
                       {item.title}
                     </h3>
 
@@ -584,9 +583,8 @@ export default function WhyJoinSection({
 
                   {/* Image */}
                   <div
-                    className={`relative w-full ${
-                      imageFirst ? "md:order-1" : "md:order-2"
-                    }`}
+                    className={`relative w-full ${imageFirst ? "md:order-1" : "md:order-2"
+                      }`}
                   >
                     <div
                       className="absolute inset-0 translate-x-[4px] translate-y-[4px] rounded-[3px]"

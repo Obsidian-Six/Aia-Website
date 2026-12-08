@@ -22,7 +22,7 @@
 //           </div>
 
 //           <div className="text-left md:text-right">
-//             <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug">
+//             <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-white leading-snug">
 //               Building the Future of Smart <br />
 //               Manufacturing Together.
 //             </h3>
@@ -34,7 +34,7 @@
 
 //           {/* Column 1: About AIA */}
 //           <div className="space-y-4">
-//             <h4 className="text-base font-bold text-white tracking-wide">
+//             <h4 className="text-base font-semibold text-white tracking-wide">
 //               About AIA
 //             </h4>
 //             <ul className="space-y-3 text-lg text-gray-200 font-normal">
@@ -46,7 +46,7 @@
 
 //           {/* Column 2: Membership */}
 //           <div className="space-y-4">
-//             <h4 className="text-base font-bold text-white tracking-wide">
+//             <h4 className="text-base font-semibold text-white tracking-wide">
 //               Membership
 //             </h4>
 //             <ul className="space-y-3 text-lg text-gray-200 font-normal">
@@ -58,7 +58,7 @@
 
 //           {/* Column 3: AIA Campus */}
 //           <div className="space-y-4">
-//             <h4 className="text-base font-bold text-white tracking-wide">
+//             <h4 className="text-base font-semibold text-white tracking-wide">
 //               AIA Campus
 //             </h4>
 //             <ul className="space-y-3 text-lg text-gray-200 font-normal">
@@ -70,7 +70,7 @@
 
 //           {/* Column 4: Events */}
 //           <div className="space-y-4">
-//             <h4 className="text-base font-bold text-white tracking-wide">
+//             <h4 className="text-base font-semibold text-white tracking-wide">
 //               Events
 //             </h4>
 //             <ul className="space-y-3 text-lg text-gray-200 font-normal">
@@ -82,7 +82,7 @@
 
 //           {/* Column 5: Publication */}
 //           <div className="space-y-4">
-//             <h4 className="text-base font-bold text-white tracking-wide">
+//             <h4 className="text-base font-semibold text-white tracking-wide">
 //               Publication
 //             </h4>
 //             <ul className="space-y-3 text-lg text-gray-200 font-normal">
@@ -131,7 +131,7 @@
 //               target="_blank"
 //               rel="noreferrer"
 //               aria-label="LinkedIn"
-//               className="w-9 h-9 rounded-full border border-white/60 hover:border-white flex items-center justify-center text-white hover:bg-white/10 transition-colors text-xs font-bold"
+//               className="w-9 h-9 rounded-full border border-white/60 hover:border-white flex items-center justify-center text-white hover:bg-white/10 transition-colors text-xs font-semibold"
 //             >
 //               in
 //             </a>
@@ -189,11 +189,11 @@ const footerLinks = [
   },
   {
     title: "Industry-Insights",
-     links: [
-    { label: "All Entries", href: "/industry-insight/all-entries" },
-    { label: "Articles", href: "/industry-insight/articles" },
-    { label: "News", href: "/industry-insight/news" },
-  ],
+    links: [
+      { label: "All Entries", href: "/industry-insight/all-entries" },
+      { label: "Articles", href: "/industry-insight/articles" },
+      { label: "News", href: "/industry-insight/news" },
+    ],
   },
   {
     title: "Contact Us",

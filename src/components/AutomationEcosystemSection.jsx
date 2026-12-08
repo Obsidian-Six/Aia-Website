@@ -31,7 +31,7 @@ export default function AutomationEcosystemSection({
 
         {/* Dynamic Heading */}
         {title && (
-          <h2 className="mb-16 text-4xl font-black tracking-tight text-[#1F2937] sm:mb-20 sm:text-5xl lg:text-[56px]">
+          <h2 className="mb-16 text-4xl font-semibold tracking-tight text-[#1F2937] sm:mb-20 sm:text-5xl lg:text-[56px]">
             {title}
           </h2>
         )}
@@ -42,11 +42,10 @@ export default function AutomationEcosystemSection({
           {items.map((item, index) => (
             <div
               key={item.id || index}
-              className={`overflow-hidden rounded-2xl shadow-sm transition-transform duration-300 hover:scale-105 hover:shadow-xl ${
-                staggered && index % 4 >= 1 && index % 4 <= 2
+              className={`overflow-hidden rounded-2xl shadow-sm transition-transform duration-300 hover:scale-105 hover:shadow-xl ${staggered && index % 4 >= 1 && index % 4 <= 2
                   ? ""
                   : ""
-              }`}
+                }`}
             >
               <OptimizedImage
                 src={item.image}

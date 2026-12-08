@@ -88,7 +88,7 @@
 
 //       <article className="mx-auto w-full max-w-[1100px] px-5 py-8 sm:px-8 sm:py-12 lg:px-12">
 //         <header className="mb-7 text-center">
-//           <h1 className="mx-auto max-w-[850px] text-base font-bold leading-[1.4] text-[#263247] sm:text-[32px]">
+//           <h1 className="mx-auto max-w-[850px] text-base font-semibold leading-[1.4] text-[#263247] sm:text-[32px]">
 //             {article.title}
 //           </h1>
 
@@ -494,8 +494,8 @@ export default function ArticleDetailsPage() {
 
       alert(
         error.response?.data?.message ||
-          error.message ||
-          "Unable to load more article content. Please try again."
+        error.message ||
+        "Unable to load more article content. Please try again."
       );
     } finally {
       setLoadingNextSegment(false);
@@ -541,8 +541,8 @@ export default function ArticleDetailsPage() {
 
       alert(
         error.response?.data?.message ||
-          error.message ||
-          "Registration failed. Please try again."
+        error.message ||
+        "Registration failed. Please try again."
       );
 
       return false;
@@ -586,7 +586,7 @@ export default function ArticleDetailsPage() {
 
   const nextArticle =
     currentIndex >= 0 &&
-    currentIndex < sortedArticles.length - 1
+      currentIndex < sortedArticles.length - 1
       ? sortedArticles[currentIndex + 1]
       : null;
 

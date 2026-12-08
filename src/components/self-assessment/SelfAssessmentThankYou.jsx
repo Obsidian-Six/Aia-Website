@@ -13,11 +13,11 @@ const SelfAssessmentThankYou = ({ onBackHome }) => {
           </div>
         </div>
 
-        <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-[#E25238]">
+        <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-[#E25238]">
           Manufacturers Self-Assessment
         </p>
 
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#172033] sm:text-4xl">
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#172033] sm:text-4xl">
           Thank You!
         </h1>
 
@@ -36,7 +36,7 @@ const SelfAssessmentThankYou = ({ onBackHome }) => {
           {/* <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center justify-center gap-3 rounded-lg bg-[#E25238] px-8 py-3.5 text-sm font-bold text-white transition hover:bg-[#C9442D] focus:outline-none focus:ring-4 focus:ring-[#E25238]/20"
+            className="inline-flex items-center justify-center gap-3 rounded-lg bg-[#E25238] px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-[#C9442D] focus:outline-none focus:ring-4 focus:ring-[#E25238]/20"
           >
             Back to Home
             <ArrowRight size={17} aria-hidden="true" />
@@ -44,7 +44,7 @@ const SelfAssessmentThankYou = ({ onBackHome }) => {
 
           <Link
             href="/membership/member-directory"
-            className="inline-flex items-center justify-center gap-3 rounded-lg border border-[#E25238] px-8 py-3.5 text-sm font-bold text-[#fff] transition bg-[#E25238] hover:bg-[#E25238]/10 hover:text-[#E25238] focus:outline-none focus:ring-4 focus:ring-[#E25238]/20"
+            className="inline-flex items-center justify-center gap-3 rounded-lg border border-[#E25238] px-8 py-3.5 text-sm font-semibold text-[#fff] transition bg-[#E25238] hover:bg-[#E25238]/10 hover:text-[#E25238] focus:outline-none focus:ring-4 focus:ring-[#E25238]/20"
           >
             Explore AIA Members
             <ArrowRight size={17} aria-hidden="true" />

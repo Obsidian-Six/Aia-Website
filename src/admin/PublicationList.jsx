@@ -40,7 +40,7 @@ export default function PublicationList({
 
       setError(
         err.response?.data?.message ||
-          `Unable to load ${label}.`
+        `Unable to load ${label}.`
       );
     } finally {
       setLoading(false);
@@ -69,7 +69,7 @@ export default function PublicationList({
     } catch (err) {
       alert(
         err.response?.data?.message ||
-          `Unable to delete ${label}.`
+        `Unable to delete ${label}.`
       );
     } finally {
       setBusyId("");
@@ -90,17 +90,17 @@ export default function PublicationList({
         prev.map((current) =>
           current._id === item._id
             ? {
-                ...current,
-                ...(updated || {}),
-                isActive: nextStatus,
-              }
+              ...current,
+              ...(updated || {}),
+              isActive: nextStatus,
+            }
             : current
         )
       );
     } catch (err) {
       alert(
         err.response?.data?.message ||
-          "Unable to update status."
+        "Unable to update status."
       );
     } finally {
       setBusyId("");
@@ -145,7 +145,7 @@ export default function PublicationList({
           <button
             type="button"
             onClick={() => onNavigate?.(addTab)}
-            className="flex items-center gap-2 rounded-lg bg-[#E25238] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#C9412B]"
+            className="flex items-center gap-2 rounded-lg bg-[#E25238] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#C9412B]"
           >
             <Plus size={16} />
             Add {label}
@@ -175,7 +175,7 @@ export default function PublicationList({
         /* Empty State */
         <div className="rounded-xl border border-dashed border-gray-300 bg-white px-5 py-16 text-center">
 
-          <h3 className="font-bold text-gray-800">
+          <h3 className="font-semibold text-gray-800">
             No {isArticle ? "articles" : "news"} added yet
           </h3>
 
@@ -186,7 +186,7 @@ export default function PublicationList({
           <button
             type="button"
             onClick={() => onNavigate?.(addTab)}
-            className="mt-5 rounded-lg bg-[#E25238] px-5 py-2.5 text-sm font-bold text-white"
+            className="mt-5 rounded-lg bg-[#E25238] px-5 py-2.5 text-sm font-semibold text-white"
           >
             Add {label}
           </button>
@@ -221,11 +221,10 @@ export default function PublicationList({
                 )}
 
                 <span
-                  className={`absolute right-3 top-3 rounded-full px-3 py-1 text-[10px] font-bold ${
-                    item.isActive
+                  className={`absolute right-3 top-3 rounded-full px-3 py-1 text-[10px] font-semibold ${item.isActive
                       ? "bg-green-100 text-green-700"
                       : "bg-gray-200 text-gray-600"
-                  }`}
+                    }`}
                 >
                   {item.isActive ? "Published" : "Hidden"}
                 </span>
@@ -237,11 +236,11 @@ export default function PublicationList({
 
                 <div>
 
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#E87565]">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#E87565]">
                     {item.category || label}
                   </p>
 
-                  <h3 className="mt-1 line-clamp-2 font-bold text-[#202B3D]">
+                  <h3 className="mt-1 line-clamp-2 font-semibold text-[#202B3D]">
                     {item.title}
                   </h3>
 
@@ -261,7 +260,7 @@ export default function PublicationList({
                   <button
                     type="button"
                     onClick={() => handleEdit(item)}
-                    className="flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2 text-xs font-bold text-gray-700 hover:bg-gray-50"
+                    className="flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50"
                   >
                     <Edit3 size={14} />
                     Edit
@@ -272,7 +271,7 @@ export default function PublicationList({
                     type="button"
                     disabled={busyId === item._id}
                     onClick={() => toggleStatus(item)}
-                    className="flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2 text-xs font-bold text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                    className="flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50"
                   >
                     {busyId === item._id ? (
                       <Loader2
@@ -293,7 +292,7 @@ export default function PublicationList({
                     type="button"
                     disabled={busyId === item._id}
                     onClick={() => handleDelete(item._id)}
-                    className="ml-auto flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 hover:bg-red-50 disabled:opacity-50"
+                    className="ml-auto flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-50"
                   >
                     <Trash2 size={14} />
                     Delete

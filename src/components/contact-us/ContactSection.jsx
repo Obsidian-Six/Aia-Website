@@ -62,7 +62,7 @@ export default function ContactSection({ onSubmit }) {
           {/* Contact Details */}
           <div className="lg:col-span-7">
             <div className="mb-7">
-              <h2 className="text-2xl font-bold tracking-tight text-[#202A3A] sm:text-3xl">
+              <h2 className="text-2xl font-semibold tracking-tight text-[#202A3A] sm:text-3xl">
                 We’d love to hear from you
               </h2>
 
@@ -82,7 +82,7 @@ export default function ContactSection({ onSubmit }) {
                       <Icon size={19} strokeWidth={2} />
                     </div>
 
-                    <h3 className="text-sm font-bold text-[#202A3A]">
+                    <h3 className="text-sm font-semibold text-[#202A3A]">
                       {item.title}
                     </h3>
 
@@ -115,7 +115,7 @@ export default function ContactSection({ onSubmit }) {
         {/* Contact Form Section */}
         <div className="mt-12 sm:mt-14 lg:mt-16">
           <div className="mb-7">
-            <h2 className="text-2xl font-bold tracking-tight text-[#202A3A] sm:text-3xl">
+            <h2 className="text-2xl font-semibold tracking-tight text-[#202A3A] sm:text-3xl">
               Contact Form
             </h2>
 

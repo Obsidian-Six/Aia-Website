@@ -86,7 +86,7 @@ export default function ManageFeaturedCompanyHighlights() {
 
   return (
     <section className="mx-auto max-w-6xl space-y-6 p-5 text-[#172033]">
-      <h1 className="text-2xl font-bold">Featured Highlights</h1>
+      <h1 className="text-2xl font-semibold">Sponsored Highlights</h1>
       {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
 
       <form onSubmit={submit} className="rounded-xl border bg-white p-5">

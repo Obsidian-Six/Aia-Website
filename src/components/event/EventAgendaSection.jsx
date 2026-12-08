@@ -67,7 +67,7 @@ export default function EventAgendaSection({
 
         {/* RIGHT CONTENT */}
         <div className="min-w-0 sm:pl-1 lg:pl-2">
-          <h2 className="mb-5 text-[16px] font-bold leading-[1.3] text-[#263247] sm:mb-4 sm:text-[24px] lg:text-[32px]">
+          <h2 className="mb-5 text-[16px] font-semibold leading-[1.3] text-[#263247] sm:mb-4 sm:text-[24px] lg:text-[32px]">
             {title}
           </h2>
 

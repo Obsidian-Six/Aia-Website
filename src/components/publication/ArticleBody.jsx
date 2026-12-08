@@ -7,7 +7,7 @@
 //       {sections.map((section, index) => (
 //         <section key={section.id || index}>
 //           {section.heading && (
-//             <h2 className="mb-2 text-[13px] font-bold leading-relaxed text-[#315778] sm:text-lg">
+//             <h2 className="mb-2 text-[13px] font-semibold leading-relaxed text-[#315778] sm:text-lg">
 //               {section.heading}
 //             </h2>
 //           )}
@@ -76,7 +76,7 @@
 //       {(introductionTitle || introductionParagraphs.length > 0) && (
 //         <section className="mb-8">
 //           {introductionTitle && (
-//             <h2 className="mb-3 text-base font-bold text-[#315778] sm:text-lg">
+//             <h2 className="mb-3 text-base font-semibold text-[#315778] sm:text-lg">
 //               {introductionTitle}
 //             </h2>
 //           )}
@@ -98,7 +98,7 @@
 //           return (
 //             <h3
 //               key={block._id || index}
-//               className="mb-3 mt-7 text-sm font-bold leading-relaxed text-[#315778] sm:text-base"
+//               className="mb-3 mt-7 text-sm font-semibold leading-relaxed text-[#315778] sm:text-base"
 //             >
 //               {block.text}
 //             </h3>
@@ -163,7 +163,7 @@
 //         closingBullets.length > 0) && (
 //         <section className="mt-8">
 //           {closingTitle && (
-//             <h3 className="mb-3 text-sm font-bold text-[#315778] sm:text-base">
+//             <h3 className="mb-3 text-sm font-semibold text-[#315778] sm:text-base">
 //               {closingTitle}
 //             </h3>
 //           )}
@@ -261,7 +261,7 @@ export default function ArticleBody({
       {(introductionTitle || introductionParagraphs.length > 0) && (
         <section className="mb-8">
           {introductionTitle && (
-            <h2 className="mb-3 text-base font-bold text-[#315778] sm:text-lg">
+            <h2 className="mb-3 text-base font-semibold text-[#315778] sm:text-lg">
               {introductionTitle}
             </h2>
           )}
@@ -286,7 +286,7 @@ export default function ArticleBody({
           return (
             <h3
               key={block._id || index}
-              className="mb-3 mt-7 text-sm font-bold leading-relaxed text-[#315778] sm:text-base"
+              className="mb-3 mt-7 text-sm font-semibold leading-relaxed text-[#315778] sm:text-base"
             >
               {block.text}
             </h3>
@@ -349,34 +349,34 @@ export default function ArticleBody({
       {(closingTitle ||
         closingParagraphs.length > 0 ||
         closingBullets.length > 0) && (
-        <section className="mt-8">
-          {closingTitle && (
-            <h3 className="mb-3 text-sm font-bold text-[#315778] sm:text-base">
-              {closingTitle}
-            </h3>
-          )}
+          <section className="mt-8">
+            {closingTitle && (
+              <h3 className="mb-3 text-sm font-semibold text-[#315778] sm:text-base">
+                {closingTitle}
+              </h3>
+            )}
 
-          {closingParagraphs.map((paragraph, index) => (
-            <p
-              key={index}
-              className="mb-3 text-[12px] leading-[1.8] text-[#414B59] sm:text-[13px] sm:leading-[1.85]"
-            >
-              {paragraph}
-              {showInClosing &&
-                index === closingParagraphs.length - 1 &&
-                renderReadMore()}
-            </p>
-          ))}
+            {closingParagraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className="mb-3 text-[12px] leading-[1.8] text-[#414B59] sm:text-[13px] sm:leading-[1.85]"
+              >
+                {paragraph}
+                {showInClosing &&
+                  index === closingParagraphs.length - 1 &&
+                  renderReadMore()}
+              </p>
+            ))}
 
-          {closingBullets.length > 0 && (
-            <ul className="mb-5 list-disc space-y-2 pl-5 text-[12px] leading-[1.8] text-[#414B59] sm:text-[13px]">
-              {closingBullets.map((item, index) => (
-                <li key={index}>{item}</li>
-              ))}
-            </ul>
-          )}
-        </section>
-      )}
+            {closingBullets.length > 0 && (
+              <ul className="mb-5 list-disc space-y-2 pl-5 text-[12px] leading-[1.8] text-[#414B59] sm:text-[13px]">
+                {closingBullets.map((item, index) => (
+                  <li key={index}>{item}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
 
       {/* Fallback: if the segment has no paragraphs */}
       {showReadMore &&

@@ -95,18 +95,18 @@ export default function EventsCatalogue() {
 
   return (
     <section id="events-catalogue" className="py-20 bg-white font-sans relative overflow-hidden text-left select-none">
-      
+
       {/* Background Micro-Grid Texture */}
-      <div 
+      <div
         className="absolute inset-0 opacity-40 pointer-events-none bg-repeat bg-[length:360px_360px]"
         style={{ backgroundImage: `url('/grid-bg.png')` }}
       ></div>
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        
+
         {/* Header with Title on Left and Category Filter Pills on Right matching Image 1 */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-16 max-w-6xl mx-auto">
-          <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-[#1F2937] tracking-tight">
+          <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-[#1F2937] tracking-tight">
             Events
           </h2>
 
@@ -116,11 +116,10 @@ export default function EventsCatalogue() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 sm:px-5 py-2 rounded-full text-xs font-bold tracking-wide transition-all active:scale-95 ${
-                  selectedCategory === cat
-                    ? 'bg-[#E25238] text-white shadow-md'
-                    : 'bg-white text-gray-700 border border-gray-200 hover:border-[#E25238] hover:text-[#E25238]'
-                }`}
+                className={`px-4 sm:px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all active:scale-95 ${selectedCategory === cat
+                  ? 'bg-[#E25238] text-white shadow-md'
+                  : 'bg-white text-gray-700 border border-gray-200 hover:border-[#E25238] hover:text-[#E25238]'
+                  }`}
               >
                 {cat}
               </button>
@@ -152,14 +151,14 @@ export default function EventsCatalogue() {
                     </div>
 
                     {/* Orange Date Box Badge matching Image 1 */}
-                    <div className="absolute top-3 right-3 bg-[#E25238] text-white rounded-xl px-2.5 py-1 text-center shadow-md font-black text-xs leading-tight border border-white/20">
-                      <div className="text-sm font-black leading-none">{day}</div>
+                    <div className="absolute top-3 right-3 bg-[#E25238] text-white rounded-xl px-2.5 py-1 text-center shadow-md font-semibold text-xs leading-tight border border-white/20">
+                      <div className="text-sm font-semibold leading-none">{day}</div>
                       <div className="text-[9px] uppercase tracking-wider opacity-90">{month}</div>
                     </div>
                   </div>
 
                   {/* Heading matching Image 1 */}
-                  <h3 className="text-base sm:text-lg font-black text-[#1F2937] tracking-tight group-hover:text-[#E25238] transition-colors line-clamp-1">
+                  <h3 className="text-base sm:text-lg font-semibold text-[#1F2937] tracking-tight group-hover:text-[#E25238] transition-colors line-clamp-1">
                     {item.title}
                   </h3>
 
@@ -173,10 +172,10 @@ export default function EventsCatalogue() {
                 <div className="pt-2">
                   <a
                     // href={item.eventLink || '#'}
-                   href={`/event/EventDetailsPage`}
+                    href={`/event/EventDetailsPage`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center px-6 py-2 rounded-xl border border-gray-300 bg-white text-[#1F2937] hover:border-[#E25238] hover:text-[#E25238] font-bold text-xs tracking-wide shadow-xs hover:shadow transition-all duration-200 active:scale-95"
+                    className="inline-flex items-center justify-center px-6 py-2 rounded-xl border border-gray-300 bg-white text-[#1F2937] hover:border-[#E25238] hover:text-[#E25238] font-semibold text-xs tracking-wide shadow-xs hover:shadow transition-all duration-200 active:scale-95"
                   >
                     View Event
                   </a>

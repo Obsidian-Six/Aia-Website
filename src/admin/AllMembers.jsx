@@ -247,7 +247,7 @@ export default function AllMembers({ onNavigate }) {
       <div className="mb-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
 
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#202A3A] sm:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#202A3A] sm:text-3xl">
             All Members
           </h1>
 
@@ -280,7 +280,7 @@ export default function AllMembers({ onNavigate }) {
                 Total Members
               </p>
 
-              <h2 className="mt-2 text-3xl font-bold text-[#202A3A]">
+              <h2 className="mt-2 text-3xl font-semibold text-[#202A3A]">
                 {totalMembers}
               </h2>
             </div>
@@ -300,7 +300,7 @@ export default function AllMembers({ onNavigate }) {
                 Active Members
               </p>
 
-              <h2 className="mt-2 text-3xl font-bold text-green-600">
+              <h2 className="mt-2 text-3xl font-semibold text-green-600">
                 {activeMembers}
               </h2>
             </div>
@@ -320,7 +320,7 @@ export default function AllMembers({ onNavigate }) {
                 Inactive Members
               </p>
 
-              <h2 className="mt-2 text-3xl font-bold text-orange-500">
+              <h2 className="mt-2 text-3xl font-semibold text-orange-500">
                 {inactiveMembers}
               </h2>
             </div>
@@ -380,11 +380,10 @@ export default function AllMembers({ onNavigate }) {
               key={item.value}
               type="button"
               onClick={() => setFilter(item.value)}
-              className={`rounded-lg border px-4 py-2.5 text-xs font-semibold transition ${
-                filter === item.value
+              className={`rounded-lg border px-4 py-2.5 text-xs font-semibold transition ${filter === item.value
                   ? "border-[#F27668] bg-[#F27668] text-white"
                   : "border-gray-200 bg-white text-gray-600 hover:border-[#F27668]"
-              }`}
+                }`}
             >
               {item.label}
             </button>
@@ -445,7 +444,7 @@ export default function AllMembers({ onNavigate }) {
         <div className="flex flex-col justify-between gap-2 border-b border-gray-100 px-5 py-4 sm:flex-row sm:items-center">
 
           <div>
-            <h3 className="font-bold text-[#202A3A]">
+            <h3 className="font-semibold text-[#202A3A]">
               Member Directory
             </h3>
 
@@ -486,7 +485,7 @@ export default function AllMembers({ onNavigate }) {
               />
             </div>
 
-            <h3 className="text-base font-bold text-[#202A3A]">
+            <h3 className="text-base font-semibold text-[#202A3A]">
               {search || filter !== "all"
                 ? "No Matching Members"
                 : "No Members Found"}
@@ -591,7 +590,7 @@ export default function AllMembers({ onNavigate }) {
 
                           <div className="min-w-0">
 
-                            <p className="max-w-[220px] truncate text-sm font-bold text-[#202A3A]">
+                            <p className="max-w-[220px] truncate text-sm font-semibold text-[#202A3A]">
                               {member.name || "Unnamed Company"}
                             </p>
 
@@ -629,26 +628,24 @@ export default function AllMembers({ onNavigate }) {
                           type="button"
                           disabled={updatingId === member._id}
                           onClick={() => handleStatusChange(member)}
-                          className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold transition disabled:cursor-wait disabled:opacity-50 ${
-                            member.isActive
+                          className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold transition disabled:cursor-wait disabled:opacity-50 ${member.isActive
                               ? "bg-green-50 text-green-700 hover:bg-green-100"
                               : "bg-red-50 text-red-600 hover:bg-red-100"
-                          }`}
+                            }`}
                         >
 
                           <span
-                            className={`h-2 w-2 rounded-full ${
-                              member.isActive
+                            className={`h-2 w-2 rounded-full ${member.isActive
                                 ? "bg-green-500"
                                 : "bg-red-500"
-                            }`}
+                              }`}
                           />
 
                           {updatingId === member._id
                             ? "Updating..."
                             : member.isActive
-                            ? "Active"
-                            : "Inactive"}
+                              ? "Active"
+                              : "Inactive"}
 
                         </button>
 

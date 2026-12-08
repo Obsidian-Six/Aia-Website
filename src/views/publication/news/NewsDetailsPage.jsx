@@ -72,7 +72,7 @@
 //             </p>
 //           )}
 
-//           <h1 className="mx-auto max-w-4xl text-2xl font-bold leading-tight text-[#263247] sm:text-4xl">
+//           <h1 className="mx-auto max-w-4xl text-2xl font-semibold leading-tight text-[#263247] sm:text-4xl">
 //             {news.title}
 //           </h1>
 
@@ -211,7 +211,7 @@ export default function NewsDetailsPage() {
 
   const nextNews =
     currentIndex >= 0 &&
-    currentIndex < sortedNews.length - 1
+      currentIndex < sortedNews.length - 1
       ? sortedNews[currentIndex + 1]
       : null;
 
@@ -220,7 +220,7 @@ export default function NewsDetailsPage() {
       publication={news}
       previousArticle={previousNews}
       nextArticle={nextNews}
-     backLink="/industry-insight/news"
+      backLink="/industry-insight/news"
       backLabel="Back to all news"
       basePath="/industry-insight/news"
     />

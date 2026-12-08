@@ -386,7 +386,7 @@
 //             Website Management
 //           </div>
 
-//           <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+//           <h1 className="text-2xl font-semibold text-slate-900 sm:text-3xl">
 //             Page Hero CMS
 //           </h1>
 
@@ -485,7 +485,7 @@
 //           {/* Form */}
 //           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
 
-//             <h2 className="mb-6 text-lg font-bold text-slate-900">
+//             <h2 className="mb-6 text-lg font-semibold text-slate-900">
 //               Edit {selectedPage.name} Hero
 //             </h2>
 
@@ -623,7 +623,7 @@
 //                   Overlay Opacity
 //                 </label>
 
-//                 <span className="rounded-lg bg-blue-50 px-3 py-1 text-sm font-bold text-blue-700">
+//                 <span className="rounded-lg bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700">
 //                   {hero.overlayOpacity}%
 //                 </span>
 //               </div>
@@ -678,7 +678,7 @@
 //                   deleting ||
 //                   removingImage
 //                 }
-//                 className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+//                 className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
 //               >
 //                 {saving ? (
 //                   <Loader2
@@ -705,7 +705,7 @@
 //                   removingImage ||
 //                   (!hero.bannerImage && !hero.heading)
 //                 }
-//                 className="flex items-center justify-center gap-2 rounded-xl border border-red-200 px-5 py-3.5 text-sm font-bold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+//                 className="flex items-center justify-center gap-2 rounded-xl border border-red-200 px-5 py-3.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
 //               >
 //                 {deleting ? (
 //                   <Loader2
@@ -731,7 +731,7 @@
 //             <div className="mb-5 flex items-center gap-2">
 //               <Eye size={18} className="text-blue-600" />
 
-//               <h2 className="text-lg font-bold text-slate-900">
+//               <h2 className="text-lg font-semibold text-slate-900">
 //                 Hero Preview
 //               </h2>
 //             </div>
@@ -1229,7 +1229,7 @@ export default function ManagePageHero() {
             Website Management
           </div>
 
-          <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+          <h1 className="text-2xl font-semibold text-slate-900 sm:text-3xl">
             Page Hero CMS
           </h1>
 
@@ -1268,11 +1268,10 @@ export default function ManagePageHero() {
                 setImageFile(null);
                 setSelectedPage(page);
               }}
-              className={`rounded-xl border px-4 py-3 text-left text-sm font-semibold transition ${
-                selectedPage.key === page.key
+              className={`rounded-xl border px-4 py-3 text-left text-sm font-semibold transition ${selectedPage.key === page.key
                   ? "border-blue-600 bg-blue-50 text-blue-700"
                   : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:bg-slate-50"
-              }`}
+                }`}
             >
               <div className="mb-2 flex items-center gap-2">
                 <ImageIcon size={17} />
@@ -1291,11 +1290,10 @@ export default function ManagePageHero() {
       {/* Status Message */}
       {message && (
         <div
-          className={`mb-6 flex items-center gap-3 rounded-xl border p-4 text-sm ${
-            message.type === "success"
+          className={`mb-6 flex items-center gap-3 rounded-xl border p-4 text-sm ${message.type === "success"
               ? "border-green-200 bg-green-50 text-green-700"
               : "border-red-200 bg-red-50 text-red-700"
-          }`}
+            }`}
         >
           {message.type === "success" ? (
             <CheckCircle2 size={19} />
@@ -1328,7 +1326,7 @@ export default function ManagePageHero() {
           {/* Form */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
 
-            <h2 className="mb-6 text-lg font-bold text-slate-900">
+            <h2 className="mb-6 text-lg font-semibold text-slate-900">
               Edit {selectedPage.name} Hero
             </h2>
 
@@ -1466,7 +1464,7 @@ export default function ManagePageHero() {
                   Overlay Opacity
                 </label>
 
-                <span className="rounded-lg bg-blue-50 px-3 py-1 text-sm font-bold text-blue-700">
+                <span className="rounded-lg bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700">
                   {hero.overlayOpacity}%
                 </span>
               </div>
@@ -1521,7 +1519,7 @@ export default function ManagePageHero() {
                   deleting ||
                   removingImage
                 }
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {saving ? (
                   <Loader2
@@ -1548,7 +1546,7 @@ export default function ManagePageHero() {
                   removingImage ||
                   (!hero.bannerImage && !hero.heading)
                 }
-                className="flex items-center justify-center gap-2 rounded-xl border border-red-200 px-5 py-3.5 text-sm font-bold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex items-center justify-center gap-2 rounded-xl border border-red-200 px-5 py-3.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {deleting ? (
                   <Loader2
@@ -1574,7 +1572,7 @@ export default function ManagePageHero() {
             <div className="mb-5 flex items-center gap-2">
               <Eye size={18} className="text-blue-600" />
 
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-semibold text-slate-900">
                 Hero Preview
               </h2>
             </div>

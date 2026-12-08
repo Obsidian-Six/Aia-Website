@@ -38,17 +38,17 @@ export default function CampusOurEvents() {
 
   return (
     <section id="our-events" className="py-24 bg-white font-sans relative overflow-hidden text-center select-none">
-      
+
       {/* Micro-Grid Background Texture */}
-      <div 
+      <div
         className="absolute inset-0 opacity-40 pointer-events-none bg-repeat bg-[length:360px_360px]"
         style={{ backgroundImage: `url('/grid-bg.png')` }}
       ></div>
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        
+
         {/* Section Heading matching Image 1 */}
-        <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-[#1F2937] tracking-tight mb-16 sm:mb-20">
+        <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-[#1F2937] tracking-tight mb-16 sm:mb-20">
           Our Events
         </h2>
 
@@ -69,7 +69,7 @@ export default function CampusOurEvents() {
               </div>
 
               {/* Title matching Image 1 */}
-              <h3 className="text-xl sm:text-2xl font-black text-[#1F2937] tracking-tight group-hover:text-[#E25238] transition-colors line-clamp-1">
+              <h3 className="text-xl sm:text-2xl font-semibold text-[#1F2937] tracking-tight group-hover:text-[#E25238] transition-colors line-clamp-1">
                 {event.title}
               </h3>
             </div>

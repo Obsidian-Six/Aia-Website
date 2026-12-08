@@ -92,10 +92,10 @@ export default function AddCampusEvent({ onEventAdded, onNavigate }) {
 
   return (
     <div className="w-full text-left space-y-6">
-      
+
       {/* Header */}
       <div className="text-center pb-2">
-        <h2 className="text-2xl sm:text-3xl font-black text-[#1E293B] tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-semibold text-[#1E293B] tracking-tight">
           Add Campus Event
         </h2>
         <p className="text-xs sm:text-sm text-gray-500 mt-1">
@@ -105,7 +105,7 @@ export default function AddCampusEvent({ onEventAdded, onNavigate }) {
 
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
         <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* Left Column: Image Upload with exact card aspect guidance */}
           <div className="lg:col-span-5 space-y-4">
             <div className="bg-[#F4F8FF] px-4 py-3 rounded-xl border border-gray-100 flex items-center gap-2.5">
@@ -113,7 +113,7 @@ export default function AddCampusEvent({ onEventAdded, onNavigate }) {
                 <ImageIcon className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-xs sm:text-sm font-bold text-[#1E293B]">
+                <h3 className="text-xs sm:text-sm font-semibold text-[#1E293B]">
                   Event Card Photo
                 </h3>
                 <p className="text-[10px] text-gray-400">Square or portrait 4:5 aspect ratio</p>
@@ -167,14 +167,14 @@ export default function AddCampusEvent({ onEventAdded, onNavigate }) {
 
           {/* Right Column: Title, Link & Strict Parameters */}
           <div className="lg:col-span-7 space-y-4">
-            
+
             {/* Title with Strict Limit */}
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="block text-xs font-bold text-gray-800">
+                <label className="block text-xs font-semibold text-gray-800">
                   Event Title (Strict max {MAX_TITLE_LEN} chars)
                 </label>
-                <span className={`text-[11px] font-bold ${title.length > MAX_TITLE_LEN ? 'text-red-500' : 'text-gray-400'}`}>
+                <span className={`text-[11px] font-semibold ${title.length > MAX_TITLE_LEN ? 'text-red-500' : 'text-gray-400'}`}>
                   {title.length}/{MAX_TITLE_LEN}
                 </span>
               </div>
@@ -191,7 +191,7 @@ export default function AddCampusEvent({ onEventAdded, onNavigate }) {
 
             {/* Optional URL */}
             <div>
-              <label className="block text-xs font-bold text-gray-800 mb-1.5 flex items-center gap-1.5">
+              <label className="block text-xs font-semibold text-gray-800 mb-1.5 flex items-center gap-1.5">
                 <LinkIcon className="w-3.5 h-3.5 text-blue-600" />
                 <span>Redirect Link / URL (Optional)</span>
               </label>
@@ -224,7 +224,7 @@ export default function AddCampusEvent({ onEventAdded, onNavigate }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-sm shadow-md transition disabled:opacity-50 active:scale-95"
+                className="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm shadow-md transition disabled:opacity-50 active:scale-95"
               >
                 {loading ? (
                   <span className="flex items-center gap-2">

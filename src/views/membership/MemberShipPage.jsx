@@ -35,7 +35,7 @@ export default function MemberShipPage() {
         fallbackHeading="Membership"
         scrollTarget="#membership-content"
       />
-      
+
 
       {/* 2. Dynamic 3-Card Membership Overview */}
       {/* <MemberShipPara /> */}
@@ -51,18 +51,18 @@ export default function MemberShipPage() {
       <MemberDirectory />
       <QuickNavigationCards />
 
-        <div className="flex flex-col relative w-full justify-center items-center py-10 md:py-8">
-              <h1 className="capitalize font-bold text-xl md:text-2xl">
-                Join Our Membership 
-              </h1>
+      <div className="flex flex-col relative w-full justify-center items-center py-10 md:py-8">
+        <h1 className="capitalize font-semibold text-xl md:text-2xl">
+          Join Our Membership
+        </h1>
 
-              <Link
-                href="/request-form/membership"
-                className="mt-3 w-fit rounded-lg bg-gradient-to-r from-[#D92716] via-[#E83D2B] to-[#F17C6D] py-3 px-4 text-sm font-semibold text-white transition hover:brightness-95"
-              >
-                Explore Membership
-              </Link>
-            </div>
+        <Link
+          href="/request-form/membership"
+          className="mt-3 w-fit rounded-lg bg-gradient-to-r from-[#D92716] via-[#E83D2B] to-[#F17C6D] py-3 px-4 text-sm font-semibold text-white transition hover:brightness-95"
+        >
+          Explore Membership
+        </Link>
+      </div>
 
       <FAQSections />
 

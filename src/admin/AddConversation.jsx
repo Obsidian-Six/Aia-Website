@@ -29,7 +29,7 @@
 //   "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-[#E25238] focus:ring-2 focus:ring-[#E25238]/10";
 
 // const labelClass =
-//   "mb-2 block text-xs font-bold uppercase tracking-wide text-slate-600";
+//   "mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-600";
 
 // const getAudioUrl = (audioUrl) => {
 //   if (!audioUrl) return "";
@@ -260,7 +260,7 @@
 //             Back to Conversations
 //           </button>
 
-//           <h2 className="text-2xl font-black text-slate-900">
+//           <h2 className="text-2xl font-semibold text-slate-900">
 //             {isEditing ? "Edit Conversation" : "Add Conversation"}
 //           </h2>
 
@@ -269,7 +269,7 @@
 //           </p>
 //         </div>
 
-//         <span className="rounded-full bg-orange-50 px-4 py-2 text-xs font-bold text-[#E25238]">
+//         <span className="rounded-full bg-orange-50 px-4 py-2 text-xs font-semibold text-[#E25238]">
 //           AIA Conversations
 //         </span>
 //       </div>
@@ -282,7 +282,7 @@
 //             </div>
 
 //             <div>
-//               <h3 className="font-bold text-slate-900">
+//               <h3 className="font-semibold text-slate-900">
 //                 Episode Information
 //               </h3>
 //               <p className="text-xs text-slate-500">
@@ -373,7 +373,7 @@
 //         </section>
 
 //         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-//           <h3 className="mb-2 font-bold text-slate-900">Audio File</h3>
+//           <h3 className="mb-2 font-semibold text-slate-900">Audio File</h3>
 
 //           <p className="mb-5 text-xs text-slate-500">
 //             Upload MP3, WAV, M4A, AAC, OGG or WEBM. Maximum 100 MB.
@@ -382,7 +382,7 @@
 //           <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-9 text-center transition hover:border-[#E25238] hover:bg-orange-50/30">
 //             <Upload className="mb-3 text-[#E25238]" size={28} />
 
-//             <span className="text-sm font-bold text-slate-800">
+//             <span className="text-sm font-semibold text-slate-800">
 //               {audio ? audio.name : "Click to upload audio"}
 //             </span>
 
@@ -402,7 +402,7 @@
 
 //           {audioPreview && (
 //             <div className="mt-5 rounded-xl border border-slate-200 p-4">
-//               <div className="mb-3 flex items-center gap-2 text-xs font-bold text-slate-700">
+//               <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-slate-700">
 //                 <FileAudio size={16} className="text-[#E25238]" />
 //                 Audio Preview
 
@@ -436,7 +436,7 @@
 //         </section>
 
 //         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-//           <h3 className="mb-5 font-bold text-slate-900">
+//           <h3 className="mb-5 font-semibold text-slate-900">
 //             Editorial Content
 //           </h3>
 
@@ -501,7 +501,7 @@
 //         </section>
 
 //         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-//           <h3 className="mb-5 font-bold text-slate-900">
+//           <h3 className="mb-5 font-semibold text-slate-900">
 //             Publishing & Ordering
 //           </h3>
 
@@ -560,7 +560,7 @@
 //           <button
 //             type="button"
 //             onClick={() => onNavigate?.("all-conversations")}
-//             className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-600 hover:bg-slate-50"
+//             className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"
 //           >
 //             <X size={16} />
 //             Cancel
@@ -569,7 +569,7 @@
 //           <button
 //             type="submit"
 //             disabled={saving}
-//             className="inline-flex items-center gap-2 rounded-xl bg-[#E25238] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#c9442d] disabled:cursor-not-allowed disabled:opacity-60"
+//             className="inline-flex items-center gap-2 rounded-xl bg-[#E25238] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#c9442d] disabled:cursor-not-allowed disabled:opacity-60"
 //           >
 //             <Save size={16} />
 //             {saving
@@ -617,7 +617,7 @@ const inputClass =
   "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-[#E25238] focus:ring-2 focus:ring-[#E25238]/10";
 
 const labelClass =
-  "mb-2 block text-xs font-bold uppercase tracking-wide text-slate-600";
+  "mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-600";
 
 const getAudioUrl = (value) => {
   if (typeof value !== "string" || !value.trim()) return "";
@@ -681,8 +681,8 @@ export default function AddConversation({
       memberInsights: conversationToEdit.memberInsights || "",
       publishedAt: conversationToEdit.publishedAt
         ? new Date(conversationToEdit.publishedAt)
-            .toISOString()
-            .slice(0, 10)
+          .toISOString()
+          .slice(0, 10)
         : new Date().toISOString().slice(0, 10),
       status: conversationToEdit.status || "published",
       order: conversationToEdit.order ?? 0,
@@ -841,9 +841,9 @@ export default function AddConversation({
 
       setSuccess(
         result.message ||
-          (form.status === "published"
-            ? "Conversation published successfully."
-            : "Conversation saved successfully.")
+        (form.status === "published"
+          ? "Conversation published successfully."
+          : "Conversation saved successfully.")
       );
 
       if (onConversationSaved) {
@@ -875,7 +875,7 @@ export default function AddConversation({
             Back to Conversations
           </button>
 
-          <h2 className="text-2xl font-black text-slate-900">
+          <h2 className="text-2xl font-semibold text-slate-900">
             {isEditing ? "Edit Conversation" : "Add Conversation"}
           </h2>
 
@@ -884,7 +884,7 @@ export default function AddConversation({
           </p>
         </div>
 
-        <span className="rounded-full bg-orange-50 px-4 py-2 text-xs font-bold text-[#E25238]">
+        <span className="rounded-full bg-orange-50 px-4 py-2 text-xs font-semibold text-[#E25238]">
           AIA Conversations
         </span>
       </div>
@@ -897,7 +897,7 @@ export default function AddConversation({
             </div>
 
             <div>
-              <h3 className="font-bold text-slate-900">
+              <h3 className="font-semibold text-slate-900">
                 Episode Information
               </h3>
               <p className="text-xs text-slate-500">
@@ -988,7 +988,7 @@ export default function AddConversation({
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-          <h3 className="mb-2 font-bold text-slate-900">Audio File</h3>
+          <h3 className="mb-2 font-semibold text-slate-900">Audio File</h3>
 
           <p className="mb-5 text-xs text-slate-500">
             Upload MP3, WAV, M4A, AAC, OGG or WEBM. Maximum 100 MB.
@@ -997,7 +997,7 @@ export default function AddConversation({
           <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-9 text-center transition hover:border-[#E25238] hover:bg-orange-50/30">
             <Upload className="mb-3 text-[#E25238]" size={28} />
 
-            <span className="text-sm font-bold text-slate-800">
+            <span className="text-sm font-semibold text-slate-800">
               {audio ? audio.name : "Click to upload audio"}
             </span>
 
@@ -1017,7 +1017,7 @@ export default function AddConversation({
 
           {audioPreview && (
             <div className="mt-5 rounded-xl border border-slate-200 p-4">
-              <div className="mb-3 flex items-center gap-2 text-xs font-bold text-slate-700">
+              <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-slate-700">
                 <FileAudio size={16} className="text-[#E25238]" />
                 Audio Preview
 
@@ -1051,7 +1051,7 @@ export default function AddConversation({
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-          <h3 className="mb-5 font-bold text-slate-900">
+          <h3 className="mb-5 font-semibold text-slate-900">
             Editorial Content
           </h3>
 
@@ -1116,7 +1116,7 @@ export default function AddConversation({
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-          <h3 className="mb-5 font-bold text-slate-900">
+          <h3 className="mb-5 font-semibold text-slate-900">
             Publishing & Ordering
           </h3>
 
@@ -1175,7 +1175,7 @@ export default function AddConversation({
           <button
             type="button"
             onClick={() => onNavigate?.("all-conversations")}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-600 hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"
           >
             <X size={16} />
             Cancel
@@ -1184,7 +1184,7 @@ export default function AddConversation({
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#E25238] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#c9442d] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#E25238] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#c9442d] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Save size={16} />
             {saving

@@ -17,7 +17,7 @@ const SelfAssessmentStepOne = ({
   return (
     <div>
       <div className="mb-9">
-        <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#E25238]">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#E25238]">
           Manufacturers Self-Assessment
         </p>
 
@@ -31,7 +31,7 @@ const SelfAssessmentStepOne = ({
           Step 1 of 3
         </p>
 
-        <h1 className="text-3xl font-bold tracking-tight text-[#172033] sm:text-4xl">
+        <h1 className="text-3xl font-semibold tracking-tight text-[#172033] sm:text-4xl">
           Participant Information
         </h1>
 
@@ -47,7 +47,7 @@ const SelfAssessmentStepOne = ({
             <UserRound size={21} />
           </div>
           <div>
-            <h2 className="font-bold text-[#172033]">
+            <h2 className="font-semibold text-[#172033]">
               Your Information
             </h2>
             <p className="mt-1 text-xs text-gray-500">
@@ -79,9 +79,8 @@ const SelfAssessmentStepOne = ({
             <select
               value={participant.function}
               onChange={(e) => onChange("function", e.target.value)}
-              className={`${inputClass} ${
-                participant.function ? "" : "text-gray-400"
-              }`}
+              className={`${inputClass} ${participant.function ? "" : "text-gray-400"
+                }`}
               required
             >
               <option value="" disabled>
@@ -198,7 +197,7 @@ const SelfAssessmentStepOne = ({
           <button
             type="button"
             onClick={onContinue}
-            className="inline-flex items-center justify-center gap-3 rounded-lg bg-[#E25238] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#C9442D] focus:outline-none focus:ring-4 focus:ring-[#E25238]/20"
+            className="inline-flex items-center justify-center gap-3 rounded-lg bg-[#E25238] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#C9442D] focus:outline-none focus:ring-4 focus:ring-[#E25238]/20"
           >
             Continue to Assessment
             <ArrowRight size={17} />

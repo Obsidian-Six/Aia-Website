@@ -6,7 +6,7 @@ export default function MembershipFeeTable({ rows = [] }) {
 
   return (
     <div className="w-full rounded-lg bg-white p-3 shadow-[0_5px_25px_rgba(0,0,0,0.05)] sm:p-4">
-      <h3 className="mb-3 text-sm font-bold text-[#263247]">
+      <h3 className="mb-3 text-sm font-semibold text-[#263247]">
         Membership Fee Structure
       </h3>
 
@@ -39,7 +39,7 @@ export default function MembershipFeeTable({ rows = [] }) {
                 <td className="border border-[#F2DEDA] p-2">
                   {index + 1}
                 </td>
-{/* 
+                {/* 
                 <td className="border border-[#F2DEDA] p-2 font-semibold">
                   {row.membership}
                 </td> */}

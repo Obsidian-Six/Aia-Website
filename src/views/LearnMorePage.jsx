@@ -47,7 +47,7 @@ export default function LearnMorePage() {
         ]}
       />
 
-      
+
 
       {/* What We Do + Our Objectives */}
       <AboutObjectivesSection />
@@ -66,21 +66,21 @@ export default function LearnMorePage() {
         ]}
       /> */}
 
-            {/* <CurrentExecutiveCouncil /> */}
+      {/* <CurrentExecutiveCouncil /> */}
 
-                  {/* <PastPresidents /> */}
+      {/* <PastPresidents /> */}
 
-                   <MembersCarousel
-                          title="Our Members"
-                          members={membersData}
-                          slidesPerView={5}
-                          autoplay
-                          autoplayDelay={3500}
-                          pauseOnHover
-                          indicatorCount={3}
-                        />
+      <MembersCarousel
+        title="Our Members"
+        members={membersData}
+        slidesPerView={5}
+        autoplay
+        autoplayDelay={3500}
+        pauseOnHover
+        indicatorCount={3}
+      />
 
-                        {/* MESSAGE FROM PRESIDENT */}
+      {/* MESSAGE FROM PRESIDENT */}
       <SplitFeatureCard
         eyebrow=""
         title="Message from President"
@@ -106,7 +106,7 @@ export default function LearnMorePage() {
       {/* <section className="bg-[#244665] px-5 py-12 sm:px-8 lg:px-12">
         <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 rounded-lg border border-white/15 bg-white/5 p-6 sm:p-10 md:flex-row md:items-center">
           <div>
-            <h2 className="text-2xl font-bold text-white sm:text-3xl">
+            <h2 className="text-2xl font-semibold text-white sm:text-3xl">
               Connect with AIA
             </h2>
 

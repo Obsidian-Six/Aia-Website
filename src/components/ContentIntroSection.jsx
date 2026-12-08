@@ -44,7 +44,7 @@ export default function ContentIntroSection({
               className="
                 mb-8
                 text-4xl
-                font-black
+                font-semibold
                 leading-[1.05]
                 tracking-[-0.035em]
                 text-[#1F2937]

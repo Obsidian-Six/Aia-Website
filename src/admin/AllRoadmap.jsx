@@ -43,10 +43,10 @@ export default function AllRoadmap({ onNavigate }) {
 
   return (
     <div className="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 text-left space-y-6">
-      
+
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl border border-gray-200 shadow-xs">
         <div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#1E293B] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-semibold text-[#1E293B] tracking-tight">
             Roadmap & Vision Milestones
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-1">
@@ -62,10 +62,10 @@ export default function AllRoadmap({ onNavigate }) {
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
-          
+
           <button
             onClick={() => onNavigate('add-roadmap')}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs shadow-md transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-xs shadow-md transition"
           >
             <Plus className="w-4 h-4" />
             <span>Add Milestone</span>
@@ -87,10 +87,10 @@ export default function AllRoadmap({ onNavigate }) {
         </div>
       ) : items.length === 0 ? (
         <div className="bg-white rounded-2xl p-12 text-center border border-gray-200">
-          <h3 className="text-base font-bold text-gray-700">No Milestones Found</h3>
+          <h3 className="text-base font-semibold text-gray-700">No Milestones Found</h3>
           <button
             onClick={() => onNavigate('add-roadmap')}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] text-white font-bold text-xs shadow mt-4"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] text-white font-semibold text-xs shadow mt-4"
           >
             <Plus className="w-4 h-4" />
             <span>Add First Milestone</span>
@@ -105,13 +105,13 @@ export default function AllRoadmap({ onNavigate }) {
             >
               <div className="relative h-44 bg-slate-900 overflow-hidden">
                 <OptimizedImage src={item.imageUrl} alt={item.heading} className="w-full h-full object-cover" />
-                <span className="absolute top-3 left-3 bg-[#E37263] text-white text-[10px] font-bold px-2.5 py-1 rounded-md">
+                <span className="absolute top-3 left-3 bg-[#E37263] text-white text-[10px] font-semibold px-2.5 py-1 rounded-md">
                   Step #{idx + 1} ({item.category})
                 </span>
               </div>
 
               <div className="p-5 space-y-3">
-                <h3 className="text-lg font-bold text-[#1E293B]">
+                <h3 className="text-lg font-semibold text-[#1E293B]">
                   {item.heading}
                 </h3>
                 <p className="text-xs text-gray-600 line-clamp-3 leading-relaxed">

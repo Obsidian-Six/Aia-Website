@@ -55,7 +55,7 @@ export default function AboutObjectivesSection({
 
         {/* WHAT WE DO */}
         <div>
-          <h2 className="mb-4 text-base font-bold tracking-tight text-[#345778] sm:text-lg">
+          <h2 className="mb-4 text-base font-semibold tracking-tight text-[#345778] sm:text-lg">
             What We Do
           </h2>
 
@@ -73,7 +73,7 @@ export default function AboutObjectivesSection({
 
         {/* OUR OBJECTIVES */}
         <div className="mt-9 sm:mt-12">
-          <h2 className="mb-4 text-base font-bold tracking-tight text-[#345778] sm:text-lg">
+          <h2 className="mb-4 text-base font-semibold tracking-tight text-[#345778] sm:text-lg">
             Our Objectives
           </h2>
 

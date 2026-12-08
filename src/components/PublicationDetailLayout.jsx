@@ -40,7 +40,7 @@
 //       {/* MAIN TITLE */}
 //       <section className="mx-auto w-full max-w-[1100px] px-5 pb-6 pt-9 sm:px-8 sm:pb-8 sm:pt-12">
 //         <header className="mx-auto max-w-[850px] text-center">
-//           <h1 className="text-xl font-bold leading-[1.4] text-[#263247] sm:text-2xl lg:text-[28px]">
+//           <h1 className="text-xl font-semibold leading-[1.4] text-[#263247] sm:text-2xl lg:text-[28px]">
 //             {publication.detailTitle || publication.title}
 //           </h1>
 
@@ -131,7 +131,7 @@
 
 //       <section className="mx-auto w-full max-w-[1100px] px-5 pb-6 pt-9 sm:px-8 sm:pb-8 sm:pt-12">
 //         <header className="mx-auto max-w-[850px] text-center">
-//           <h1 className="text-xl font-bold leading-[1.4] text-[#263247] sm:text-2xl lg:text-[28px]">
+//           <h1 className="text-xl font-semibold leading-[1.4] text-[#263247] sm:text-2xl lg:text-[28px]">
 //             {publication.detailTitle || publication.title}
 //           </h1>
 
@@ -289,7 +289,7 @@ export default function PublicationDetailLayout({
 
       setFeedbackError(
         error.response?.data?.message ||
-          "Unable to submit feedback. Please try again."
+        "Unable to submit feedback. Please try again."
       );
     } finally {
       setFeedbackLoading(false);
@@ -302,16 +302,16 @@ export default function PublicationDetailLayout({
 
   const contributionMailto = contributionEmail
     ? `mailto:${contributionEmail}?subject=${encodeURIComponent(
-        `Contribution for: ${publication.title || "AIA Article"}`
-      )}&body=${encodeURIComponent(
-        `Hello AIA Team,
+      `Contribution for: ${publication.title || "AIA Article"}`
+    )}&body=${encodeURIComponent(
+      `Hello AIA Team,
 
 I would like to share additional information, pointers or suggestions regarding the article "${publication.title || ""}".
 
 My contribution:
 
 `
-      )}`
+    )}`
     : "";
 
   return (
@@ -416,7 +416,7 @@ My contribution:
 
         <section className="mx-auto w-full max-w-[1100px] px-5 pb-6 pt-9 sm:px-8 sm:pb-8 sm:pt-12">
           <header className="mx-auto max-w-[850px] text-center">
-            <h1 className="text-xl font-bold leading-[1.4] text-[#263247] sm:text-2xl lg:text-[28px]">
+            <h1 className="text-xl font-semibold leading-[1.4] text-[#263247] sm:text-2xl lg:text-[28px]">
               {publication.detailTitle || publication.title}
             </h1>
 
@@ -444,20 +444,20 @@ My contribution:
               author={publication.author}
             /> */}
             <ArticleBody
-  introductionTitle={publication.introductionTitle}
-  introductionParagraphs={
-    publication.introductionParagraphs || []
-  }
-  contentBlocks={publication.contentBlocks || []}
-  closingTitle={publication.closingTitle}
-  closingParagraphs={publication.closingParagraphs || []}
-  closingBullets={publication.closingBullets || []}
-  author={publication.author}
-  showReadMore={showReaderAction}
-  onReadMore={onReadMore}
-  loadingNextSegment={loadingNextSegment}
-  registrationLoading={registrationLoading}
-/>
+              introductionTitle={publication.introductionTitle}
+              introductionParagraphs={
+                publication.introductionParagraphs || []
+              }
+              contentBlocks={publication.contentBlocks || []}
+              closingTitle={publication.closingTitle}
+              closingParagraphs={publication.closingParagraphs || []}
+              closingBullets={publication.closingBullets || []}
+              author={publication.author}
+              showReadMore={showReaderAction}
+              onReadMore={onReadMore}
+              loadingNextSegment={loadingNextSegment}
+              registrationLoading={registrationLoading}
+            />
           </div>
         </section>
       </div>
@@ -507,7 +507,7 @@ My contribution:
                 className="text-[#315778]"
               />
 
-              <h2 className="text-lg font-bold text-[#263247]">
+              <h2 className="text-lg font-semibold text-[#263247]">
                 Was this article helpful?
               </h2>
             </div>
@@ -523,11 +523,10 @@ My contribution:
                       setHelpful(true);
                       setFeedbackError("");
                     }}
-                    className={`rounded-md border px-7 py-2.5 text-sm font-medium transition ${
-                      helpful === true
+                    className={`rounded-md border px-7 py-2.5 text-sm font-medium transition ${helpful === true
                         ? "border-[#315778] bg-[#315778] text-white"
                         : "border-gray-300 bg-white text-[#263247] hover:border-[#315778]"
-                    }`}
+                      }`}
                   >
                     Yes
                   </button>
@@ -538,11 +537,10 @@ My contribution:
                       setHelpful(false);
                       setFeedbackError("");
                     }}
-                    className={`rounded-md border px-7 py-2.5 text-sm font-medium transition ${
-                      helpful === false
+                    className={`rounded-md border px-7 py-2.5 text-sm font-medium transition ${helpful === false
                         ? "border-[#315778] bg-[#315778] text-white"
                         : "border-gray-300 bg-white text-[#263247] hover:border-[#315778]"
-                    }`}
+                      }`}
                   >
                     No
                   </button>
@@ -621,11 +619,10 @@ My contribution:
                       <button
                         type="button"
                         onClick={() => setWantsToContribute(true)}
-                        className={`rounded-md border px-7 py-2.5 text-sm font-medium transition ${
-                          wantsToContribute === true
+                        className={`rounded-md border px-7 py-2.5 text-sm font-medium transition ${wantsToContribute === true
                             ? "border-[#315778] bg-[#315778] text-white"
                             : "border-gray-300 bg-white text-[#263247] hover:border-[#315778]"
-                        }`}
+                          }`}
                       >
                         Yes
                       </button>
@@ -633,11 +630,10 @@ My contribution:
                       <button
                         type="button"
                         onClick={() => setWantsToContribute(false)}
-                        className={`rounded-md border px-7 py-2.5 text-sm font-medium transition ${
-                          wantsToContribute === false
+                        className={`rounded-md border px-7 py-2.5 text-sm font-medium transition ${wantsToContribute === false
                             ? "border-[#315778] bg-[#315778] text-white"
                             : "border-gray-300 bg-white text-[#263247] hover:border-[#315778]"
-                        }`}
+                          }`}
                       >
                         No
                       </button>

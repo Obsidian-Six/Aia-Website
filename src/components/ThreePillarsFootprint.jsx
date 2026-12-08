@@ -274,7 +274,7 @@ export default function ThreePillarsFootprint() {
 
         {/* SECTION HEADING */}
         <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-12">
-          <span className="mb-4 inline-block text-xs font-bold uppercase tracking-[0.22em] text-[#E52B18] sm:text-sm">
+          <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.22em] text-[#E52B18] sm:text-sm">
             Our Foundation
           </span>
 
@@ -284,11 +284,11 @@ export default function ThreePillarsFootprint() {
           </h2>
 
           <p className="mb-5 text-sm font-normal leading-[1.7] text-gray-600 sm:text-base sm:leading-[1.7] lg:text-lg lg:leading-[1.75]">
-           The future of manufacturing depends on skilled professionals, advanced infrastructure and effective industry-academia collaboration. <br /> AIA's three pillars focus on strengthening knowledge, developing practical capabilities and establishing robust management systems to advance industrial automation education and skill development across India.
+            The future of manufacturing depends on skilled professionals, advanced infrastructure and effective industry-academia collaboration. <br /> AIA's three pillars focus on strengthening knowledge, developing practical capabilities and establishing robust management systems to advance industrial automation education and skill development across India.
           </p>
         </div>
-    </div>
-    <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+      </div>
+      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
         {/* PILLAR CARDS */}
         {loading ? (
           <div className="flex min-h-[250px] items-center justify-center">
@@ -303,11 +303,10 @@ export default function ThreePillarsFootprint() {
               return (
                 <article
                   key={pillar._id || index}
-                  className={`group relative flex h-full flex-col overflow-hidden rounded-md border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
-                    isHighlighted
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-md border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${isHighlighted
                       ? "border-[#E52B18]"
                       : "border-gray-200"
-                  }`}
+                    }`}
                 >
                   {/* CARD IMAGE */}
                   <div className="relative h-[230px] overflow-hidden bg-gray-100 sm:h-[260px]">
@@ -320,7 +319,7 @@ export default function ThreePillarsFootprint() {
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center bg-[#17202B]">
-                        <span className="text-6xl font-bold text-white/20">
+                        <span className="text-6xl font-semibold text-white/20">
                           0{index + 1}
                         </span>
                       </div>
@@ -385,172 +384,172 @@ export default function ThreePillarsFootprint() {
           </div>
         )}
         {/* ------------------------------------------ */}
-      {/* SEPARATE BROCHURE ENQUIRY POPUP */}
-      {/* GeneralPopupEnquiry is not modified. */}
-      {/* ------------------------------------------ */}
-      {showEnquiry && (
-        <div
-          className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm"
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) closeEnquiry();
-          }}
-        >
+        {/* SEPARATE BROCHURE ENQUIRY POPUP */}
+        {/* GeneralPopupEnquiry is not modified. */}
+        {/* ------------------------------------------ */}
+        {showEnquiry && (
           <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="brochure-popup-title"
-            className="relative my-auto w-full max-w-[520px] rounded-md bg-white p-6 shadow-2xl sm:p-9"
+            className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm"
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) closeEnquiry();
+            }}
           >
-            {/* CLOSE BUTTON */}
-            <button
-              type="button"
-              onClick={closeEnquiry}
-              disabled={submitting}
-              aria-label="Close popup"
-              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-black disabled:opacity-50"
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="brochure-popup-title"
+              className="relative my-auto w-full max-w-[520px] rounded-md bg-white p-6 shadow-2xl sm:p-9"
             >
-              <X size={21} />
-            </button>
-
-            {/* POPUP HEADING */}
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#E52B18]">
-              Brochure Access
-            </span>
-
-            <h3
-              id="brochure-popup-title"
-              className="mt-3 pr-7 text-2xl font-bold text-[#17202B] sm:text-3xl"
-            >
-              Get Your Brochure
-            </h3>
-
-            <p className="mt-3 text-sm leading-6 text-gray-600">
-              Please share your details to access the brochure
-              {selectedPillar?.title
-                ? ` for ${selectedPillar.title}.`
-                : "."}
-            </p>
-
-            {/* ENQUIRY FORM */}
-            <form onSubmit={handleSubmit} className="mt-7 space-y-4">
-              <div>
-                <label
-                  htmlFor="brochure-name"
-                  className="mb-2 block text-sm font-semibold text-[#17202B]"
-                >
-                  Name <span className="text-[#E52B18]">*</span>
-                </label>
-
-                <input
-                  id="brochure-name"
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Enter your full name"
-                  autoComplete="name"
-                  required
-                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="brochure-phone"
-                  className="mb-2 block text-sm font-semibold text-[#17202B]"
-                >
-                  Mobile Number <span className="text-[#E52B18]">*</span>
-                </label>
-
-                <input
-                  id="brochure-phone"
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="Enter your mobile number"
-                  autoComplete="tel"
-                  required
-                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="brochure-email"
-                  className="mb-2 block text-sm font-semibold text-[#17202B]"
-                >
-                  Email Address <span className="text-[#E52B18]">*</span>
-                </label>
-
-                <input
-                  id="brochure-email"
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="Enter your email address"
-                  autoComplete="email"
-                  required
-                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="brochure-message"
-                  className="mb-2 block text-sm font-semibold text-[#17202B]"
-                >
-                  Message <span className="text-[#E52B18]">*</span>
-                </label>
-
-                <textarea
-                  id="brochure-message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Enter your message"
-                  rows={3}
-                  required
-                  className="w-full resize-none rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
-                />
-              </div>
-
-              {formError && (
-                <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-600">
-                  {formError}
-                </p>
-              )}
-
+              {/* CLOSE BUTTON */}
               <button
-                type="submit"
+                type="button"
+                onClick={closeEnquiry}
                 disabled={submitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#E52B18] px-5 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-[#C92313] disabled:cursor-not-allowed disabled:opacity-60"
+                aria-label="Close popup"
+                className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-black disabled:opacity-50"
               >
-                {submitting ? (
-                  <>
-                    <Loader2 size={18} className="animate-spin" />
-                    Submitting...
-                  </>
-                ) : (
-                  <>
-                    Submit & Download
-                    <ArrowRight size={18} />
-                  </>
-                )}
+                <X size={21} />
               </button>
 
-              <p className="text-center text-xs leading-5 text-gray-500">
-                Your details will be used to process your brochure
-                request.
+              {/* POPUP HEADING */}
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E52B18]">
+                Brochure Access
+              </span>
+
+              <h3
+                id="brochure-popup-title"
+                className="mt-3 pr-7 text-2xl font-semibold text-[#17202B] sm:text-3xl"
+              >
+                Get Your Brochure
+              </h3>
+
+              <p className="mt-3 text-sm leading-6 text-gray-600">
+                Please share your details to access the brochure
+                {selectedPillar?.title
+                  ? ` for ${selectedPillar.title}.`
+                  : "."}
               </p>
-            </form>
+
+              {/* ENQUIRY FORM */}
+              <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+                <div>
+                  <label
+                    htmlFor="brochure-name"
+                    className="mb-2 block text-sm font-semibold text-[#17202B]"
+                  >
+                    Name <span className="text-[#E52B18]">*</span>
+                  </label>
+
+                  <input
+                    id="brochure-name"
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Enter your full name"
+                    autoComplete="name"
+                    required
+                    className="w-full rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="brochure-phone"
+                    className="mb-2 block text-sm font-semibold text-[#17202B]"
+                  >
+                    Mobile Number <span className="text-[#E52B18]">*</span>
+                  </label>
+
+                  <input
+                    id="brochure-phone"
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="Enter your mobile number"
+                    autoComplete="tel"
+                    required
+                    className="w-full rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="brochure-email"
+                    className="mb-2 block text-sm font-semibold text-[#17202B]"
+                  >
+                    Email Address <span className="text-[#E52B18]">*</span>
+                  </label>
+
+                  <input
+                    id="brochure-email"
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="Enter your email address"
+                    autoComplete="email"
+                    required
+                    className="w-full rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="brochure-message"
+                    className="mb-2 block text-sm font-semibold text-[#17202B]"
+                  >
+                    Message <span className="text-[#E52B18]">*</span>
+                  </label>
+
+                  <textarea
+                    id="brochure-message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Enter your message"
+                    rows={3}
+                    required
+                    className="w-full resize-none rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
+                  />
+                </div>
+
+                {formError && (
+                  <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-600">
+                    {formError}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#E52B18] px-5 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#C92313] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 size={18} className="animate-spin" />
+                      Submitting...
+                    </>
+                  ) : (
+                    <>
+                      Submit & Download
+                      <ArrowRight size={18} />
+                    </>
+                  )}
+                </button>
+
+                <p className="text-center text-xs leading-5 text-gray-500">
+                  Your details will be used to process your brochure
+                  request.
+                </p>
+              </form>
+            </div>
           </div>
-        </div>
-      )}
+        )}
       </div>
 
-      
+
     </section>
   );
 }

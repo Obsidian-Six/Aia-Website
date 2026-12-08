@@ -80,7 +80,7 @@ export default function ImpactDashboard() {
       case 'rupee':
         return (
           <div className="w-11 h-11 rounded-full border-2 border-[#0B5ED7] flex items-center justify-center bg-white/70 shadow-sm">
-            <span className="text-[#0B5ED7] font-bold text-lg font-sans">₹</span>
+            <span className="text-[#0B5ED7] font-semibold text-lg font-sans">₹</span>
           </div>
         )
       default:
@@ -90,14 +90,14 @@ export default function ImpactDashboard() {
 
   return (
     <section id="dashboard" className="py-20 bg-white font-sans relative overflow-hidden text-left">
-      
+
       {/* Subtle Micro-Grid Background */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#1f2937_1px,transparent_1px)] [background-size:24px_24px]"></div>
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        
+
         {/* Section Heading matching Image 2 */}
-        <h2 className="text-4xl sm:text-5xl font-black text-[#1F2937] tracking-tight text-center mb-16">
+        <h2 className="text-4xl sm:text-5xl font-semibold text-[#1F2937] tracking-tight text-center mb-16">
           AIA Impact Dashboard
         </h2>
 
@@ -120,7 +120,7 @@ export default function ImpactDashboard() {
                 </div>
 
                 <div className="flex items-baseline gap-2">
-                  <span className="text-4xl sm:text-5xl font-black text-[#1F2937] tracking-tight">
+                  <span className="text-4xl sm:text-5xl font-semibold text-[#1F2937] tracking-tight">
                     {item.value}
                   </span>
                   {item.unit && (

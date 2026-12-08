@@ -36,72 +36,72 @@ export default function AddPastPresident({ onPresidentAdded, onNavigate }) {
     }
   }
 
-const handleSubmit = async (e) => {
-  e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-  if (!name.trim() || !term.trim() || !description.trim()) {
-    setErrorMsg(
-      "Please enter Name, Tenure/Term, and Career Message/Description."
-    );
-    return;
-  }
-
-  if (!selectedFile) {
-    setErrorMsg("Please upload a president portrait photo.");
-    return;
-  }
-
-  setLoading(true);
-  setErrorMsg("");
-  setSuccessMsg("");
-
-  try {
-    const formData = new FormData();
-
-    formData.append("name", name.trim());
-    formData.append("term", term.trim());
-    formData.append("role", role.trim());
-    formData.append("description", description.trim());
-    formData.append("order", String(order));
-    formData.append("isActive", "true");
-    formData.append("image", selectedFile);
-
-    await createPastPresident(formData);
-
-    setSuccessMsg("AIA Past President added successfully!");
-
-    setName("");
-    setTerm("Past President 2016-2018");
-    setRole("Past President");
-    setDescription("");
-    setOrder(0);
-    setSelectedFile(null);
-    setPreviewUrl("");
-
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
+    if (!name.trim() || !term.trim() || !description.trim()) {
+      setErrorMsg(
+        "Please enter Name, Tenure/Term, and Career Message/Description."
+      );
+      return;
     }
 
-    if (onPresidentAdded) {
-      onPresidentAdded();
+    if (!selectedFile) {
+      setErrorMsg("Please upload a president portrait photo.");
+      return;
     }
-  } catch (err) {
-    console.error(err);
 
-    setErrorMsg(
-      err.response?.data?.message ||
-      "Failed to add past president."
-    );
-  } finally {
-    setLoading(false);
-  }
-};
+    setLoading(true);
+    setErrorMsg("");
+    setSuccessMsg("");
+
+    try {
+      const formData = new FormData();
+
+      formData.append("name", name.trim());
+      formData.append("term", term.trim());
+      formData.append("role", role.trim());
+      formData.append("description", description.trim());
+      formData.append("order", String(order));
+      formData.append("isActive", "true");
+      formData.append("image", selectedFile);
+
+      await createPastPresident(formData);
+
+      setSuccessMsg("AIA Past President added successfully!");
+
+      setName("");
+      setTerm("Past President 2016-2018");
+      setRole("Past President");
+      setDescription("");
+      setOrder(0);
+      setSelectedFile(null);
+      setPreviewUrl("");
+
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+
+      if (onPresidentAdded) {
+        onPresidentAdded();
+      }
+    } catch (err) {
+      console.error(err);
+
+      setErrorMsg(
+        err.response?.data?.message ||
+        "Failed to add past president."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <div className="w-full text-left space-y-6">
-      
+
       {/* Title */}
       <div className="text-center pb-2">
-        <h2 className="text-2xl sm:text-3xl font-black text-[#1E293B] tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-semibold text-[#1E293B] tracking-tight">
           Add AIA Past President
         </h2>
         <p className="text-xs sm:text-sm text-gray-500 mt-1">
@@ -111,14 +111,14 @@ const handleSubmit = async (e) => {
 
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
         <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* Left Column: President Portrait Upload */}
           <div className="lg:col-span-5 space-y-4">
             <div className="bg-[#F4F8FF] px-4 py-3 rounded-xl border border-gray-100 flex items-center gap-2.5">
               <div className="w-7 h-7 rounded-lg bg-[#E0EDFF] text-[#2563EB] flex items-center justify-center shrink-0 shadow-xs">
                 <ImageIcon className="w-4 h-4" />
               </div>
-              <h3 className="text-xs sm:text-sm font-bold text-[#1E293B]">
+              <h3 className="text-xs sm:text-sm font-semibold text-[#1E293B]">
                 Upload Portrait (Circular Preview)
               </h3>
             </div>
@@ -172,10 +172,10 @@ const handleSubmit = async (e) => {
 
           {/* Right Column: Name, Tenure Dates, Message */}
           <div className="lg:col-span-7 space-y-4">
-            
+
             {/* Name */}
             <div>
-              <label className="block text-xs font-bold text-gray-800 mb-1.5">
+              <label className="block text-xs font-semibold text-gray-800 mb-1.5">
                 President Name
               </label>
               <input
@@ -190,7 +190,7 @@ const handleSubmit = async (e) => {
 
             {/* Tenure / Term Dates */}
             <div>
-              <label className="block text-xs font-bold text-gray-800 mb-1.5">
+              <label className="block text-xs font-semibold text-gray-800 mb-1.5">
                 Tenure / Term Range (Start - End)
               </label>
               <input
@@ -204,28 +204,28 @@ const handleSubmit = async (e) => {
             </div>
             {/* Order */}
             <div>
-  <label className="block text-xs font-bold text-gray-800 mb-1.5">
-    Display Order
-  </label>
+              <label className="block text-xs font-semibold text-gray-800 mb-1.5">
+                Display Order
+              </label>
 
-  <input
-    type="number"
-    min="0"
-    step="1"
-    value={order}
-    onChange={(e) => setOrder(e.target.value)}
-    placeholder="e.g. 0"
-    className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm text-gray-800"
-  />
+              <input
+                type="number"
+                min="0"
+                step="1"
+                value={order}
+                onChange={(e) => setOrder(e.target.value)}
+                placeholder="e.g. 0"
+                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm text-gray-800"
+              />
 
-  <p className="text-xs text-gray-400 mt-1">
-    Lower numbers appear first. Existing records will shift automatically.
-  </p>
-</div>
+              <p className="text-xs text-gray-400 mt-1">
+                Lower numbers appear first. Existing records will shift automatically.
+              </p>
+            </div>
 
             {/* Message / Bio Description */}
             <div>
-              <label className="block text-xs font-bold text-gray-800 mb-1.5">
+              <label className="block text-xs font-semibold text-gray-800 mb-1.5">
                 Career Experience & Leadership Message
               </label>
               <textarea
@@ -258,7 +258,7 @@ const handleSubmit = async (e) => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-sm shadow-md transition disabled:opacity-50 active:scale-95"
+                className="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm shadow-md transition disabled:opacity-50 active:scale-95"
               >
                 {loading ? (
                   <span className="flex items-center gap-2">

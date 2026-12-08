@@ -19,7 +19,7 @@ export default function MemberShipObjectives() {
         {/* ROW 1: Our Aims (Left Text, Right Image)                 */}
         {/* ========================================================= */}
         <div className="relative">
-          <h1 className="flex justify-center text-4xl sm:text-5xl lg:text-[54px] font-black text-[#1F2937] tracking-tight mb-16 sm:mb-20">
+          <h1 className="flex justify-center text-4xl sm:text-5xl lg:text-[54px] font-semibold text-[#1F2937] tracking-tight mb-16 sm:mb-20">
             Membership Tiers
           </h1>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -43,7 +43,7 @@ export default function MemberShipObjectives() {
                 </a>
                 {/* <a
                   href="#learn-more"
-                  className="inline-flex items-center justify-center px-5 py-2 rounded-xl border border-gray-300 text-gray-800 hover:border-gray-900 font-bold text-xs tracking-wide transition-all shadow-xs"
+                  className="inline-flex items-center justify-center px-5 py-2 rounded-xl border border-gray-300 text-gray-800 hover:border-gray-900 font-semibold text-xs tracking-wide transition-all shadow-xs"
                 >
                   Learn More
                 </a> */}
@@ -116,7 +116,7 @@ export default function MemberShipObjectives() {
                 </a>
                 {/* <a
                   href="#learn-more"
-                  className="inline-flex items-center justify-center px-5 py-2 rounded-xl border border-gray-300 text-gray-800 hover:border-gray-900 font-bold text-xs tracking-wide transition-all shadow-xs"
+                  className="inline-flex items-center justify-center px-5 py-2 rounded-xl border border-gray-300 text-gray-800 hover:border-gray-900 font-semibold text-xs tracking-wide transition-all shadow-xs"
                 >
                   Learn More
                 </a> */}
@@ -165,7 +165,7 @@ export default function MemberShipObjectives() {
                 </a>
                 {/* <a
                   href="#learn-more"
-                  className="inline-flex items-center justify-center px-5 py-2 rounded-xl border border-gray-300 text-gray-800 hover:border-gray-900 font-bold text-xs tracking-wide transition-all shadow-xs"
+                  className="inline-flex items-center justify-center px-5 py-2 rounded-xl border border-gray-300 text-gray-800 hover:border-gray-900 font-semibold text-xs tracking-wide transition-all shadow-xs"
                 >
                   Learn More
                 </a> */}

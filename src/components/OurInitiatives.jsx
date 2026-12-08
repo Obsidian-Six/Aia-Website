@@ -83,7 +83,7 @@
 
 //   return (
 //     <section id="our-initiatives" className="py-24 bg-white font-sans relative overflow-hidden text-left select-none">
-      
+
 //       {/* Background Micro-Grid Texture matching Image 1 */}
 //       <div 
 //         className="absolute inset-0 opacity-40 pointer-events-none bg-repeat bg-[length:360px_360px]"
@@ -91,12 +91,12 @@
 //       ></div>
 
 //       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        
+
 //         {/* Header matching Image 1: Centered Title + Right Navigation Buttons */}
 //         <div className="relative flex flex-col sm:flex-row items-center justify-between mb-16 max-w-6xl mx-auto">
 //           <div className="sm:w-28 hidden sm:block"></div> {/* Spacer for perfect centering */}
 
-//           <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-[#1F2937] tracking-tight text-center">
+//           <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-[#1F2937] tracking-tight text-center">
 //             Our Initiatives
 //           </h2>
 
@@ -138,7 +138,7 @@
 //                 </div>
 
 //                 {/* Title matching Image 1 */}
-//                 <h3 className="text-xl sm:text-2xl font-black text-[#1F2937] tracking-tight group-hover:text-[#E37263] transition-colors">
+//                 <h3 className="text-xl sm:text-2xl font-semibold text-[#1F2937] tracking-tight group-hover:text-[#E37263] transition-colors">
 //                   {item.title}
 //                 </h3>
 
@@ -152,7 +152,7 @@
 //               <div className="pt-2">
 //                 <a
 //                   href={item.link || '#'}
-//                   className="inline-flex items-center justify-center px-6 py-2 rounded-xl border border-gray-300 bg-white text-[#1F2937] hover:border-[#E37263] hover:text-[#E37263] font-bold text-xs tracking-wide shadow-xs hover:shadow transition-all duration-200 active:scale-95"
+//                   className="inline-flex items-center justify-center px-6 py-2 rounded-xl border border-gray-300 bg-white text-[#1F2937] hover:border-[#E37263] hover:text-[#E37263] font-semibold text-xs tracking-wide shadow-xs hover:shadow transition-all duration-200 active:scale-95"
 //                 >
 //                   Learn More
 //                 </a>
@@ -355,13 +355,13 @@ export default function OurInitiatives() {
         <div className="mb-8 flex items-center justify-center sm:justify-between sm:mb-10">
           <div className="hidden sm:flex">
             <span>
-              
+
             </span>
 
           </div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-[#202B3D] sm:text-3xl lg:text-4xl">
-              Upcoming Events
-            </h2>
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#202B3D] sm:text-3xl lg:text-4xl">
+            Upcoming Events
+          </h2>
 
           {/* Desktop Navigation */}
           <div className="hidden items-center gap-2 sm:flex">
@@ -431,7 +431,7 @@ export default function OurInitiatives() {
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-60" />
 
                     {/* Index Badge */}
-                    <span className="absolute left-3 top-3 rounded-md bg-[#202B3D]/90 px-2.5 py-1.5 text-[9px] font-bold text-white backdrop-blur-sm">
+                    <span className="absolute left-3 top-3 rounded-md bg-[#202B3D]/90 px-2.5 py-1.5 text-[9px] font-semibold text-white backdrop-blur-sm">
                       {pageNumber(index + 1)} / {pageNumber(initiatives.length)}
                     </span>
 
@@ -448,7 +448,7 @@ export default function OurInitiatives() {
 
                   {/* Card Content */}
                   <div className="flex flex-1 flex-col p-4 sm:p-4 lg:p-5">
-                    <span className="mb-2 text-[9px] font-bold uppercase tracking-[0.15em] text-[#E87568]">
+                    <span className="mb-2 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#E87568]">
                       AIA Initiatives
                     </span>
 
@@ -474,7 +474,7 @@ export default function OurInitiatives() {
                             ? undefined
                             : "noopener noreferrer"
                         }
-                        className="inline-flex items-center justify-center rounded-md bg-gradient-to-r from-[#D9402C] to-[#F0786D] px-4 py-2 text-[10px] font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md active:scale-95"
+                        className="inline-flex items-center justify-center rounded-md bg-gradient-to-r from-[#D9402C] to-[#F0786D] px-4 py-2 text-[10px] font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md active:scale-95"
                       >
                         View Initiative
                       </a>
@@ -535,11 +535,10 @@ export default function OurInitiatives() {
                         behavior: "smooth",
                       });
                     }}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      activeIndex === index
-                        ? "w-7 bg-[#E87568]"
-                        : "w-1.5 bg-gray-300 hover:bg-gray-400"
-                    }`}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${activeIndex === index
+                      ? "w-7 bg-[#E87568]"
+                      : "w-1.5 bg-gray-300 hover:bg-gray-400"
+                      }`}
                   />
                 ))}
               </div>

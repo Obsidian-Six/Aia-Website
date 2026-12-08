@@ -33,15 +33,15 @@ export default function IndustrySectors() {
 
   return (
     <section id="sectors" className="py-20 bg-white font-sans relative overflow-hidden">
-      
+
       {/* Subtle Micro-Grid Background */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#1f2937_1px,transparent_1px)] [background-size:24px_24px]"></div>
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        
+
         {/* Section Header: Centered Heading with Top-Right Navigation Arrows */}
         <div className="relative flex items-center justify-center mb-14">
-          <h2 className="text-4xl sm:text-5xl font-black text-[#1F2937] tracking-tight text-center font-semibold">
+          <h2 className="text-4xl sm:text-5xl font-semibold text-[#1F2937] tracking-tight text-center font-semibold">
             Industry
           </h2>
 

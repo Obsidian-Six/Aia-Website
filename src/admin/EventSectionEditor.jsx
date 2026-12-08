@@ -138,11 +138,11 @@
 //         </select>
 //       </label> */}
 //       <div className="space-y-3">
-//         <h3 className="text-lg font-bold text-[#1E293B]">Featured Speakers</h3>
+//         <h3 className="text-lg font-semibold text-[#1E293B]">Featured Speakers</h3>
 //         <CardList cards={speakers} onChange={(cards) => onChange({ ...value, speakers: cards })} />
 //       </div>
 //       <div className="space-y-3">
-//         <h3 className="text-lg font-bold text-[#1E293B]">Event Gallery</h3>
+//         <h3 className="text-lg font-semibold text-[#1E293B]">Event Gallery</h3>
 //         <p className="text-sm text-gray-600">Add session groups and their cards. The gallery appears after the event ends.</p>
 //         {gallery.map((group) => (
 //           <fieldset key={group.key} className="space-y-3 rounded-xl border border-gray-200 p-4">
@@ -334,7 +334,7 @@ export function loadEventSections(sections = {}) {
   };
 }
 
-export async function appendEventSections(formData, sections) {
+export async function appendEventSections(formData, sections, { allowDraft = false } = {}) {
   const saveCard = async (
     {
       _id,
@@ -353,7 +353,7 @@ export async function appendEventSections(formData, sections) {
     field,
     pdfField = null
   ) => {
-    if (!name?.trim() || (!file && !imageUrl)) {
+    if (!allowDraft && (!name?.trim() || (!file && !imageUrl))) {
       throw new Error("Each speaker and gallery card needs a name and image.");
     }
     if (file) formData.append(field, file);
@@ -401,7 +401,7 @@ export async function appendEventSections(formData, sections) {
   );
   const gallery = await Promise.all(
     sections.gallery.map(async (group, index) => {
-      if (!group.heading.trim() || !group.cards.length) {
+      if (!allowDraft && (!group.heading.trim() || !group.cards.length)) {
         throw new Error("Each gallery session needs a heading and at least one card.");
       }
       return {
@@ -437,11 +437,11 @@ export default function EventSectionEditor({ value, onChange }) {
         </select>
       </label> */}
       <div className="space-y-3">
-        <h3 className="text-lg font-bold text-[#1E293B]">Featured Speakers</h3>
+        <h3 className="text-lg font-semibold text-[#1E293B]">Featured Speakers</h3>
         <CardList cards={speakers} onChange={(cards) => onChange({ ...value, speakers: cards })} />
       </div>
       <div className="space-y-3">
-        <h3 className="text-lg font-bold text-[#1E293B]">Event Gallery</h3>
+        <h3 className="text-lg font-semibold text-[#1E293B]">Event Gallery</h3>
         <p className="text-sm text-gray-600">Add session groups and their cards. The gallery appears after the event ends.</p>
         {gallery.map((group) => (
           <fieldset key={group.key} className="space-y-3 rounded-xl border border-gray-200 p-4">

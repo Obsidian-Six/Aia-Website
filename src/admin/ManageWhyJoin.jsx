@@ -433,7 +433,7 @@
 //             AIA Website CMS
 //           </p>
 
-//           <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+//           <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
 //             Manage Why Join
 //           </h1>
 
@@ -1259,7 +1259,7 @@
 //           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose-600">
 //             AIA Website CMS
 //           </p>
-//           <h1 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">
+//           <h1 className="mt-2 text-2xl font-semibold text-slate-900 sm:text-3xl">
 //             {PAGE_LABELS[pageKey] || pageKey} — Why Join CMS
 //           </h1>
 //           <p className="mt-2 text-sm text-slate-500">
@@ -1795,8 +1795,7 @@ export default function ManageWhyJoin({
       setSearch("");
 
       setMessage(
-        `Loaded ${savedItems.length} card(s) for ${
-          PAGE_LABELS[pageKey] || pageKey
+        `Loaded ${savedItems.length} card(s) for ${PAGE_LABELS[pageKey] || pageKey
         }.`
       );
     } catch (err) {
@@ -2187,7 +2186,7 @@ export default function ManageWhyJoin({
             AIA Website CMS
           </p>
 
-          <h1 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-semibold text-slate-900 sm:text-3xl">
             {PAGE_LABELS[pageKey] || pageKey} — Why Join CMS
           </h1>
 

@@ -21,7 +21,7 @@ export default function MemberCard({ member }) {
 
       <div className="mt-3 flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <h3 className="text-xs font-bold leading-relaxed text-[#243247] transition-colors group-hover:text-[#E87565] sm:text-sm">
+          <h3 className="text-xs font-semibold leading-relaxed text-[#243247] transition-colors group-hover:text-[#E87565] sm:text-sm">
             {member.name}
           </h3>
 

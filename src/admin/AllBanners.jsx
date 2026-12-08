@@ -57,11 +57,11 @@ export default function AllBanners({ onNavigate }) {
 
   return (
     <div className="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 text-left space-y-6">
-      
+
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl border border-gray-200 shadow-xs">
         <div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#1E293B] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-semibold text-[#1E293B] tracking-tight">
             All Home Hero Banners
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-1">
@@ -77,10 +77,10 @@ export default function AllBanners({ onNavigate }) {
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
-          
+
           <button
             onClick={() => onNavigate('add-banner')}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs shadow-md transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-xs shadow-md transition"
           >
             <Plus className="w-4 h-4" />
             <span>Upload New Banner</span>
@@ -104,13 +104,13 @@ export default function AllBanners({ onNavigate }) {
       ) : banners.length === 0 ? (
         <div className="bg-white rounded-2xl p-12 text-center border border-gray-200">
           <ImageIcon className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-          <h3 className="text-base font-bold text-gray-700">No Banners Found</h3>
+          <h3 className="text-base font-semibold text-gray-700">No Banners Found</h3>
           <p className="text-xs text-gray-400 max-w-sm mx-auto mt-1 mb-6">
             You haven't uploaded any custom banners yet. The site is currently using the default theme hero image.
           </p>
           <button
             onClick={() => onNavigate('add-banner')}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] text-white font-bold text-xs shadow"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] text-white font-semibold text-xs shadow"
           >
             <Plus className="w-4 h-4" />
             <span>Add First Banner</span>
@@ -119,24 +119,23 @@ export default function AllBanners({ onNavigate }) {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {banners.map((banner, index) => (
-            <div 
+            <div
               key={banner._id || index}
               className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-lg transition-all duration-200 flex flex-col justify-between"
             >
               {/* Image Thumbnail Container */}
               <div className="relative h-48 bg-slate-900 overflow-hidden group">
-                <OptimizedImage 
-                  src={banner.imageUrl} 
+                <OptimizedImage
+                  src={banner.imageUrl}
                   alt={banner.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-                <div className="absolute top-3 left-3 bg-black/70 text-white text-[11px] font-bold px-2.5 py-1 rounded-md backdrop-blur-xs">
+                <div className="absolute top-3 left-3 bg-black/70 text-white text-[11px] font-semibold px-2.5 py-1 rounded-md backdrop-blur-xs">
                   #{index + 1}
                 </div>
                 <div className="absolute top-3 right-3">
-                  <span className={`px-2.5 py-1 rounded-md text-[11px] font-bold backdrop-blur-xs ${
-                    banner.isActive ? 'bg-green-500/90 text-white' : 'bg-gray-600/90 text-gray-200'
-                  }`}>
+                  <span className={`px-2.5 py-1 rounded-md text-[11px] font-semibold backdrop-blur-xs ${banner.isActive ? 'bg-green-500/90 text-white' : 'bg-gray-600/90 text-gray-200'
+                    }`}>
                     {banner.isActive ? 'Active on Hero' : 'Inactive'}
                   </span>
                 </div>
@@ -145,7 +144,7 @@ export default function AllBanners({ onNavigate }) {
               {/* Banner Details */}
               <div className="p-5 space-y-4">
                 <div>
-                  <h3 className="text-base font-bold text-[#1E293B] truncate" title={banner.name}>
+                  <h3 className="text-base font-semibold text-[#1E293B] truncate" title={banner.name}>
                     {banner.name}
                   </h3>
                   <p className="text-xs text-gray-400 mt-0.5">
@@ -158,11 +157,10 @@ export default function AllBanners({ onNavigate }) {
                   <button
                     onClick={() => handleToggleActive(banner)}
                     disabled={actionLoading === banner._id}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                      banner.isActive 
-                        ? 'bg-amber-50 text-amber-700 hover:bg-amber-100' 
-                        : 'bg-green-50 text-green-700 hover:bg-green-100'
-                    }`}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${banner.isActive
+                      ? 'bg-amber-50 text-amber-700 hover:bg-amber-100'
+                      : 'bg-green-50 text-green-700 hover:bg-green-100'
+                      }`}
                   >
                     {banner.isActive ? (
                       <>

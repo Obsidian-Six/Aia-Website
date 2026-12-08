@@ -72,7 +72,7 @@ export default function GeneralInquiryPopup() {
         <div className="mb-4 pr-7">
           <h2
             id="inquiry-title"
-            className="text-lg font-bold tracking-tight text-white sm:text-xl"
+            className="text-lg font-semibold tracking-tight text-white sm:text-xl"
           >
             General Inquiry
           </h2>

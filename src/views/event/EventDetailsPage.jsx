@@ -72,8 +72,8 @@ export default function EventDetailsPage() {
         if (isMounted) {
           setError(
             err.response?.data?.message ||
-              err.message ||
-              "Unable to load event details.",
+            err.message ||
+            "Unable to load event details.",
           );
         }
       } finally {
@@ -119,7 +119,7 @@ export default function EventDetailsPage() {
     return (
       <main className="flex min-h-[60vh] items-center justify-center bg-white px-5">
         <div className="max-w-md text-center">
-          <h1 className="text-2xl font-bold text-[#263247]">Event not found</h1>
+          <h1 className="text-2xl font-semibold text-[#263247]">Event not found</h1>
 
           <p className="mt-3 text-sm leading-6 text-gray-500">
             {error || "This event may have been removed or is unavailable."}
@@ -173,8 +173,8 @@ export default function EventDetailsPage() {
     eventInfo.locationLink ||
     (eventVenue
       ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-          eventVenue,
-        )}`
+        eventVenue,
+      )}`
       : "");
 
   const startDateTime = eventInfo.startDateTime || "";
@@ -392,146 +392,146 @@ export default function EventDetailsPage() {
         }}
         onClose={() => { pendingDownload.current = null; }}
       >
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={() => enquiryDialog.current?.close()}
-              disabled={submittingEnquiry}
-              aria-label="Close popup"
-              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-black disabled:opacity-50"
+        {/* Close Button */}
+        <button
+          type="button"
+          onClick={() => enquiryDialog.current?.close()}
+          disabled={submittingEnquiry}
+          aria-label="Close popup"
+          className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-black disabled:opacity-50"
+        >
+          <X size={21} />
+        </button>
+
+        {/* Popup Heading */}
+        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E52B18]">
+          Brochure Access
+        </span>
+
+        <h3
+          id="event-brochure-popup-title"
+          className="mt-3 pr-7 text-2xl font-semibold text-[#17202B] sm:text-3xl"
+        >
+          Access Event Downloads
+        </h3>
+
+        <p className="mt-3 text-sm leading-6 text-gray-600">
+          Please share your details to access downloads
+          {event.title
+            ? ` for ${event.title}.`
+            : "."}
+        </p>
+
+        {/* Enquiry Form */}
+        <form onSubmit={submitDownloadEnquiry} className="mt-7 space-y-4">
+          <div>
+            <label
+              htmlFor="event-brochure-name"
+              className="mb-2 block text-sm font-semibold text-[#17202B]"
             >
-              <X size={21} />
-            </button>
+              Name <span className="text-[#E52B18]">*</span>
+            </label>
 
-            {/* Popup Heading */}
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#E52B18]">
-              Brochure Access
-            </span>
+            <input
+              id="event-brochure-name"
+              type="text"
+              name="name"
+              placeholder="Enter your full name"
+              autoComplete="name"
+              required
+              className="w-full rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
+            />
+          </div>
 
-            <h3
-              id="event-brochure-popup-title"
-              className="mt-3 pr-7 text-2xl font-bold text-[#17202B] sm:text-3xl"
+          <div>
+            <label
+              htmlFor="event-brochure-phone"
+              className="mb-2 block text-sm font-semibold text-[#17202B]"
             >
-              Access Event Downloads
-            </h3>
+              Mobile Number <span className="text-[#E52B18]">*</span>
+            </label>
 
-            <p className="mt-3 text-sm leading-6 text-gray-600">
-              Please share your details to access downloads
-              {event.title
-                ? ` for ${event.title}.`
-                : "."}
+            <input
+              id="event-brochure-phone"
+              type="tel"
+              name="phone"
+              placeholder="Enter your mobile number"
+              autoComplete="tel"
+              required
+              className="w-full rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="event-brochure-email"
+              className="mb-2 block text-sm font-semibold text-[#17202B]"
+            >
+              Email Address <span className="text-[#E52B18]">*</span>
+            </label>
+
+            <input
+              id="event-brochure-email"
+              type="email"
+              name="email"
+              placeholder="Enter your email address"
+              autoComplete="email"
+              required
+              className="w-full rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="event-brochure-message"
+              className="mb-2 block text-sm font-semibold text-[#17202B]"
+            >
+              Message <span className="text-[#E52B18]">*</span>
+            </label>
+
+            <textarea
+              id="event-brochure-message"
+              name="message"
+              placeholder="Enter your message"
+              rows={3}
+              required
+              className="w-full resize-none rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
+            />
+          </div>
+
+          {enquiryError && (
+            <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-600">
+              {enquiryError}
             </p>
+          )}
 
-            {/* Enquiry Form */}
-            <form onSubmit={submitDownloadEnquiry} className="mt-7 space-y-4">
-              <div>
-                <label
-                  htmlFor="event-brochure-name"
-                  className="mb-2 block text-sm font-semibold text-[#17202B]"
-                >
-                  Name <span className="text-[#E52B18]">*</span>
-                </label>
+          <button
+            type="submit"
+            disabled={submittingEnquiry}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#E52B18] px-5 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#C92313] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {submittingEnquiry ? (
+              <>
+                <Loader2 size={18} className="animate-spin" />
+                Submitting...
+              </>
+            ) : (
+              <>
+                Submit & Download
+                <ArrowRight size={18} />
+              </>
+            )}
+          </button>
 
-                <input
-                  id="event-brochure-name"
-                  type="text"
-                  name="name"
-                  placeholder="Enter your full name"
-                  autoComplete="name"
-                  required
-                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="event-brochure-phone"
-                  className="mb-2 block text-sm font-semibold text-[#17202B]"
-                >
-                  Mobile Number <span className="text-[#E52B18]">*</span>
-                </label>
-
-                <input
-                  id="event-brochure-phone"
-                  type="tel"
-                  name="phone"
-                  placeholder="Enter your mobile number"
-                  autoComplete="tel"
-                  required
-                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="event-brochure-email"
-                  className="mb-2 block text-sm font-semibold text-[#17202B]"
-                >
-                  Email Address <span className="text-[#E52B18]">*</span>
-                </label>
-
-                <input
-                  id="event-brochure-email"
-                  type="email"
-                  name="email"
-                  placeholder="Enter your email address"
-                  autoComplete="email"
-                  required
-                  className="w-full rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="event-brochure-message"
-                  className="mb-2 block text-sm font-semibold text-[#17202B]"
-                >
-                  Message <span className="text-[#E52B18]">*</span>
-                </label>
-
-                <textarea
-                  id="event-brochure-message"
-                  name="message"
-                  placeholder="Enter your message"
-                  rows={3}
-                  required
-                  className="w-full resize-none rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
-                />
-              </div>
-
-              {enquiryError && (
-                <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-600">
-                  {enquiryError}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={submittingEnquiry}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#E52B18] px-5 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-[#C92313] disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {submittingEnquiry ? (
-                  <>
-                    <Loader2 size={18} className="animate-spin" />
-                    Submitting...
-                  </>
-                ) : (
-                  <>
-                    Submit & Download
-                    <ArrowRight size={18} />
-                  </>
-                )}
-              </button>
-
-              <p className="text-center text-xs leading-5 text-gray-500">
-                Your details will be used to process your download enquiry.
-              </p>
-            </form>
+          <p className="text-center text-xs leading-5 text-gray-500">
+            Your details will be used to process your download enquiry.
+          </p>
+        </form>
       </dialog>
       {isUpcoming && (
         <section className="hidden print:block print:p-8 print:text-black">
           <p>AIA Event Information</p>
-          <h1 className="mb-4 text-2xl font-bold">{printTitle}</h1>
+          <h1 className="mb-4 text-2xl font-semibold">{printTitle}</h1>
           {heroImage && <OptimizedImage src={heroImage} alt={hero.imageAlt || printTitle} className="mb-4 max-h-48 w-full object-contain object-left" />}
           {(introduction.description || hero.description || event.description) && (
             <p className="mb-4 text-sm">{(introduction.description || hero.description || event.description).trim().split(/\s+/).slice(0, 60).join(" ")}</p>
@@ -554,18 +554,17 @@ export default function EventDetailsPage() {
         ====================================== */}
 
         <section
-          className={`relative overflow-hidden ${
-            hero.background === "light"
+          className={`relative overflow-hidden ${hero.background === "light"
               ? "bg-[#FFF9F7] text-[#263247]"
               : "bg-[#172033] text-white"
-          }`}
+            }`}
         >
           <div className="mx-auto grid min-h-[480px] max-w-[1440px] grid-cols-1 items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:px-12">
             {/* HERO CONTENT */}
 
             <div className="relative z-10">
               {hero.eyebrow && (
-                <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#E87565]">
+                <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#E87565]">
                   {hero.eyebrow}
                 </p>
               )}
@@ -582,18 +581,17 @@ export default function EventDetailsPage() {
 
               {(hero.description || event.description) && (
                 <p
-                  className={`mt-5 max-w-2xl text-sm leading-7 sm:text-base ${
-                    hero.background === "light"
+                  className={`mt-5 max-w-2xl text-sm leading-7 sm:text-base ${hero.background === "light"
                       ? "text-[#596579]"
                       : "text-white/70"
-                  }`}
+                    }`}
                 >
                   {hero.description || event.description}
                 </p>
               )}
 
               {event.date && (
-                <p className="mt-7 inline-flex rounded-full bg-[#E87565] px-5 py-2.5 text-xs font-bold text-white">
+                <p className="mt-7 inline-flex rounded-full bg-[#E87565] px-5 py-2.5 text-xs font-semibold text-white">
                   {event.date}
                 </p>
               )}
@@ -657,15 +655,15 @@ export default function EventDetailsPage() {
           agendaItems.length ||
           agenda.imageUrl ||
           agenda.image) && (
-          <EventAgendaSection
-            eyebrow={agenda.eyebrow}
-            title={agenda.title || "Event Agenda"}
-            description={agenda.description}
-            image={agenda.imageUrl || agenda.image || ""}
-            imageAlt={agenda.imageAlt || "Event agenda"}
-            agenda={agendaItems}
-          />
-        )}
+            <EventAgendaSection
+              eyebrow={agenda.eyebrow}
+              title={agenda.title || "Event Agenda"}
+              description={agenda.description}
+              image={agenda.imageUrl || agenda.image || ""}
+              imageAlt={agenda.imageAlt || "Event agenda"}
+              agenda={agendaItems}
+            />
+          )}
 
         {/* // Existing page JSX, after Agenda */}
         <EventTemplateSections
@@ -721,7 +719,7 @@ export default function EventDetailsPage() {
         {isUpcoming && event.eventLink && (
           <section className="bg-[#172033] px-5 py-12 text-center text-white sm:px-8 sm:py-16">
             <div className="mx-auto max-w-3xl">
-              <h2 className="text-2xl font-bold sm:text-3xl">
+              <h2 className="text-2xl font-semibold sm:text-3xl">
                 Be a part of this event
               </h2>
 
@@ -739,7 +737,7 @@ export default function EventDetailsPage() {
                     ? "noopener noreferrer"
                     : undefined
                 }
-                className="mt-7 inline-flex rounded-xl bg-[#E87565] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#d85f50]"
+                className="mt-7 inline-flex rounded-xl bg-[#E87565] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#d85f50]"
               >
                 Learn More
               </a>

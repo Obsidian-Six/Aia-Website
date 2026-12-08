@@ -55,7 +55,7 @@ export default function StickyStackCards({
     <section className={`relative w-full overflow-visible ${className}`}>
       {/* Section Heading */}
       {title && (
-        <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-[#1F2937] tracking-tight text-center mb-6 font-semibold">
+        <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-[#1F2937] tracking-tight text-center mb-6 font-semibold">
           {title}
         </h2>
       )}
@@ -119,7 +119,7 @@ function StickyCard({
           {/* Title */}
           {item.title && (
             <h2
-              className={`max-w-[850px] font-sans text-[24px] font-bold leading-[1.25] tracking-[0.02em] sm:text-[17px] md:text-[20px] lg:text-[32px] xl:text-[32px] mb-5 ${item.titleClassName}
+              className={`max-w-[850px] font-sans text-[24px] font-semibold leading-[1.25] tracking-[0.02em] sm:text-[17px] md:text-[20px] lg:text-[32px] xl:text-[32px] mb-5 ${item.titleClassName}
               `}
             >
               {item.title}
