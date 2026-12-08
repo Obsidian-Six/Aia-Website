@@ -101,30 +101,38 @@ function getGoogleMapsLink(event = {}) {
   return "";
 }
 
-function EventInformation({ event = {}, onPrintInformation }) {
-  const hasInfo =
-    // informationDownloadUrl ||
-    event.date ||
-    event.venue ||
-    event.time ||
-    event.registrationLink ||
-    event.locationLink ||
-    (event.startDateTime && event.endDateTime);
+function EventInformation({
+  event = {},
+  isUpcoming = true,
+  onPrintInformation,
+}) {
+  const hasInfo = isUpcoming
+    ? event.date ||
+      event.venue ||
+      event.time ||
+      event.registrationLink ||
+      event.locationLink ||
+      (event.startDateTime && event.endDateTime)
+    : event.date || event.time;
 
   if (!hasInfo) return null;
 
-  const calendarLink = getGoogleCalendarLink(event);
-  const mapsLink = getGoogleMapsLink(event);
+  const calendarLink = isUpcoming ? getGoogleCalendarLink(event) : "";
+  const mapsLink = isUpcoming ? getGoogleMapsLink(event) : "";
 
   return (
     <div className="rounded-[9px] border border-[#F16B5C] bg-[#FFFBFA] p-5 shadow-[0_8px_25px_rgba(231,107,92,0.06)] sm:p-7">
       {event.date && (
-        <h2 className="mb-6 text-xl font-semibold leading-tight text-[#E87565]">
+        <h2
+          className={`${
+            isUpcoming || event.time ? "mb-6" : ""
+          } text-xl font-semibold leading-tight text-[#E87565]`}
+        >
           {event.date}
         </h2>
       )}
 
-      {event.venue && (
+      {isUpcoming && event.venue && (
         <div className="mb-5 flex items-start gap-4">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#D92315] to-[#F16B5C] text-white">
             <MapPin size={16} />
@@ -137,7 +145,7 @@ function EventInformation({ event = {}, onPrintInformation }) {
       )}
 
       {event.time && (
-        <div className="mb-6 flex items-center gap-4">
+        <div className={`${isUpcoming ? "mb-6" : ""} flex items-center gap-4`}>
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#D92315] to-[#F16B5C] text-white">
             <Clock3 size={19} />
           </div>
@@ -146,32 +154,34 @@ function EventInformation({ event = {}, onPrintInformation }) {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {calendarLink && (
-          <a
-            href={calendarLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-[44px] items-center justify-center rounded-[9px] border border-[#F5C8C1] bg-white px-2 py-2 text-center text-sm font-medium text-[#E87565] transition hover:bg-[#FFF1EE]"
-          >
-            <CalendarDays size={15} className="mr-2 shrink-0" />
-            Save The Date
-          </a>
-        )}
+      {isUpcoming && (calendarLink || event.registrationLink) && (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {calendarLink && (
+            <a
+              href={calendarLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-[44px] items-center justify-center rounded-[9px] border border-[#F5C8C1] bg-white px-2 py-2 text-center text-sm font-medium text-[#E87565] transition hover:bg-[#FFF1EE]"
+            >
+              <CalendarDays size={15} className="mr-2 shrink-0" />
+              Save The Date
+            </a>
+          )}
 
-        {event.registrationLink && (
-          <a
-            href={event.registrationLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-[44px] items-center justify-center rounded-[9px] bg-gradient-to-r from-[#D92315] via-[#E43C2D] to-[#F17B6D] px-2 py-2 text-center text-sm font-medium text-white transition hover:brightness-95"
-          >
-            Register Now
-          </a>
-        )}
-      </div>
+          {event.registrationLink && (
+            <a
+              href={event.registrationLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-[44px] items-center justify-center rounded-[9px] bg-gradient-to-r from-[#D92315] via-[#E43C2D] to-[#F17B6D] px-2 py-2 text-center text-sm font-medium text-white transition hover:brightness-95"
+            >
+              Register Now
+            </a>
+          )}
+        </div>
+      )}
 
-      {onPrintInformation && (
+      {isUpcoming && onPrintInformation && (
         <button
           type="button"
           onClick={onPrintInformation}
@@ -181,7 +191,7 @@ function EventInformation({ event = {}, onPrintInformation }) {
         </button>
       )}
 
-      {mapsLink && (
+      {isUpcoming && mapsLink && (
         <a
           href={mapsLink}
           target="_blank"
@@ -460,6 +470,7 @@ export default function EventIntroductionSection({
   blocks = [],
   sections = defaultSections,
   event = {},
+  isUpcoming = true,
   showEventInformation = true,
   onPrintInformation,
   partners = defaultPartners,
@@ -507,7 +518,8 @@ export default function EventIntroductionSection({
           {showEventInformation && (
             <EventInformation
               event={event}
-    onPrintInformation={onPrintInformation}
+              isUpcoming={isUpcoming}
+              onPrintInformation={onPrintInformation}
             />
           )}
           <PartnerCard partners={partners} />

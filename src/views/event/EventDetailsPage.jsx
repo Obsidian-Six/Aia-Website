@@ -629,12 +629,13 @@ export default function EventDetailsPage() {
             description={introduction.description}
             blocks={introductionBlocks}
             sections={introductionSections}
-            showEventInformation={isUpcoming}
+            isUpcoming={isUpcoming}
+            showEventInformation
             onPrintInformation={isUpcoming ? () => requestDownload("information") : undefined}
             event={{
               date: eventDate,
               title: eventTitle,
-              time: eventTime,
+              time: eventTime || printableTime,
               venue: eventVenue,
               startDateTime,
               endDateTime,
