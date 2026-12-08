@@ -2276,10 +2276,19 @@ export default function AddEvent({
                         <button type="button" onClick={() => removeAgendaItem(index)} className="rounded-lg p-2 text-red-600 hover:bg-red-50"><Trash2 className="h-4 w-4" /></button>
                       </div>
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <input className={inputClass} value={item.time} onChange={(e) => updateAgendaItem(index, "time", e.target.value)} placeholder="10:00 AM" />
-                        <input className={inputClass} value={item.title} onChange={(e) => updateAgendaItem(index, "title", e.target.value)} placeholder="Session title" />
+                        <div>
+                          <FieldLabel>Session Time (Optional)</FieldLabel>
+                          <input className={inputClass} value={item.time} onChange={(e) => updateAgendaItem(index, "time", e.target.value)} placeholder="10:00 AM" />
+                        </div>
+                        <div>
+                          <FieldLabel>Session Title</FieldLabel>
+                          <input className={inputClass} value={item.title} onChange={(e) => updateAgendaItem(index, "title", e.target.value)} placeholder="Session title" />
+                        </div>
                       </div>
-                      <textarea rows={2} className={inputClass} value={item.description || ""} onChange={(e) => updateAgendaItem(index, "description", e.target.value)} placeholder="Session description (optional)" />
+                      <div>
+                        <FieldLabel>Session Description (Optional)</FieldLabel>
+                        <textarea rows={2} className={inputClass} value={item.description || ""} onChange={(e) => updateAgendaItem(index, "description", e.target.value)} placeholder="Session description (optional)" />
+                      </div>
                       <div className="space-y-2">
                         <FieldLabel>Agenda Item Link (Optional)</FieldLabel>
                         <input type="text" className={inputClass} value={item.link || ""} onChange={(e) => updateAgendaItem(index, "link", e.target.value)} placeholder="https://example.com or /workshop-details" />

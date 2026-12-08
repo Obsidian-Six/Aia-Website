@@ -188,13 +188,15 @@ export default function EventDetailsPage() {
 
   // AGENDA DATA
 
-  const originalAgenda = agenda.items || [];
-  const agendaItems = isUpcoming ? originalAgenda : originalAgenda.filter((item) => {
+  const agendaItems = (agenda.items || []).filter((item) => {
+    if (!item) return false;
     const link = item.link?.trim();
-    if (link && [eventInfo.registrationLink, eventInfo.saveDateLink].some((value) => value?.trim() === link)) {
-      return false;
-    }
-    return !/\b(register(?: now| here)?|registration(?: link)?|save (?:the )?date)\b/i.test(item.title || "");
+    return Boolean(
+      item.title?.trim() ||
+        item.description?.trim() ||
+        item.time?.trim() ||
+        (link && link !== "#"),
+    );
   });
 
   // ADDITIONAL CONTENT SECTIONS
@@ -650,7 +652,8 @@ export default function EventDetailsPage() {
             EVENT AGENDA
         ====================================== */}
 
-        {(agenda.title ||
+        {(agenda.eyebrow ||
+          agenda.title ||
           agenda.description ||
           agendaItems.length ||
           agenda.imageUrl ||
