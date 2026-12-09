@@ -8461,10 +8461,11 @@ async function readEventSections(
       images.delete(field);
     }
 
+    const customPdfName = trim(inputCard?.pdfFileName).replace(/\.(pdf|pptx?)$/i, "").trim();
     if (pdfField) {
       const hasDirectPdf = Boolean(inputCard?.directPdfUrl || inputCard?.directPdfPublicId);
       if (pdfFile) {
-        pendingPdfUploads.push({ file: pdfFile, card });
+        pendingPdfUploads.push({ file: pdfFile, card, customPdfName });
         pdfFiles.delete(pdfField);
       } else if (hasDirectPdf) {
         if (!isValidCloudinaryAssetUrl(inputCard.directPdfUrl, inputCard.directPdfPublicId)) {
@@ -8473,11 +8474,11 @@ async function readEventSections(
         const directPublicId = trim(inputCard.directPdfPublicId);
         uploadedPdfIds.push(directPublicId);
         card.pdfPublicId = directPublicId;
-        card.pdfFileName = trim(inputCard.pdfFileName) || `${name}.pdf`;
+        card.pdfFileName = customPdfName || trim(name).replace(/\.(pdf|pptx?)$/i, "").trim() || "Document";
         card.hasPdf = true;
       } else if (!inputCard?.removePdf && oldCard?.pdfPublicId) {
         card.pdfPublicId = oldCard.pdfPublicId;
-        card.pdfFileName = oldCard.pdfFileName || "";
+        card.pdfFileName = customPdfName || trim(oldCard.pdfFileName).replace(/\.(pdf|pptx?)$/i, "").trim() || "";
         card.hasPdf = true;
       }
     }
@@ -8515,7 +8516,7 @@ async function readEventSections(
     card.imagePublicId = result.publicId;
   }
 
-  for (const { file, card } of pendingPdfUploads) {
+  for (const { file, card, customPdfName } of pendingPdfUploads) {
     const result = await cloudinary.uploader.upload(file.path, {
       resource_type: "raw",
       type: "authenticated",
@@ -8527,7 +8528,7 @@ async function readEventSections(
     });
     uploadedPdfIds.push(result.public_id);
     card.pdfPublicId = result.public_id;
-    card.pdfFileName = file.originalname;
+    card.pdfFileName = customPdfName || trim(file.originalname).replace(/\.(pdf|pptx?)$/i, "").trim() || "Document";
     card.hasPdf = true;
   }
 
@@ -8538,11 +8539,13 @@ const resourceIds = (content) => (content?.resources || [])
   .map((item) => item.publicId)
   .filter(Boolean);
 
+const stripDocExtension = (value = "") => trim(value).replace(/\.(pdf|pptx?)$/i, "").trim();
+
 async function readEventContent(req, previous, uploadedIds) {
   const files = new Map();
   for (const file of (req.files || []).filter((entry) => isEventResource(entry.fieldname))) {
-    if (files.has(file.fieldname) || !eventResourceType(file) || file.size > MAX_BROCHURE_SIZE) {
-      throw invalid("Each event resource must be one PDF, PPT or PPTX file up to 20 MB.");
+    if (files.has(file.fieldname) || eventResourceType(file) !== "pdf" || file.size > MAX_BROCHURE_SIZE) {
+      throw invalid("Each event resource must be one PDF file up to 20 MB.");
     }
     files.set(file.fieldname, file);
   }
@@ -8573,15 +8576,40 @@ async function readEventContent(req, previous, uploadedIds) {
     return { ...entry, url };
   });
 
+  const storedResources = previous?.resources || [];
+  const renameMap = new Map();
+  if (input.renamedResources !== undefined) {
+    if (!Array.isArray(input.renamedResources)) throw invalid("Invalid renamed resources list.");
+    for (const entry of input.renamedResources) {
+      const cleanTitle = stripDocExtension(entry?.title);
+      if (!cleanTitle) throw invalid("Each renamed PDF requires a title.");
+      if (entry?._id != null && entry._id !== "" && String(entry._id) !== "undefined") {
+        renameMap.set(`id:${String(entry._id)}`, cleanTitle);
+      }
+      if (trim(entry?.publicId)) renameMap.set(`pub:${trim(entry.publicId)}`, cleanTitle);
+      if (trim(entry?.fileName)) renameMap.set(`file:${trim(entry.fileName)}`, cleanTitle);
+    }
+  }
+  const applyRenames = (list) => list.map((item) => {
+    const plain = item?.toObject ? item.toObject() : { ...item };
+    const nextTitle = (plain._id != null && renameMap.get(`id:${String(plain._id)}`))
+      || (plain.publicId && renameMap.get(`pub:${plain.publicId}`))
+      || (plain.fileName && renameMap.get(`file:${plain.fileName}`));
+    if (!nextTitle) return item;
+    return { ...plain, title: nextTitle, fileName: nextTitle };
+  });
+
   const incremental = input.removedResourceIds !== undefined || input.removedLegacyPdfs !== undefined;
   if (input.resources === undefined) {
     if (files.size || incremental) throw invalid("Resource edits require matching entries.");
+    if (renameMap.size) {
+      return { highlights, takeaways, videos, resources: applyRenames(storedResources) };
+    }
     return { highlights, takeaways, videos };
   }
 
   if (!Array.isArray(input.resources)) throw invalid("Invalid event resources.");
 
-  const storedResources = previous?.resources || [];
   const previousResources = new Map(storedResources.map((item) => [String(item._id), item]));
   const removed = new Set();
   if (incremental) {
@@ -8627,8 +8655,8 @@ async function readEventContent(req, previous, uploadedIds) {
     const entry = { ...summary(item), type: item.type };
     const field = `eventResource_${index}`;
     const file = files.get(field);
-    if (incremental && (!["pdf", "presentation"].includes(entry.type) || !file || item._id != null)) {
-      throw invalid("Each new resource requires a PDF, PPT or PPTX file.");
+    if (incremental && (entry.type !== "pdf" || !file || item._id != null)) {
+      throw invalid("Each new resource must be a PDF file.");
     }
 
     const old = previousResources.get(String(item._id ?? ""));
@@ -8638,8 +8666,8 @@ async function readEventContent(req, previous, uploadedIds) {
       if (!entry.url || file) throw invalid("External resources require a URL.");
     } else if (entry.type === "pdf" || entry.type === "presentation") {
       if (file) {
-        if (eventResourceType(file) !== entry.type) {
-          throw invalid("Uploaded file does not match the selected resource type.");
+        if (entry.type !== "pdf" || eventResourceType(file) !== "pdf") {
+          throw invalid("Event resources must be PDF files only.");
         }
         pending.push({ file, entry });
         files.delete(field);
@@ -8647,8 +8675,10 @@ async function readEventContent(req, previous, uploadedIds) {
         if (old?.type !== entry.type) {
           throw invalid(`"${entry.title}" could not be matched to an existing resource. Reopen the event before editing its PDFs.`);
         }
+        const renamed = stripDocExtension(entry.title);
         entry.publicId = old.publicId;
-        entry.fileName = old.fileName;
+        entry.title = renamed || stripDocExtension(old.title || old.fileName) || "Document";
+        entry.fileName = entry.title;
       }
     } else {
       throw invalid("Invalid event resource type.");
@@ -8668,8 +8698,10 @@ async function readEventContent(req, previous, uploadedIds) {
       overwrite: false,
     });
     uploadedIds.push(result.public_id);
+    const cleanTitle = stripDocExtension(entry.title) || stripDocExtension(file.originalname) || "Document";
+    entry.title = cleanTitle;
     entry.publicId = result.public_id;
-    entry.fileName = file.originalname;
+    entry.fileName = cleanTitle;
   }
 
   return {
@@ -8677,7 +8709,7 @@ async function readEventContent(req, previous, uploadedIds) {
     takeaways,
     videos,
     resources: incremental
-      ? [...storedResources.filter((item, index) => !removed.has(index)), ...resources]
+      ? [...applyRenames(storedResources.filter((item, index) => !removed.has(index))), ...resources]
       : resources,
   };
 }
@@ -9559,7 +9591,7 @@ async function sendAllEventPdfs(event, res) {
       });
 
       const extension = resolvePresentationExtension(resource);
-      const title = (resource.fileName || resource.title || "presentation")
+      const title = (resource.title || resource.fileName || "presentation")
         .replace(/\.(pdf|pptx?)$/i, "")
         .replace(/[^a-zA-Z0-9 ._-]/g, "_")
         .trim()
@@ -9635,8 +9667,8 @@ export const downloadEventContent = async (req, res) => {
         return res.status(502).json({ success: false, message: "Unable to retrieve the event resource." });
       }
       const extension = resolvePresentationExtension(resource);
-      const baseName = (resource.fileName || resource.title || "event-resource").replace(/[^a-zA-Z0-9 ._-]/g, "_");
-      const safeFileName = /\.(pdf|pptx?)$/i.test(baseName) ? baseName : `${baseName}${extension}`;
+      const baseName = stripDocExtension(resource.title || resource.fileName || "event-resource").replace(/[^a-zA-Z0-9 ._-]/g, "_");
+      const safeFileName = `${baseName || "event-resource"}${extension}`;
       const mimeMap = {
         ".pdf": "application/pdf",
         ".ppt": "application/vnd.ms-powerpoint",

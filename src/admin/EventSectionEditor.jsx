@@ -267,7 +267,7 @@ function CardFields({ card, update, remove, gallery }) {
                 setError("");
                 update({
                   pdfFile,
-                  pdfFileName: pdfFile.name,
+                  pdfFileName: String(pdfFile.name || "").replace(/\.(pdf|pptx?)$/i, "").trim() || "Document",
                   removePdf: false,
                   hasPdf: true,
                 });
@@ -275,24 +275,36 @@ function CardFields({ card, update, remove, gallery }) {
             />
           </label>
           {(card.pdfFile || (card.hasPdf && !card.removePdf)) && (
-            <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700">
-              <span className="truncate font-medium">
-                {card.pdfFile?.name || card.pdfFileName || "Uploaded PDF"}
-              </span>
-              <button
-                type="button"
-                className="shrink-0 font-semibold text-[#C9452E] hover:underline"
-                onClick={() =>
-                  update({
-                    pdfFile: null,
-                    pdfFileName: "",
-                    removePdf: true,
-                    hasPdf: false,
-                  })
-                }
-              >
-                Remove PDF
-              </button>
+            <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
+              <div className="flex items-center justify-between gap-2">
+                <span className="truncate font-medium text-slate-500">
+                  {card.pdfFile?.name ? `Selected file: ${card.pdfFile.name}` : "Saved PDF"}
+                </span>
+                <button
+                  type="button"
+                  className="shrink-0 font-semibold text-[#C9452E] hover:underline"
+                  onClick={() =>
+                    update({
+                      pdfFile: null,
+                      pdfFileName: "",
+                      removePdf: true,
+                      hasPdf: false,
+                    })
+                  }
+                >
+                  Remove PDF
+                </button>
+              </div>
+              <label className="block text-sm font-medium text-[#263247]">
+                PDF Display Name (shown on website without .pdf)
+                <input
+                  className={`${input} mt-1 bg-white`}
+                  type="text"
+                  value={card.pdfFileName || ""}
+                  placeholder="Enter PDF display name"
+                  onChange={(event) => update({ pdfFileName: event.target.value })}
+                />
+              </label>
             </div>
           )}
         </div>
@@ -317,11 +329,14 @@ function CardList({ cards, onChange, gallery = false }) {
   );
 }
 
+const stripPdfExtension = (value = "") => String(value || "").trim().replace(/\.(pdf|pptx?)$/i, "").trim();
+
 export function loadEventSections(sections = {}) {
   sections = sections || {};
   const withKey = (item) => ({ ...item, key: item._id || crypto.randomUUID() });
   const withCardKey = (item) => ({
     ...withKey(item),
+    pdfFileName: stripPdfExtension(item.pdfFileName),
     hasPdf: Boolean(item.hasPdf || item.pdfPublicId),
   });
   return {
@@ -370,6 +385,7 @@ export async function appendEventSections(formData, sections, { allowDraft = fal
     };
 
     if (pdfField) {
+      const customPdfName = stripPdfExtension(pdfFileName);
       if (pdfFile) {
         if (pdfFile.size > SERVERLESS_SAFE_FILE_BYTES) {
           const uploaded = await uploadMediaDirectToCloudinary({
@@ -381,15 +397,15 @@ export async function appendEventSections(formData, sections, { allowDraft = fal
           });
           payload.directPdfUrl = uploaded.url;
           payload.directPdfPublicId = uploaded.publicId;
-          payload.pdfFileName = uploaded.originalName;
+          payload.pdfFileName = customPdfName || stripPdfExtension(uploaded.originalName) || "Document";
         } else {
           formData.append(pdfField, pdfFile);
-          payload.pdfFileName = pdfFile.name;
+          payload.pdfFileName = customPdfName || stripPdfExtension(pdfFile.name) || "Document";
         }
       } else if (removePdf) {
         payload.removePdf = true;
-      } else if (pdfFileName) {
-        payload.pdfFileName = pdfFileName;
+      } else if (customPdfName) {
+        payload.pdfFileName = customPdfName;
       }
     }
 

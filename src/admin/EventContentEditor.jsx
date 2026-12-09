@@ -298,9 +298,18 @@ const kinds = {
   videos: "Video Recordings",
 };
 
+const stripDocExtension = (value = "") => String(value || "").trim().replace(/\.(pdf|pptx?)$/i, "").trim();
+
 export function loadEventContent(content) {
   const loaded = Object.fromEntries(Object.keys(kinds).map((key) => [
-    key, (content?.[key] || []).map((item) => ({ ...item, key: item._id || crypto.randomUUID() })),
+    key,
+    (content?.[key] || []).map((item) => ({
+      ...item,
+      ...(key === "resources" && ["pdf", "presentation"].includes(item.type)
+        ? { title: stripDocExtension(item.title || item.fileName) }
+        : {}),
+      key: item._id || crypto.randomUUID(),
+    })),
   ]));
   return { ...loaded, originalResources: loaded.resources };
 }
@@ -321,8 +330,28 @@ export function appendEventContent(formData, content, { allowDraft = false } = {
   }
 
   const selectedKeys = new Set(content.resources.map((item) => item.key));
+  const originalByKey = new Map((content.originalResources || []).map((item) => [item.key, item]));
   const removed = (content.originalResources || []).filter((item) => !selectedKeys.has(item.key));
   const selected = content.resources.filter((item) => item.file);
+  const renamedResources = content.resources
+    .filter((item) => !item.file && selectedKeys.has(item.key) && originalByKey.has(item.key))
+    .map((item) => {
+      const original = originalByKey.get(item.key);
+      const cleanTitle = stripDocExtension(item.title);
+      if (!cleanTitle) {
+        throw new Error("Each uploaded PDF needs a display name.");
+      }
+      const originalTitle = stripDocExtension(original?.title || original?.fileName);
+      if (cleanTitle === originalTitle) return null;
+      return {
+        _id: item._id,
+        publicId: item.publicId,
+        fileName: item.fileName,
+        title: cleanTitle,
+      };
+    })
+    .filter(Boolean);
+
   if (selected.length || removed.length) {
     payload.removedResourceIds = removed
       .filter((item) => item._id != null)
@@ -333,16 +362,22 @@ export function appendEventContent(formData, content, { allowDraft = false } = {
         publicId, fileName, title,
       }));
     }
-    payload.resources = selected.map(({ file, title, type }, index) => {
+    payload.resources = selected.map(({ file, title }, index) => {
+      const cleanTitle = stripDocExtension(title) || stripDocExtension(file.name) || "Document";
       formData.append(`eventResource_${index}`, file);
-      return { title, type };
+      return { title: cleanTitle, type: "pdf" };
     });
+  }
+  if (renamedResources.length) {
+    payload.renamedResources = renamedResources;
   }
 
   formData.append("eventContent", JSON.stringify(payload));
 }
 
 export default function EventContentEditor({ value, onChange }) {
+  const [resourceError, setResourceError] = React.useState("");
+
   return (
     <section className="space-y-6 rounded-xl border bg-slate-50 p-5">
       {Object.entries(kinds).map(([key, label]) => {
@@ -355,34 +390,60 @@ export default function EventContentEditor({ value, onChange }) {
             {key === "resources" ? (
               <>
                 <label className="block space-y-1 text-sm font-medium">
-                  <span>Add PDFs or PowerPoint files from your computer</span>
+                  <span>Add PDFs from your computer (PDF only)</span>
                   <input
                     className="block w-full text-sm"
                     type="file"
-                    accept=".pdf,.ppt,.pptx"
+                    accept="application/pdf,.pdf"
                     multiple
                     onChange={(event) => {
-                      const files = Array.from(event.target.files || []).filter((file) => /\.(pdf|pptx?)$/i.test(file.name));
+                      const allFiles = Array.from(event.target.files || []);
+                      const files = allFiles.filter(
+                        (file) => /\.pdf$/i.test(file.name) && (!file.type || file.type === "application/pdf")
+                      );
                       event.target.value = "";
+                      setResourceError(
+                        files.length < allFiles.length ? "Only PDF files are allowed. Non-PDF files were skipped." : ""
+                      );
                       if (!files.length) return;
                       update([...value.resources, ...files.map((file) => ({
                         key: crypto.randomUUID(),
-                        title: file.name.replace(/\.(pdf|pptx?)$/i, "").trim() || file.name,
+                        title: stripDocExtension(file.name) || "Document",
                         description: "",
-                        type: /\.pdf$/i.test(file.name) ? "pdf" : "presentation",
+                        type: "pdf",
                         file,
                       }))]);
                     }}
                   />
                 </label>
-                {value.resources.filter((item) => ["pdf", "presentation"].includes(item.type)).map((item) => (
-                  <div key={item.key} className="flex items-center justify-between gap-3 rounded-lg border bg-white p-3">
-                    <span className="min-w-0 break-all text-sm">{item.file?.name || item.fileName || item.title}</span>
-                    <button type="button" className={action} onClick={() => update(value.resources.filter((entry) => entry.key !== item.key))}>
-                      Remove
-                    </button>
-                  </div>
-                ))}
+                {resourceError && <p role="alert" className="text-sm text-red-700">{resourceError}</p>}
+                {value.resources.filter((item) => ["pdf", "presentation"].includes(item.type)).map((item) => {
+                  const patch = (changes) => update(value.resources.map((entry) => (
+                    entry.key === item.key ? { ...entry, ...changes } : entry
+                  )));
+                  return (
+                    <div key={item.key} className="space-y-2 rounded-lg border bg-white p-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="min-w-0 break-all text-xs text-slate-500">
+                          {item.file?.name ? `Selected file: ${item.file.name}` : "Saved PDF"}
+                        </span>
+                        <button type="button" className={action} onClick={() => update(value.resources.filter((entry) => entry.key !== item.key))}>
+                          Remove
+                        </button>
+                      </div>
+                      <label className="block text-sm font-medium text-[#263247]">
+                        PDF Display Name (shown on website without .pdf)
+                        <input
+                          className={`${input} mt-1`}
+                          type="text"
+                          value={item.title || ""}
+                          placeholder="Enter PDF display name"
+                          onChange={(e) => patch({ title: e.target.value })}
+                        />
+                      </label>
+                    </div>
+                  );
+                })}
               </>
             ) : (
               <>

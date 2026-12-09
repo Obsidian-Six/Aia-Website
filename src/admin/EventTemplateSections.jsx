@@ -241,6 +241,10 @@ function EventCard({ card, speaker, onDownloadPdf }) {
   if (showPdfButton) {
     const TextTag = href ? "a" : "div";
     const ImageTag = href ? "a" : "div";
+    const displayPdfName = String(card.pdfFileName || "")
+      .trim()
+      .replace(/\.(pdf|pptx?)$/i, "")
+      .trim();
 
     return (
       <article className="group block min-w-0 overflow-hidden rounded-lg">
@@ -260,11 +264,12 @@ function EventCard({ card, speaker, onDownloadPdf }) {
           <button
             type="button"
             onClick={() => onDownloadPdf(card)}
-            aria-label={`Download PDF for ${card.name || "gallery item"}`}
-            title={card.pdfFileName ? `Download ${card.pdfFileName}` : "Download PDF"}
-            className="print:hidden inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#F5C8C1] bg-white text-[#C9452E] transition hover:bg-[#FFF1EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E25238]"
+            aria-label={displayPdfName ? `Download ${displayPdfName}` : `Download PDF for ${card.name || "gallery item"}`}
+            title={displayPdfName ? `Download ${displayPdfName}` : "Download PDF"}
+            className="print:hidden inline-flex max-w-[55%] shrink-0 items-center gap-1.5 rounded-lg border border-[#F5C8C1] bg-white px-2.5 py-2 text-xs font-semibold text-[#C9452E] transition hover:bg-[#FFF1EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E25238]"
           >
-            <Download size={17} aria-hidden="true" />
+            <Download size={14} className="shrink-0" aria-hidden="true" />
+            <span className="truncate">{displayPdfName || "Download"}</span>
           </button>
         </div>
       </article>

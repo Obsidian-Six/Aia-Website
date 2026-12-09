@@ -80,14 +80,11 @@ export default function EventDownloadSections({
     ["pdf", "presentation"].includes(item.type)
   );
   const hasPdfs = downloadableResources.length > 0;
-
-  const getResourceFormatLabel = (item) => {
-    const fileName = String(item?.fileName || "").toLowerCase();
-    if (fileName.endsWith(".pptx")) return "PPTX";
-    if (fileName.endsWith(".ppt")) return "PPT";
-    if (fileName.endsWith(".pdf") || item?.type === "pdf") return "PDF";
-    return "PPTX";
-  };
+  const stripPdfExtension = (value = "") =>
+    String(value || "")
+      .trim()
+      .replace(/\.(pdf|pptx?)$/i, "")
+      .trim();
 
   function getYouTubeVideoId(value) {
     try {
@@ -279,7 +276,7 @@ export default function EventDownloadSections({
                 <span className="flex-1 text-left">
                   Presentations (All Sessions)
                   <span className="block text-xs font-normal text-slate-600">
-                    ZIP · All Presentations
+                    ZIP · All PDFs
                   </span>
                 </span>
                 <Download size={18} aria-hidden="true" />
@@ -293,11 +290,12 @@ export default function EventDownloadSections({
                 Individual Presentations & Resources
               </h3>
               <p className="mt-1 text-xs text-slate-600 sm:text-sm">
-                Download individual session PDFs and presentations.
+                Download individual session PDFs.
               </p>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {downloadableResources.map((item, index) => {
-                  const format = getResourceFormatLabel(item);
+                  const displayName =
+                    stripPdfExtension(item.title || item.fileName) || `Presentation ${index + 1}`;
                   return (
                     <button
                       key={item.downloadId || item._id || index}
@@ -306,15 +304,15 @@ export default function EventDownloadSections({
                       className="group flex min-h-11 items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 text-left transition hover:border-[#F5C8C1] hover:bg-[#FFF8F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E25238]"
                     >
                       <span className="inline-flex h-9 w-11 shrink-0 items-center justify-center rounded-md bg-[#FFF1EE] text-xs font-semibold text-[#C9452E]">
-                        {format}
+                        PDF
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-semibold text-[#263247] group-hover:text-[#C9452E]">
-                          {item.title || item.fileName || `Presentation ${index + 1}`}
+                          {displayName}
                         </span>
-                        <span className="block truncate text-xs text-slate-500">
-                          {item.fileName || `${format} Document`}
-                        </span>
+                        {/* <span className="block truncate text-xs text-slate-500">
+                          PDF Document
+                        </span> */}
                       </span>
                       <Download
                         size={18}

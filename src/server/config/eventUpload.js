@@ -334,9 +334,7 @@ export const isGalleryCardPdf = (field) => /^galleryPdf_\d+_\d+$/.test(field);
 
 export function eventResourceType(file) {
   const extension = path.extname(file.originalname).toLowerCase();
-  if (extension === ".pdf" && file.mimetype === "application/pdf") return "pdf";
-  if (extension === ".ppt" && file.mimetype === "application/vnd.ms-powerpoint") return "presentation";
-  if (extension === ".pptx" && file.mimetype === "application/vnd.openxmlformats-officedocument.presentationml.presentation") return "presentation";
+  if (extension === ".pdf" && pdfMimes.has(String(file.mimetype || "").toLowerCase())) return "pdf";
   return "";
 }
 
@@ -345,7 +343,7 @@ const fileFilter = (_req, file, cb) => {
 
   if (isEventResource(file.fieldname)) {
     if (eventResourceType(file)) return cb(null, true);
-    return cb(badUpload("Event resources must be PDF, PPT or PPTX files."));
+    return cb(badUpload("Event resources must be PDF files only."));
   }
 
   if (isGalleryCardPdf(file.fieldname)) {
