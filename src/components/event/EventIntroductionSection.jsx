@@ -113,7 +113,7 @@ function EventInformation({
       event.registrationLink ||
       event.locationLink ||
       (event.startDateTime && event.endDateTime)
-    : event.date || event.time;
+    : event.date;
 
   if (!hasInfo) return null;
 
@@ -125,7 +125,7 @@ function EventInformation({
       {event.date && (
         <h2
           className={`${
-            isUpcoming || event.time ? "mb-6" : ""
+            isUpcoming ? "mb-6" : ""
           } text-xl font-semibold leading-tight text-[#E87565]`}
         >
           {event.date}
@@ -144,8 +144,8 @@ function EventInformation({
         </div>
       )}
 
-      {event.time && (
-        <div className={`${isUpcoming ? "mb-6" : ""} flex items-center gap-4`}>
+      {isUpcoming && event.time && (
+        <div className="mb-6 flex items-center gap-4">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#D92315] to-[#F16B5C] text-white">
             <Clock3 size={19} />
           </div>

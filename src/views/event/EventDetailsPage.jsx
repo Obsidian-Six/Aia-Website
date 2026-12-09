@@ -635,7 +635,7 @@ export default function EventDetailsPage() {
             event={{
               date: eventDate,
               title: eventTitle,
-              time: eventTime || printableTime,
+              time: isUpcoming ? eventTime || printableTime : "",
               venue: eventVenue,
               startDateTime,
               endDateTime,

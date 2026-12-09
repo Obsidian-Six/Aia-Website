@@ -7951,6 +7951,7 @@ const cleanDetailPage = (value = {}) => {
       title: hero.title || "",
       subtitle: hero.subtitle || "",
       description: hero.description || "",
+      image: hero.imageUrl || hero.image || "",
       imageUrl: hero.imageUrl || hero.image || "",
       imagePublicId: hero.imagePublicId || "",
       imageAlt: hero.imageAlt || "",
@@ -7984,6 +7985,7 @@ const cleanDetailPage = (value = {}) => {
       eyebrow: agenda.eyebrow || "",
       title: agenda.title || "",
       description: agenda.description || "",
+      image: agenda.imageUrl || agenda.image || "",
       imageUrl: agenda.imageUrl || agenda.image || "",
       imagePublicId: agenda.imagePublicId || "",
       imageAlt: agenda.imageAlt || "",
@@ -8046,20 +8048,48 @@ const uploadDetailImages = async (
       folder: `${EVENT_FOLDER}/Detail-Heroes`,
       currentPublicId: oldHero.imagePublicId,
       onSuccess: (result) => {
+        detailPage.hero.image = result.url;
         detailPage.hero.imageUrl = result.url;
         detailPage.hero.imagePublicId = result.publicId;
       },
     });
+
+    if (!files.heroImage) {
+      if (!detailPage.hero.imageUrl) {
+        detailPage.hero.image = "";
+        detailPage.hero.imagePublicId = "";
+      }
+      if (
+        oldHero.imagePublicId &&
+        detailPage.hero.imagePublicId !== oldHero.imagePublicId
+      ) {
+        oldImagesToDelete.push(oldHero.imagePublicId);
+      }
+    }
 
     await uploadAndReplace({
       file: files.agendaImage,
       folder: `${EVENT_FOLDER}/Agendas`,
       currentPublicId: oldAgenda.imagePublicId,
       onSuccess: (result) => {
+        detailPage.agenda.image = result.url;
         detailPage.agenda.imageUrl = result.url;
         detailPage.agenda.imagePublicId = result.publicId;
       },
     });
+
+    if (!files.agendaImage) {
+      if (!detailPage.agenda.imageUrl) {
+        detailPage.agenda.image = "";
+        detailPage.agenda.imagePublicId = "";
+      }
+      if (
+        oldAgenda.imagePublicId &&
+        detailPage.agenda.imagePublicId !== oldAgenda.imagePublicId
+      ) {
+        oldImagesToDelete.push(oldAgenda.imagePublicId);
+      }
+    }
 
     const oldBlocks = oldDetailPage?.introduction?.blocks || [];
 
@@ -8082,23 +8112,44 @@ const uploadDetailImages = async (
           });
 
           if (!file) {
-            nextBlock.imageUrl =
-              nextBlock.imageUrl ||
-              nextBlock.image ||
-              oldBlock.imageUrl ||
-              oldBlock.image ||
-              "";
+            if (
+              nextBlock.imageUrl === undefined &&
+              nextBlock.image === undefined
+            ) {
+              nextBlock.imageUrl =
+                oldBlock.imageUrl || oldBlock.image || "";
+            } else {
+              nextBlock.imageUrl =
+                nextBlock.imageUrl || nextBlock.image || "";
+            }
 
-            nextBlock.imagePublicId =
-              nextBlock.imagePublicId ||
-              oldBlock.imagePublicId ||
-              "";
+            nextBlock.image = nextBlock.imageUrl;
+
+            if (!nextBlock.imageUrl) {
+              nextBlock.imagePublicId = "";
+            } else if (nextBlock.imagePublicId === undefined) {
+              nextBlock.imagePublicId = oldBlock.imagePublicId || "";
+            }
           }
 
           return nextBlock;
         }
       )
     );
+
+    const retainedIntroPublicIds = new Set(
+      (detailPage.introduction.blocks || [])
+        .map((block) => block?.imagePublicId)
+        .filter(Boolean)
+    );
+    for (const oldBlock of oldBlocks) {
+      if (
+        oldBlock?.imagePublicId &&
+        !retainedIntroPublicIds.has(oldBlock.imagePublicId)
+      ) {
+        oldImagesToDelete.push(oldBlock.imagePublicId);
+      }
+    }
 
     const oldSections = oldDetailPage?.contentSections || [];
 
@@ -8121,23 +8172,44 @@ const uploadDetailImages = async (
           });
 
           if (!file) {
-            nextSection.imageUrl =
-              nextSection.imageUrl ||
-              nextSection.image ||
-              oldSection.imageUrl ||
-              oldSection.image ||
-              "";
+            if (
+              nextSection.imageUrl === undefined &&
+              nextSection.image === undefined
+            ) {
+              nextSection.imageUrl =
+                oldSection.imageUrl || oldSection.image || "";
+            } else {
+              nextSection.imageUrl =
+                nextSection.imageUrl || nextSection.image || "";
+            }
 
-            nextSection.imagePublicId =
-              nextSection.imagePublicId ||
-              oldSection.imagePublicId ||
-              "";
+            nextSection.image = nextSection.imageUrl;
+
+            if (!nextSection.imageUrl) {
+              nextSection.imagePublicId = "";
+            } else if (nextSection.imagePublicId === undefined) {
+              nextSection.imagePublicId = oldSection.imagePublicId || "";
+            }
           }
 
           return nextSection;
         }
       )
     );
+
+    const retainedSectionPublicIds = new Set(
+      (detailPage.contentSections || [])
+        .map((section) => section?.imagePublicId)
+        .filter(Boolean)
+    );
+    for (const oldSection of oldSections) {
+      if (
+        oldSection?.imagePublicId &&
+        !retainedSectionPublicIds.has(oldSection.imagePublicId)
+      ) {
+        oldImagesToDelete.push(oldSection.imagePublicId);
+      }
+    }
 
     const uploadPartnerLogos = async ({
       items = [],

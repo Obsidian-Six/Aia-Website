@@ -5,7 +5,7 @@ import { getFeaturedHighlights } from "../services/api";
 import Link from "next/link";
 import OptimizedImage from "@/components/common/OptimizedImage";
 
-const arrowClass = "grid h-10 w-10 place-items-center rounded-full bg-white text-[#172033] shadow-md hover:bg-[#E25238] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+const arrowClass = "grid h-8 w-8 place-items-center rounded-full border border-slate-200 bg-white text-[#172033] transition hover:border-[#E25238] hover:bg-[#E25238] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172033]";
 
 function CompanySlider({ companies, label }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -16,41 +16,69 @@ function CompanySlider({ companies, label }) {
   const move = (direction) => setActiveIndex((current) => (current + direction + count) % count);
 
   return (
-    <article aria-label={label} className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#172033]">
-        <OptimizedImage src={company.bannerUrl} alt={company.bannerAlt || ""} loading="lazy" decoding="async"
-          className="absolute inset-0 h-full w-full object-contain" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#101C2D] via-[#101C2D]/40 to-transparent" />
-        {count > 1 && (
-          <div className="absolute inset-x-3 top-1/2 z-10 flex -translate-y-1/2 justify-between sm:inset-x-4">
-            <button type="button" className={arrowClass} onClick={() => move(-1)} aria-label="Previous company"><ChevronLeft size={21} aria-hidden="true" /></button>
-            <button type="button" className={arrowClass} onClick={() => move(1)} aria-label="Next company"><ChevronRight size={21} aria-hidden="true" /></button>
+    <article aria-label={label} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      {/* Clean image area with dark blue card background, no overlay or text */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#172033]">
+        <OptimizedImage
+          src={company.bannerUrl}
+          alt={company.name || "Sponsored company"}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-contain"
+        />
+      </div>
+
+      {/* Content and controls placed strictly below the image */}
+      <div className="flex flex-1 flex-col justify-between gap-4 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="min-w-0 flex-1" aria-live="polite">
+            <h3 className="text-base font-semibold text-[#172033]">{company.name}</h3>
+            {company.description && (
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">{company.description}</p>
+            )}
           </div>
-        )}
-        <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
-          <p className="text-sm font-medium text-white/85">{company.name}</p>
-          {company.headline && <p className="mt-2 max-w-xs text-xl font-semibold leading-tight sm:text-2xl">{company.headline}</p>}
-          {count > 1 && (
-            <div className="mt-4 flex max-w-full items-center gap-1 overflow-x-auto">
+          {company.linkUrl && (
+            <Link
+              href={company.linkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#C9452E] hover:underline"
+            >
+              Know More <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          )}
+        </div>
+
+        {count > 1 && (
+          <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
+            <div className="flex max-w-full items-center gap-1.5 overflow-x-auto">
               {companies.map((item, dotIndex) => (
-                <button key={item._id} type="button" aria-label={`Show ${item.name}`} aria-pressed={index === dotIndex}
-                  onClick={() => setActiveIndex(dotIndex)} className="grid h-8 w-8 shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-white">
-                  <span aria-hidden="true" className={`h-2.5 rounded-full transition-all ${index === dotIndex ? "w-5 bg-[#E25238]" : "w-2.5 bg-white/70"}`} />
+                <button
+                  key={item._id}
+                  type="button"
+                  aria-label={`Show ${item.name}`}
+                  aria-pressed={index === dotIndex}
+                  onClick={() => setActiveIndex(dotIndex)}
+                  className="grid h-6 w-6 shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-[#172033]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`h-2 rounded-full transition-all ${
+                      index === dotIndex ? "w-5 bg-[#E25238]" : "w-2 bg-slate-300"
+                    }`}
+                  />
                 </button>
               ))}
             </div>
-          )}
-        </div>
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-4 p-5">
-        <div className="min-w-0 flex-1" aria-live="polite">
-          <h3 className="text-base font-semibold text-[#172033]">{company.name}</h3>
-          {company.description && <p className="mt-1 text-sm leading-relaxed text-slate-600">{company.description}</p>}
-        </div>
-        {company.linkUrl && (
-          <Link href={company.linkUrl} target="_blank" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#C9452E] hover:underline">
-            Know More <ArrowRight size={15} aria-hidden="true" />
-          </Link>
+            <div className="flex shrink-0 items-center gap-2">
+              <button type="button" className={arrowClass} onClick={() => move(-1)} aria-label="Previous company">
+                <ChevronLeft size={17} aria-hidden="true" />
+              </button>
+              <button type="button" className={arrowClass} onClick={() => move(1)} aria-label="Next company">
+                <ChevronRight size={17} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
         )}
       </div>
     </article>

@@ -22,14 +22,12 @@ async function removeImage(publicId) {
 
 function getFields(body) {
   const name = trim(body.name);
-  const headline = trim(body.headline);
   const description = trim(body.description);
-  const bannerAlt = trim(body.bannerAlt);
   const linkUrl = trim(body.linkUrl);
   const order = Number(body.order ?? 0);
   const lane = body.lane || "left";
   if (!name || name.length > 100) throw invalid("Company name is required and must be at most 100 characters.");
-  if (headline.length > 160 || description.length > 500 || bannerAlt.length > 180) throw invalid("A text field exceeds its length limit.");
+  if (description.length > 500) throw invalid("Description cannot exceed 500 characters.");
   if (!["left", "right"].includes(lane) || !Number.isSafeInteger(order) || order < 0) throw invalid("Choose a slider and enter a valid display order.");
   if (linkUrl) {
     try {
@@ -38,7 +36,7 @@ function getFields(body) {
       throw invalid("Know More URL must be an absolute HTTP or HTTPS link.");
     }
   }
-  return { name, headline, description, bannerAlt, linkUrl, order, lane, isActive: body.isActive !== false && body.isActive !== "false" };
+  return { name, headline: "", description, bannerAlt: "", linkUrl, order, lane, isActive: body.isActive !== false && body.isActive !== "false" };
 }
 
 async function list(res, next, filter) {

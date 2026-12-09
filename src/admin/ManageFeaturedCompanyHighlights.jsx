@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { getFeaturedHighlights, saveFeaturedHighlight, deleteFeaturedHighlight } from "../services/api";
 import OptimizedImage from "@/components/common/OptimizedImage";
 
-const empty = { name: "", headline: "", description: "", bannerAlt: "", linkUrl: "", lane: "left", order: 0, isActive: true };
+const empty = { name: "", description: "", linkUrl: "", lane: "left", order: 0, isActive: true };
 const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm";
 const button = "rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold disabled:opacity-60";
 
@@ -94,8 +94,8 @@ export default function ManageFeaturedCompanyHighlights() {
           <legend className="mb-3 text-lg font-semibold">{editing ? "Edit highlight" : "Add highlight"}</legend>
           <div className="grid gap-4 md:grid-cols-2">
             {[
-              ["name", "Company name", 100], ["headline", "Headline", 160],
-              ["bannerAlt", "Banner alt text", 180], ["linkUrl", "Know More URL"],
+              ["name", "Company name", 100],
+              ["linkUrl", "Button URL (Know More)"],
             ].map(([key, label, maxLength]) => (
               <label key={key} className="text-sm font-medium">
                 {label}

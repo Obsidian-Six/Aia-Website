@@ -882,6 +882,15 @@ export default function AddEvent({
     if (heroImagePreview.startsWith("blob:")) URL.revokeObjectURL(heroImagePreview);
     setHeroImageFile(null);
     setHeroImagePreview("");
+    setDetailPage((previous) => ({
+      ...previous,
+      hero: {
+        ...previous.hero,
+        image: "",
+        imageUrl: "",
+        imagePublicId: "",
+      },
+    }));
     if (heroImageInputRef.current) heroImageInputRef.current.value = "";
   };
 
@@ -900,6 +909,15 @@ export default function AddEvent({
     if (agendaImagePreview?.startsWith("blob:")) URL.revokeObjectURL(agendaImagePreview);
     setAgendaImageFile(null);
     setAgendaImagePreview("");
+    setDetailPage((previous) => ({
+      ...previous,
+      agenda: {
+        ...previous.agenda,
+        image: "",
+        imageUrl: "",
+        imagePublicId: "",
+      },
+    }));
     if (agendaImageInputRef.current) agendaImageInputRef.current.value = "";
   };
 
@@ -932,6 +950,18 @@ export default function AddEvent({
       const updated = { ...previous };
       delete updated[index];
       return updated;
+    });
+    setDetailPage((previous) => {
+      const sections = [...(previous.contentSections || [])];
+      if (sections[index]) {
+        sections[index] = {
+          ...sections[index],
+          image: "",
+          imageUrl: "",
+          imagePublicId: "",
+        };
+      }
+      return { ...previous, contentSections: sections };
     });
     if (contentImageInputRefs.current[index]) contentImageInputRefs.current[index].value = "";
   };
@@ -990,9 +1020,9 @@ export default function AddEvent({
           endDateTime: nextEnd,
           ...(nextStart
             ? {
-                date: fullDate,
-                time: timing,
-              }
+              date: fullDate,
+              time: timing,
+            }
             : {}),
         },
       },
@@ -1155,6 +1185,17 @@ export default function AddEvent({
       const updated = { ...previous };
       delete updated[key];
       return updated;
+    });
+    setDetailPage((previous) => {
+      const blocks = (previous.introduction.blocks || []).map((block, idx) =>
+        (block._key || String(idx)) === key
+          ? { ...block, image: "", imageUrl: "", imagePublicId: "" }
+          : block
+      );
+      return {
+        ...previous,
+        introduction: { ...previous.introduction, blocks },
+      };
     });
     if (introductionBlockImageInputRefs.current[key]) {
       introductionBlockImageInputRefs.current[key].value = "";
