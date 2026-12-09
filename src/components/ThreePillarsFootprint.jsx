@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { Download, Loader2, X, ArrowRight } from "lucide-react";
 import { getPillarFootprints } from "../services/api";
 import OptimizedImage from "@/components/common/OptimizedImage";
+import FormPrivacyConsent from "@/components/common/FormPrivacyConsent";
 
 const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_URL || "/api"
@@ -53,6 +54,7 @@ export default function ThreePillarsFootprint() {
   const [showEnquiry, setShowEnquiry] = useState(false);
 
   const [formData, setFormData] = useState(initialForm);
+  const [privacyConsent, setPrivacyConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [downloadingId, setDownloadingId] = useState(null);
 
@@ -101,6 +103,7 @@ export default function ThreePillarsFootprint() {
   const openEnquiry = (pillar) => {
     setSelectedPillar(pillar);
     setFormData(initialForm);
+    setPrivacyConsent(false);
     setFormError("");
     setShowEnquiry(true);
   };
@@ -111,6 +114,7 @@ export default function ThreePillarsFootprint() {
     setShowEnquiry(false);
     setSelectedPillar(null);
     setFormData(initialForm);
+    setPrivacyConsent(false);
     setFormError("");
   };
 
@@ -216,6 +220,11 @@ export default function ThreePillarsFootprint() {
 
     if (!emailValid) {
       setFormError("Please enter a valid email address.");
+      return;
+    }
+
+    if (!privacyConsent) {
+      setFormError("Please confirm that you agree to the Privacy Policy before downloading.");
       return;
     }
 
@@ -514,6 +523,17 @@ export default function ThreePillarsFootprint() {
                     className="w-full resize-none rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
                   />
                 </div>
+
+                <FormPrivacyConsent
+                  id="pillar-brochure-privacy-consent"
+                  checked={privacyConsent}
+                  disabled={submitting}
+                  purpose="to process your brochure download request"
+                  onChange={(checked) => {
+                    setPrivacyConsent(checked);
+                    if (checked) setFormError("");
+                  }}
+                />
 
                 {formError && (
                   <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-600">

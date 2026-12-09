@@ -33,6 +33,8 @@ const ManufacturersSelfAssessment = () => {
     website: "",
   });
 
+  const [privacyConsent, setPrivacyConsent] = useState(false);
+
   const [responses, setResponses] = useState({});
 
   useEffect(() => {
@@ -123,6 +125,11 @@ const ManufacturersSelfAssessment = () => {
         setError("Please enter a valid website URL.");
         return;
       }
+    }
+
+    if (!privacyConsent) {
+      setError("Please confirm that you agree to the Privacy Policy before continuing.");
+      return;
     }
 
     setStep(2);
@@ -265,6 +272,11 @@ const ManufacturersSelfAssessment = () => {
             participant={participant}
             functionOptions={config?.functionOptions || []}
             onChange={handleParticipantChange}
+            privacyConsent={privacyConsent}
+            onPrivacyConsentChange={(checked) => {
+              setPrivacyConsent(checked);
+              if (checked) setError("");
+            }}
             onContinue={handleStepOneContinue}
             error={error}
           />

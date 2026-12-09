@@ -345,6 +345,7 @@ import {
   X,
 } from "lucide-react";
 import OptimizedImage from "@/components/common/OptimizedImage";
+import FormPrivacyConsent from "@/components/common/FormPrivacyConsent";
 import Link from "next/link";
 import { getEvents } from "../../services/api";
 
@@ -487,6 +488,7 @@ export default function EventsSection() {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [showEnquiry, setShowEnquiry] = useState(false);
   const [formData, setFormData] = useState(initialForm);
+  const [privacyConsent, setPrivacyConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [downloadingId, setDownloadingId] = useState(null);
   const [formError, setFormError] = useState("");
@@ -534,6 +536,7 @@ export default function EventsSection() {
   const openEnquiry = (event) => {
     setSelectedEvent(event);
     setFormData(initialForm);
+    setPrivacyConsent(false);
     setFormError("");
     setShowEnquiry(true);
   };
@@ -544,6 +547,7 @@ export default function EventsSection() {
     setShowEnquiry(false);
     setSelectedEvent(null);
     setFormData(initialForm);
+    setPrivacyConsent(false);
     setFormError("");
   };
 
@@ -658,6 +662,11 @@ export default function EventsSection() {
 
     if (!emailValid) {
       setFormError("Please enter a valid email address.");
+      return;
+    }
+
+    if (!privacyConsent) {
+      setFormError("Please confirm that you agree to the Privacy Policy before downloading.");
       return;
     }
 
@@ -1033,6 +1042,17 @@ export default function EventsSection() {
                   className="w-full resize-none rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
                 />
               </div>
+
+              <FormPrivacyConsent
+                id="events-section-brochure-consent"
+                checked={privacyConsent}
+                disabled={submitting}
+                purpose="to process your brochure download request"
+                onChange={(checked) => {
+                  setPrivacyConsent(checked);
+                  if (checked) setFormError("");
+                }}
+              />
 
               {formError && (
                 <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-600">

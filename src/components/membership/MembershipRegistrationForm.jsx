@@ -6,6 +6,7 @@ import {
   parsePhoneNumberFromString,
 } from "libphonenumber-js/max";
 import { ChevronDown, Loader2 } from "lucide-react";
+import FormPrivacyConsent from "@/components/common/FormPrivacyConsent";
 
 const initialForm = {
   fullName: "",
@@ -58,6 +59,7 @@ export default function MembershipRegistrationForm({
   onSubmit,
 }) {
   const [form, setForm] = useState(initialForm);
+  const [privacyConsent, setPrivacyConsent] = useState(false);
   const [country, setCountry] = useState("IN");
   const [phone, setPhone] = useState("");
   const [errors, setErrors] = useState({});
@@ -187,6 +189,11 @@ export default function MembershipRegistrationForm({
         "Maximum 1000 characters allowed.";
     }
 
+    if (!privacyConsent) {
+      newErrors.privacyConsent =
+        "Please confirm that you agree to the Privacy Policy before submitting.";
+    }
+
     setErrors(newErrors);
 
     return Object.keys(newErrors).length === 0;
@@ -232,6 +239,7 @@ export default function MembershipRegistrationForm({
       await onSubmit(payload);
 
       setForm(initialForm);
+      setPrivacyConsent(false);
       setCountry("IN");
       setPhone("");
       setErrors({});
@@ -476,6 +484,20 @@ export default function MembershipRegistrationForm({
             </div>
           </div>
         </div>
+
+        <FormPrivacyConsent
+          id="membership-reg-privacy-consent"
+          checked={privacyConsent}
+          disabled={isSubmitting}
+          purpose="to process your membership registration"
+          error={errors.privacyConsent}
+          className="mt-5"
+          onChange={(checked) => {
+            setPrivacyConsent(checked);
+            setErrors((prev) => ({ ...prev, privacyConsent: "" }));
+            setSubmitMessage("");
+          }}
+        />
 
         {/* Submit Message */}
         {submitMessage && (

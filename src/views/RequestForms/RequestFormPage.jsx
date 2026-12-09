@@ -23,6 +23,7 @@ import {
   OTHER_OPTION,
 } from "../../components/RequestForms/Membership";
 import OptimizedImage from "@/components/common/OptimizedImage";
+import FormPrivacyConsent from "@/components/common/FormPrivacyConsent";
 
 import { isValidGSTIN, normalizeGSTIN } from "../../utils/gstin";
 
@@ -215,6 +216,11 @@ export default function RequestFormPage() {
       return;
     }
 
+    if (!formData.privacyConsent) {
+      setError("Please confirm that you agree to the Privacy Policy before submitting.");
+      return;
+    }
+
     try {
       setSubmitting(true);
 
@@ -223,6 +229,7 @@ export default function RequestFormPage() {
         ...formData,
         gstNumber: gstValue,
       };
+      delete payload.privacyConsent;
 
       const result = await submitFormSubmission({
         formType: "aia-membership",
@@ -697,6 +704,17 @@ export default function RequestFormPage() {
                 accurate and complete.
               </span>
             </label>
+
+            <FormPrivacyConsent
+              id="membership-application-privacy-consent"
+              checked={Boolean(formData.privacyConsent)}
+              disabled={submitting}
+              purpose="to review and process your AIA membership application"
+              className="mt-4"
+              onChange={(checked) =>
+                setFormData((prev) => ({ ...prev, privacyConsent: checked }))
+              }
+            />
           </StickyFormCard>
 
           {/* FORM ERROR */}

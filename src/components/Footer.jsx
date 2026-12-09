@@ -167,6 +167,7 @@ import React from "react";
 import { Linkedin, ChevronUp } from "lucide-react";
 import Link from "next/link";
 import OptimizedImage from "@/components/common/OptimizedImage";
+import { openCookiePreferences } from "@/utils/cookieConsent";
 
 const footerLinks = [
   {
@@ -309,6 +310,16 @@ export default function Footer() {
             >
               Privacy Policy
             </Link>
+            <span aria-hidden="true" className="text-white/40">
+              |
+            </span>
+            <button
+              type="button"
+              onClick={openCookiePreferences}
+              className="text-white/85 transition-colors duration-300 hover:text-white hover:underline underline-offset-2"
+            >
+              Cookie Preferences
+            </button>
           </div>
 
           {/* Social & Scroll Top */}

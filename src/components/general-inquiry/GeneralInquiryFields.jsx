@@ -8,6 +8,7 @@ import {
   Loader2,
   Search,
 } from "lucide-react";
+import FormPrivacyConsent from "@/components/common/FormPrivacyConsent";
 
 const categoryOptions = [
   "Manufacturing Sector",
@@ -356,6 +357,11 @@ export default function GeneralInquiryFields({
       nextErrors.message = "Message cannot exceed 2000 characters.";
     }
 
+    if (!form.privacyConsent) {
+      nextErrors.privacyConsent =
+        "Please confirm that you agree to the Privacy Policy before submitting.";
+    }
+
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
@@ -596,6 +602,17 @@ export default function GeneralInquiryFields({
         </div>
         {errors.message && <ErrorText>{errors.message}</ErrorText>}
       </div>
+
+      <FormPrivacyConsent
+        id={popup ? "general-inquiry-popup-consent" : "general-inquiry-consent"}
+        checked={Boolean(form.privacyConsent)}
+        disabled={status === "loading"}
+        variant={popup ? "dark" : "light"}
+        purpose="to respond to your inquiry"
+        error={errors.privacyConsent}
+        className="mt-3"
+        onChange={(checked) => updateField("privacyConsent", checked)}
+      />
 
       {submitError && (
         <div className="mt-3 flex items-start gap-2 rounded-md border border-red-400/30 bg-red-500/10 p-2.5 text-xs text-red-500">

@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { X } from "lucide-react";
+import FormPrivacyConsent from "@/components/common/FormPrivacyConsent";
 
 export default function SpecialArticleRegistrationModal({
   isOpen,
@@ -14,6 +15,7 @@ export default function SpecialArticleRegistrationModal({
     phone: "",
   });
 
+  const [privacyConsent, setPrivacyConsent] = useState(false);
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -63,6 +65,11 @@ export default function SpecialArticleRegistrationModal({
       return;
     }
 
+    if (!privacyConsent) {
+      setError("Please confirm that you agree to the Privacy Policy to continue.");
+      return;
+    }
+
     try {
       setIsSubmitting(true);
       setError("");
@@ -82,6 +89,7 @@ export default function SpecialArticleRegistrationModal({
         company: "",
         phone: "",
       });
+      setPrivacyConsent(false);
 
       setError("");
     } catch (err) {
@@ -220,6 +228,17 @@ export default function SpecialArticleRegistrationModal({
               className="w-full rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#315778] disabled:bg-gray-100"
             />
           </div>
+
+          <FormPrivacyConsent
+            id="article-registration-privacy-consent"
+            checked={privacyConsent}
+            disabled={isSubmitting}
+            purpose="to grant reader access to full articles"
+            onChange={(checked) => {
+              setPrivacyConsent(checked);
+              setError("");
+            }}
+          />
 
           {error && (
             <p className="text-sm text-red-600" role="alert">

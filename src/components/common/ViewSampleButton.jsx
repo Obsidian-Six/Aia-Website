@@ -34,6 +34,7 @@ import {
   Loader2,
   AlertCircle,
 } from "lucide-react";
+import FormPrivacyConsent from "@/components/common/FormPrivacyConsent";
 
 const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_URL || "/api"
@@ -46,6 +47,7 @@ export default function ViewSampleButton({
 }) {
   const [showModal, setShowModal] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [privacyConsent, setPrivacyConsent] = useState(false);
   const [error, setError] = useState("");
 
   const [formData, setFormData] = useState({
@@ -130,6 +132,11 @@ export default function ViewSampleButton({
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (!privacyConsent) {
+      setError("Please confirm that you agree to the Privacy Policy before submitting.");
+      return;
+    }
+
     const tab = window.open("about:blank", "_blank");
 
     try {
@@ -167,6 +174,7 @@ export default function ViewSampleButton({
         email: "",
         message: "",
       });
+      setPrivacyConsent(false);
 
       setShowModal(false);
 
@@ -304,6 +312,17 @@ export default function ViewSampleButton({
                   className="w-full resize-none rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
                 />
               </div>
+
+              <FormPrivacyConsent
+                id="view-sample-privacy-consent"
+                checked={privacyConsent}
+                disabled={loading}
+                purpose="to deliver the requested sample document"
+                onChange={(checked) => {
+                  setPrivacyConsent(checked);
+                  if (checked) setError("");
+                }}
+              />
 
               <button
                 type="submit"

@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { ArrowRight, UserRound } from "lucide-react";
+import FormPrivacyConsent from "@/components/common/FormPrivacyConsent";
 
 const inputClass =
   "mt-2 w-full rounded-lg border border-[#DDE1E8] bg-white px-4 py-3.5 text-sm text-[#172033] outline-none transition placeholder:text-gray-400 focus:border-[#E25238] focus:ring-2 focus:ring-[#E25238]/10";
@@ -11,6 +12,8 @@ const SelfAssessmentStepOne = ({
   participant,
   functionOptions,
   onChange,
+  privacyConsent = false,
+  onPrivacyConsentChange,
   onContinue,
   error,
 }) => {
@@ -179,6 +182,14 @@ const SelfAssessmentStepOne = ({
             />
           </div>
         </div>
+
+        <FormPrivacyConsent
+          id="self-assessment-privacy-consent"
+          checked={privacyConsent}
+          onChange={onPrivacyConsentChange}
+          purpose="to evaluate your self-assessment and share your results"
+          className="mt-6"
+        />
 
         {error && (
           <div

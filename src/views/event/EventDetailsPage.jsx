@@ -13,6 +13,7 @@ import WhatShouldAttendData from "../../data/eventdata/WhatShouldAttendData";
 import EventTemplateSections, { useEventTemplate } from "../../admin/EventTemplateSections";
 import EventDownloadSections, { eventDownloadUrl } from "../../components/event/EventDownloadSections";
 import OptimizedImage from "@/components/common/OptimizedImage";
+import FormPrivacyConsent from "@/components/common/FormPrivacyConsent";
 
 const enquiryApi = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(/\/+$/, "");
 
@@ -33,6 +34,7 @@ export default function EventDetailsPage() {
   const checkingDownload = useRef(false);
   const [downloadError, setDownloadError] = useState("");
   const [enquiryError, setEnquiryError] = useState("");
+  const [enquiryConsent, setEnquiryConsent] = useState(false);
   const [submittingEnquiry, setSubmittingEnquiry] = useState(false);
 
   useEffect(() => {
@@ -40,6 +42,7 @@ export default function EventDetailsPage() {
     enquiryDialog.current?.close();
     setDownloadError("");
     setEnquiryError("");
+    setEnquiryConsent(false);
   }, [slug]);
   const template = useEventTemplate(event);
   const isUpcoming = template === "upcoming";
@@ -318,6 +321,7 @@ export default function EventDetailsPage() {
       } else {
         pendingDownload.current = action;
         setEnquiryError("");
+        setEnquiryConsent(false);
         enquiryDialog.current.showModal();
       }
     } catch (error) {
@@ -331,6 +335,10 @@ export default function EventDetailsPage() {
   const submitDownloadEnquiry = async (submitEvent) => {
     submitEvent.preventDefault();
     if (submittingEnquiry || !pendingDownload.current) return;
+    if (!enquiryConsent) {
+      setEnquiryError("Please confirm that you agree to the Privacy Policy before downloading.");
+      return;
+    }
     const action = pendingDownload.current;
     const form = submitEvent.currentTarget;
     const details = Object.fromEntries(new FormData(form));
@@ -364,6 +372,7 @@ export default function EventDetailsPage() {
       if (pendingDownload.current !== action) return;
       pendingDownload.current = null;
       form.reset();
+      setEnquiryConsent(false);
       enquiryDialog.current.close();
       try {
         await runDownload(action);
@@ -500,6 +509,17 @@ export default function EventDetailsPage() {
               className="w-full resize-none rounded-md border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#E52B18] focus:ring-1 focus:ring-[#E52B18]"
             />
           </div>
+
+          <FormPrivacyConsent
+            id="event-detail-enquiry-consent"
+            checked={enquiryConsent}
+            disabled={submittingEnquiry}
+            purpose="to process your download request"
+            onChange={(checked) => {
+              setEnquiryConsent(checked);
+              if (checked) setEnquiryError("");
+            }}
+          />
 
           {enquiryError && (
             <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-600">

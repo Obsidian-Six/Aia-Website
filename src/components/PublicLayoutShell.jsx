@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import CookieConsentBanner from "./common/CookieConsentBanner";
 
 export default function PublicLayoutShell({ children }) {
   const pathname = usePathname() || "/";
@@ -14,13 +15,21 @@ export default function PublicLayoutShell({ children }) {
 
   const normalizedPath = pathname.replace(/\/+$/, "") || "/";
 
-  const isStandalonePage =
+  const isAdminPage =
     normalizedPath === "/admin" ||
-    normalizedPath.startsWith("/admin/") ||
+    normalizedPath.startsWith("/admin/");
+
+  const isStandalonePage =
+    isAdminPage ||
     normalizedPath === "/manufacturers-self-assessment";
 
   if (isStandalonePage) {
-    return <>{children}</>;
+    return (
+      <>
+        {children}
+        {!isAdminPage && <CookieConsentBanner />}
+      </>
+    );
   }
 
   const hideHeaderFooter = normalizedPath === "/request-form/membership";
@@ -30,6 +39,7 @@ export default function PublicLayoutShell({ children }) {
       {!hideHeaderFooter && <Navbar />}
       <div className="flex-1">{children}</div>
       {!hideHeaderFooter && <Footer />}
+      <CookieConsentBanner />
     </div>
   );
 }

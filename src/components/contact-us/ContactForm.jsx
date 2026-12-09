@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ChevronDown,
 } from "lucide-react";
+import FormPrivacyConsent from "@/components/common/FormPrivacyConsent";
 
 const INDUSTRY_SEGMENT_OPTIONS = [
   "Apparel",
@@ -140,6 +141,7 @@ const SUCCESS_DESCRIPTION =
 
 export default function ContactForm({ onSubmit }) {
   const [form, setForm] = useState(initialForm);
+  const [privacyConsent, setPrivacyConsent] = useState(false);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
@@ -282,6 +284,11 @@ export default function ContactForm({ onSubmit }) {
     if (isAcademia && form.academiaSubjects.length === 0) {
       newErrors.academiaSubjects =
         "Please select at least one subject / stream with lab.";
+    }
+
+    if (!privacyConsent) {
+      newErrors.privacyConsent =
+        "Please confirm that you agree to the Privacy Policy before submitting.";
     }
 
     return newErrors;
@@ -490,6 +497,7 @@ export default function ContactForm({ onSubmit }) {
         technologyStream: [],
         serviceStream: [],
       });
+      setPrivacyConsent(false);
 
       setErrors({});
       setShowSuccessModal(true);
@@ -923,6 +931,19 @@ export default function ContactForm({ onSubmit }) {
 
           {renderError("message")}
         </div>
+
+        <FormPrivacyConsent
+          id="contact-privacy-consent"
+          checked={privacyConsent}
+          disabled={submitting}
+          purpose="to respond to your enquiry"
+          error={errors.privacyConsent}
+          className="mt-5"
+          onChange={(checked) => {
+            setPrivacyConsent(checked);
+            setErrors((prev) => ({ ...prev, privacyConsent: "", submit: "" }));
+          }}
+        />
 
         {/* SUBMISSION ERROR */}
         {errors.submit && (
