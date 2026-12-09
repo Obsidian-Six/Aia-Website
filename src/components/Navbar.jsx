@@ -525,7 +525,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3 sm:gap-4">
             <div className="flex items-center gap-2">
 
-              <a
+              {/* <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noreferrer"
@@ -543,17 +543,27 @@ export default function Navbar() {
                 className="flex h-6 w-6 items-center justify-center rounded-full border border-white/30 text-gray-300 transition hover:border-white hover:text-white"
               >
                 <Twitter size={12} />
-              </a>
+              </a> */}
 
-              <a
-                href="https://linkedin.com"
+
+              <Link
+  href="mailto:aiaautomation@gmail.com"
+  target="_blank"
+  rel="noreferrer"
+  aria-label="Send an email"
+  className="flex h-6 w-6 items-center justify-center rounded-full border border-white/30 text-[10px] font-semibold text-gray-300 transition hover:border-white hover:text-white"
+>
+  <Mail size={12} />
+</Link>
+              <Link
+                href="https://www.linkedin.com/company/automation-industry-association/home"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
                 className="flex h-6 w-6 items-center justify-center rounded-full border border-white/30 text-[10px] font-semibold text-gray-300 transition hover:border-white hover:text-white"
               >
                 in
-              </a>
+              </Link>
 
             </div>
           </div>
