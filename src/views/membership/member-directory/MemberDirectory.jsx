@@ -321,7 +321,7 @@ export default function MemberDirectory() {
       .filter(Boolean);
     return members.filter((member) => {
       const matchesTags = Object.keys(filterLabels).every((key) =>
-        applied[key].every((id) => (member[key] || []).includes(id)),
+        applied[key].length === 0 || applied[key].some((id) => (member[key] || []).includes(id)),
       );
       if (!matchesTags) return false;
       if (!keywords.length) return true;
@@ -355,9 +355,9 @@ export default function MemberDirectory() {
 
 
   const selectionLimits = {
-  manufacturingSectors: 1,
-  technologyStreams: 3,
-  serviceStreams: 3,
+  manufacturingSectors: Infinity,
+  technologyStreams: Infinity,
+  serviceStreams: Infinity,
 };
   return (
     <main className="min-h-screen bg-white font-sans">

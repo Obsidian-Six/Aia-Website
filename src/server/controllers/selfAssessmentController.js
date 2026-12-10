@@ -425,6 +425,11 @@ import SelfAssessmentConfig from "../models/SelfAssessmentConfig.js";
 import SelfAssessmentSubmission from "../models/SelfAssessmentSubmission.js";
 import { syncPendingGoogleSheets } from "../utils/googleSheetsWorker.js";
 import { sendFormThankYouEmail } from "../utils/emailService.js";
+import {
+  resolveOrCreateVisitorForForm,
+  attachVisitorActivityToSubmissions,
+  cleanupOrphanedVisitorProfile,
+} from "../utils/visitorTracking.js";
 
 const DEFAULT_FUNCTION_OPTIONS = [
   "Plant Operations",
@@ -548,6 +553,7 @@ const buildAssessmentSearchFilter = (search) => {
   const regex = new RegExp(escapeRegex(cleanSearch), "i");
 
   filter.$or = [
+    { visitorId: regex },
     { "participant.name": regex },
     { "participant.function": regex },
     { "participant.company": regex },
@@ -683,7 +689,24 @@ export const submitSelfAssessment = async (req, res) => {
       });
     }
 
+    let visitorId = "";
+    try {
+      const visitor = await resolveOrCreateVisitorForForm(req, res, {
+        formType: "self-assessment",
+        formLabel: "Self-Assessment",
+        name: String(participant.name).trim(),
+        email,
+        phone: `${String(participant.countryCode).trim()} ${String(participant.mobile).trim()}`.trim(),
+        company: String(participant.company).trim(),
+        sourcePage: "/manufacturers-self-assessment",
+      });
+      visitorId = visitor?.visitorId || "";
+    } catch (visitorErr) {
+      console.warn("Visitor tracking skipped on self-assessment:", visitorErr.message);
+    }
+
     const submission = await SelfAssessmentSubmission.create({
+      visitorId,
       participant: {
         name: String(participant.name).trim(),
         function: String(participant.function).trim(),
@@ -899,14 +922,16 @@ export const getAllSelfAssessmentSubmissions = async (req, res) => {
       SelfAssessmentSubmission.countDocuments(filter),
     ]);
 
+    const enriched = await attachVisitorActivityToSubmissions(submissions);
+
     return res.status(200).json({
       success: true,
-      count: submissions.length,
+      count: enriched.length,
       total,
       page: safePage,
       limit: safeLimit,
       totalPages: Math.ceil(total / safeLimit),
-      data: submissions,
+      data: enriched,
     });
   } catch (error) {
     console.error("Get assessment submissions error:", error);
@@ -944,9 +969,13 @@ export const getSelfAssessmentSubmissionById = async (req, res) => {
       await submission.save();
     }
 
+    const [enriched] = await attachVisitorActivityToSubmissions([
+      submission.toObject ? submission.toObject() : submission,
+    ]);
+
     return res.status(200).json({
       success: true,
-      data: submission,
+      data: enriched,
     });
   } catch (error) {
     console.error("Get assessment submission error:", error);
@@ -995,6 +1024,11 @@ export const updateSelfAssessmentSubmissionStatus = async (req, res) => {
       });
     }
 
+    await cleanupOrphanedVisitorProfile({
+      visitorId: submission.visitorId,
+      email: submission.participant?.email || "",
+    });
+
     return res.status(200).json({
       success: true,
       message: "Assessment submission status updated successfully.",
@@ -1031,6 +1065,11 @@ export const deleteSelfAssessmentSubmission = async (req, res) => {
         message: "Submission not found.",
       });
     }
+
+    await cleanupOrphanedVisitorProfile({
+      visitorId: submission.visitorId,
+      email: submission.participant?.email || "",
+    });
 
     return res.status(200).json({
       success: true,

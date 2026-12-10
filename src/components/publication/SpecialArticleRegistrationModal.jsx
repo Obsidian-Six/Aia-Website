@@ -7,6 +7,9 @@ export default function SpecialArticleRegistrationModal({
   isOpen,
   onClose,
   onSubmit,
+  eyebrow = "Article Access",
+  subtitle = "Please provide your details to unlock the full article.",
+  consentPurpose = "to grant reader access to full articles",
 }) {
   const [formData, setFormData] = useState({
     name: "",
@@ -126,7 +129,7 @@ export default function SpecialArticleRegistrationModal({
         </button>
 
         <p className="mb-2 text-xs font-semibold uppercase tracking-[2px] text-[#E87565]">
-          Article Access
+          {eyebrow}
         </p>
 
         {/* <h2
@@ -137,7 +140,7 @@ export default function SpecialArticleRegistrationModal({
         </h2> */}
 
         <p className="mt-2 text-sm md:text-lg leading-6 text-gray-500">
-          Please provide your details to unlock the full article.
+          {subtitle}
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -233,7 +236,7 @@ export default function SpecialArticleRegistrationModal({
             id="article-registration-privacy-consent"
             checked={privacyConsent}
             disabled={isSubmitting}
-            purpose="to grant reader access to full articles"
+            purpose={consentPurpose}
             onChange={(checked) => {
               setPrivacyConsent(checked);
               setError("");

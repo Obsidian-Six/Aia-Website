@@ -7,6 +7,7 @@ import { PillarFootprint } from "../models/PillarFootprint.js";
 import cloudinary from "../config/cloudinary.js";
 import uploadToCloudinary from "../utils/uploadToCloudinary.js";
 import { hasBrochureAccess } from "../utils/brochureAccess.js";
+import { recordVisitorActivity } from "../utils/visitorTracking.js";
 
 const BASE_FOLDER = "AIA-Project-Assets/Pillar-Footprints";
 
@@ -511,7 +512,7 @@ export const downloadPillarFootprintBrochure = async (req, res) => {
     }
 
     // Check shared brochure access cookie
-    if (!hasBrochureAccess(req)) {
+    if (!(await hasBrochureAccess(req, res))) {
       return res.status(401).json({
         success: false,
         requiresEnquiry: true,
@@ -568,6 +569,15 @@ if (!cloudinaryResponse.ok) {
 const pdfBuffer = Buffer.from(
   await cloudinaryResponse.arrayBuffer()
 );
+
+await recordVisitorActivity(req, {
+  res,
+  type: "download",
+  module: "pillar-footprint",
+  resourceId: String(item._id),
+  details: `${item.title || "AIA Brochure"} (PDF)`,
+  deduplicateWindowMs: 3000,
+});
 
 const fileName =
   item.brochureFileName || `pillar-footprint-${id}.pdf`;

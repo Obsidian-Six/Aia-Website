@@ -261,6 +261,7 @@ import { PillarFootprint } from "../models/PillarFootprint.js";
 
 import FormSubmission from "../models/FormSubmission.js";
 import { setBrochureAccessCookie } from "../utils/brochureAccess.js";
+import { resolveOrCreateVisitorForForm } from "../utils/visitorTracking.js";
 import { syncPendingGoogleSheets } from "../utils/googleSheetsWorker.js";
 import { sendFormThankYouEmail } from "../utils/emailService.js";
 
@@ -436,8 +437,26 @@ export const createBrochureEnquiry = async (req, res) => {
       });
     }
 
+    // Resolve/create Common Visitor ID profile + 180-day cookie
+    let visitorId = "";
+    try {
+      const visitor = await resolveOrCreateVisitorForForm(req, res, {
+        formType: "brochure-enquiry",
+        formLabel: "Brochure Enquiry",
+        name: normalizedName,
+        email: normalizedEmail,
+        phone: normalizedPhone,
+        sourcePage: String(req.body?.sourcePage || resourceType || "").trim(),
+        grantContentAccess: true,
+      });
+      visitorId = visitor?.visitorId || "";
+    } catch (visitorErr) {
+      console.warn("Visitor tracking skipped on brochure enquiry:", visitorErr.message);
+    }
+
     // Save enquiry
    const submission = await FormSubmission.create({
+  visitorId,
   formType: "brochure-enquiry",
   sourcePage: resourceType,
   data: {
@@ -482,6 +501,7 @@ export const createBrochureEnquiry = async (req, res) => {
       message: "Enquiry submitted successfully.",
       accessGranted: true,
       submissionId: submission._id,
+      visitorId,
     });
   } catch (error) {
     console.error("Brochure enquiry error:", error);

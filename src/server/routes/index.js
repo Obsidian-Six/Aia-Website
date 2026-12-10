@@ -31,6 +31,7 @@ import smartFactoryVideoRoutes from "./smartFactoryVideoRoutes.js";
 import selfAssessmentRoutes from "./selfAssessmentRoutes.js";
 import featuredCompanyHighlightRoutes from "./featuredCompanyHighlightRoutes.js";
 import cloudinarySignRoutes from "./cloudinarySignRoutes.js";
+import visitorRoutes from "./visitorRoutes.js";
 
 const apiRouter = Router();
 
@@ -68,5 +69,6 @@ apiRouter.use("/self-assessment", selfAssessmentRoutes);
 // Existing route registrations ke saath
 apiRouter.use("/featured-highlights", featuredCompanyHighlightRoutes);
 apiRouter.use("/cloudinary-sign", cloudinarySignRoutes);
+apiRouter.use("/visitor", visitorRoutes);
 
 export default apiRouter;

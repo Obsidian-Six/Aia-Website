@@ -26,6 +26,7 @@ const googleSheetsSyncSchema = new mongoose.Schema(
 
 const formSubmissionSchema = new mongoose.Schema(
   {
+    visitorId: { type: String, trim: true, default: "", index: true },
     formType: {
       type: String,
       required: true,

@@ -1,16 +1,26 @@
 
 import path from "path";
 import { hasBrochureAccess } from "../utils/brochureAccess.js";
+import { recordVisitorActivity } from "../utils/visitorTracking.js";
 
 export const downloadCampusConnectSample = async (req, res) => {
   try {
-    if (!hasBrochureAccess(req)) {
+    if (!(await hasBrochureAccess(req, res))) {
       return res.status(401).json({
         success: false,
         requiresEnquiry: true,
         message: "Please submit an enquiry to view this sample.",
       });
     }
+
+    await recordVisitorActivity(req, {
+      res,
+      type: "download",
+      module: "sample",
+      resourceId: "campus-connect",
+      details: "AIA Campus Connect Sample (PDF)",
+      deduplicateWindowMs: 3000,
+    });
 
     const filePath = path.resolve(
       process.cwd(),

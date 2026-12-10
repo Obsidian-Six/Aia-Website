@@ -1,13 +1,19 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { getFeaturedHighlights } from "../services/api";
+import { getFeaturedHighlights, registerArticleReader } from "../services/api";
 import Link from "next/link";
 import OptimizedImage from "@/components/common/OptimizedImage";
+import SpecialArticleRegistrationModal from "@/components/publication/SpecialArticleRegistrationModal";
+import {
+  getVisitorAccessState,
+  recordVisitorActivityNow,
+  trackVisitorActivity,
+} from "../utils/visitorActivity";
 
 const arrowClass = "grid h-8 w-8 place-items-center rounded-full border border-slate-200 bg-white text-[#172033] transition hover:border-[#E25238] hover:bg-[#E25238] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172033]";
 
-function CompanySlider({ companies, label }) {
+function CompanySlider({ companies, label, onKnowMoreClick }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const count = companies.length;
   if (!count) return null;
@@ -42,6 +48,7 @@ function CompanySlider({ companies, label }) {
               href={company.linkUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(event) => onKnowMoreClick(company, event)}
               className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#C9452E] hover:underline"
             >
               Know More <ArrowRight size={15} aria-hidden="true" />
@@ -87,6 +94,8 @@ function CompanySlider({ companies, label }) {
 
 export default function FeaturedCompanyHighlights() {
   const [companies, setCompanies] = useState([]);
+  const [hasFormSubmitted, setHasFormSubmitted] = useState(null);
+  const [pendingCompany, setPendingCompany] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -95,6 +104,94 @@ export default function FeaturedCompanyHighlights() {
     });
     return () => controller.abort();
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    const refreshAccess = async () => {
+      const access = await getVisitorAccessState();
+      if (active) setHasFormSubmitted(Boolean(access.hasFormSubmitted));
+    };
+
+    refreshAccess();
+    window.addEventListener("focus", refreshAccess);
+    return () => {
+      active = false;
+      window.removeEventListener("focus", refreshAccess);
+    };
+  }, []);
+
+  const handleKnowMoreClick = async (company, event) => {
+    if (!company?.linkUrl) return;
+
+    if (hasFormSubmitted === true) {
+      trackVisitorActivity({
+        type: "ad_click",
+        module: "sponsored-ad",
+        resourceId: company._id,
+        details: company.name || "Sponsored Ad",
+      });
+      return;
+    }
+
+    event.preventDefault();
+    const access = await getVisitorAccessState();
+
+    if (access.hasFormSubmitted) {
+      setHasFormSubmitted(true);
+      trackVisitorActivity({
+        type: "ad_click",
+        module: "sponsored-ad",
+        resourceId: company._id,
+        details: company.name || "Sponsored Ad",
+      });
+      window.open(company.linkUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    setHasFormSubmitted(false);
+    setPendingCompany(company);
+  };
+
+  const handleRegistrationSubmit = async (formData) => {
+    if (!pendingCompany) return false;
+    const targetUrl = pendingCompany.linkUrl;
+    const targetName = pendingCompany.name || "Sponsored Ad";
+    const targetId = pendingCompany._id;
+
+    const tab = window.open("about:blank", "_blank");
+
+    try {
+      await registerArticleReader({
+        name: formData.name,
+        email: formData.email,
+        company: formData.company,
+        phone: formData.phone,
+        sourcePage: window.location.pathname || "/",
+      });
+
+      await recordVisitorActivityNow({
+        type: "ad_click",
+        module: "sponsored-ad",
+        resourceId: targetId,
+        details: targetName,
+      });
+
+      setHasFormSubmitted(true);
+      setPendingCompany(null);
+
+      if (tab && !tab.closed) {
+        tab.opener = null;
+        tab.location.href = targetUrl;
+      } else {
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
+      }
+
+      return true;
+    } catch (error) {
+      if (tab && !tab.closed) tab.close();
+      throw error;
+    }
+  };
 
   const left = companies.filter((company) => company.lane === "left");
   const right = companies.filter((company) => company.lane === "right");
@@ -108,10 +205,31 @@ export default function FeaturedCompanyHighlights() {
           <h2 className="text-2xl font-semibold tracking-tight text-[#172033] sm:text-3xl">Sponsored Highlights</h2>
         </div>
         <div className={`grid gap-5 ${left.length && right.length ? "md:grid-cols-2" : "mx-auto max-w-lg"}`}>
-          <CompanySlider companies={left} label="Sponsored companies, left slider" />
-          <CompanySlider companies={right} label="Sponsored companies, right slider" />
+          <CompanySlider
+            companies={left}
+            label="Sponsored companies, left slider"
+            onKnowMoreClick={handleKnowMoreClick}
+          />
+          <CompanySlider
+            companies={right}
+            label="Sponsored companies, right slider"
+            onKnowMoreClick={handleKnowMoreClick}
+          />
         </div>
       </div>
+
+      <SpecialArticleRegistrationModal
+        isOpen={Boolean(pendingCompany)}
+        onClose={() => setPendingCompany(null)}
+        onSubmit={handleRegistrationSubmit}
+        eyebrow="Reader & Partner Access"
+        subtitle={
+          pendingCompany?.name
+            ? `Please share your details once to visit ${pendingCompany.name} and unlock full access across AIA.`
+            : "Please provide your details once to continue."
+        }
+        consentPurpose="to provide access and record your inquiry with AIA"
+      />
     </section>
   );
 }

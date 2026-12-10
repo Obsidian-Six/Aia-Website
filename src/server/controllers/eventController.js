@@ -7719,6 +7719,7 @@ import { Event } from "../models/Event.js";
 import cloudinary from "../config/cloudinary.js";
 import uploadToCloudinary, { isValidCloudinaryAssetUrl } from "../utils/uploadToCloudinary.js";
 import { hasBrochureAccess } from "../utils/brochureAccess.js";
+import { recordVisitorActivity } from "../utils/visitorTracking.js";
 
 import { isEventSectionImage, isEventResource, isGalleryCardPdf, eventResourceType } from "../config/eventUpload.js";
 
@@ -7862,11 +7863,18 @@ const deleteEventBrochure = async (publicId) => {
   if (!publicId) return;
 
   try {
-    await cloudinary.uploader.destroy(publicId, {
+    const result = await cloudinary.uploader.destroy(publicId, {
       resource_type: "raw",
       type: "authenticated",
       invalidate: true,
     });
+    if (result?.result === "not found") {
+      await cloudinary.uploader.destroy(publicId, {
+        resource_type: "raw",
+        type: "upload",
+        invalidate: true,
+      });
+    }
   } catch (error) {
     console.error(
       "Cloudinary brochure delete error:",
@@ -9456,7 +9464,7 @@ export const downloadEventBrochure = async (req, res) => {
     }
 
     // Check shared brochure access cookie
-    if (!hasBrochureAccess(req)) {
+    if (!(await hasBrochureAccess(req, res))) {
       return res.status(401).json({
         success: false,
         requiresEnquiry: true,
@@ -9510,6 +9518,15 @@ export const downloadEventBrochure = async (req, res) => {
         message: "Unable to retrieve event brochure from Cloudinary.",
       });
     }
+
+    await recordVisitorActivity(req, {
+      res,
+      type: "download",
+      module: "event",
+      resourceId: String(event._id),
+      details: `${event.title || "Event"} - Brochure (PDF)`,
+      deduplicateWindowMs: 3000,
+    });
 
     const pdfBuffer = Buffer.from(
       await cloudinaryResponse.arrayBuffer()
@@ -9624,9 +9641,9 @@ async function sendAllEventPdfs(event, res) {
   }
 }
 
-export function getEventDownloadAccess(req, res) {
+export async function getEventDownloadAccess(req, res) {
   res.setHeader("Cache-Control", "no-store");
-  return res.json({ hasAccess: Boolean(hasBrochureAccess(req)) });
+  return res.json({ hasAccess: Boolean(await hasBrochureAccess(req, res)) });
 }
 
 export const downloadEventContent = async (req, res) => {
@@ -9644,7 +9661,7 @@ export const downloadEventContent = async (req, res) => {
     }
     res.setHeader("Cache-Control", "no-store");
 
-    if (!hasBrochureAccess(req)) {
+    if (!(await hasBrochureAccess(req, res))) {
       return res.status(401).json({
         success: false,
         requiresEnquiry: true,
@@ -9652,7 +9669,17 @@ export const downloadEventContent = async (req, res) => {
       });
     }
 
-    if (document === "all-pdfs") return await sendAllEventPdfs(event, res);
+    if (document === "all-pdfs") {
+      await recordVisitorActivity(req, {
+        res,
+        type: "download",
+        module: "event",
+        resourceId: String(event._id),
+        details: `${event.title || "Event"} - Presentations (ZIP)`,
+        deduplicateWindowMs: 3000,
+      });
+      return await sendAllEventPdfs(event, res);
+    }
 
     const resourceMatch = /^resource-(\d+)$/.exec(document);
     const resource = resourceMatch
@@ -9667,13 +9694,22 @@ export const downloadEventContent = async (req, res) => {
         return res.status(502).json({ success: false, message: "Unable to retrieve the event resource." });
       }
       const extension = resolvePresentationExtension(resource);
-      const baseName = stripDocExtension(resource.title || resource.fileName || "event-resource").replace(/[^a-zA-Z0-9 ._-]/g, "_");
+      const docDisplayName = stripDocExtension(resource.title || resource.fileName || "Event Presentation") || "Event Presentation";
+      const baseName = docDisplayName.replace(/[^a-zA-Z0-9 ._-]/g, "_");
       const safeFileName = `${baseName || "event-resource"}${extension}`;
       const mimeMap = {
         ".pdf": "application/pdf",
         ".ppt": "application/vnd.ms-powerpoint",
         ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
       };
+      await recordVisitorActivity(req, {
+        res,
+        type: "download",
+        module: "event",
+        resourceId: String(event._id),
+        details: `${event.title || "Event"} — ${docDisplayName} (${extension.replace(".", "").toUpperCase() || "PDF"})`,
+        deduplicateWindowMs: 3000,
+      });
       res.type(mimeMap[extension] || "application/octet-stream");
       res.attachment(safeFileName);
       return await pipeline(Readable.fromWeb(response.body), res);
@@ -9695,6 +9731,15 @@ export const downloadEventContent = async (req, res) => {
       await response.body?.cancel();
       return res.status(502).json({ success: false, message: "Unable to retrieve the gallery card PDF." });
     }
+    const cardDisplayName = stripDocExtension(galleryCard.pdfFileName || galleryCard.name || "Gallery Document") || "Gallery Document";
+    await recordVisitorActivity(req, {
+      res,
+      type: "download",
+      module: "event",
+      resourceId: String(event._id),
+      details: `${event.title || "Event"} — ${cardDisplayName} (PDF)`,
+      deduplicateWindowMs: 3000,
+    });
     const rawPdfName = galleryCard.pdfFileName || `${galleryCard.name || "gallery-document"}.pdf`;
     const safeFileName = rawPdfName.replace(/[^a-zA-Z0-9 ._-]/g, "_");
     res.type("application/pdf");

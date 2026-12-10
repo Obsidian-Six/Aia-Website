@@ -259,6 +259,12 @@ const googleSheetsSyncSchema = new Schema(
 // Main Self-Assessment submission schema
 const selfAssessmentSubmissionSchema = new Schema(
   {
+    visitorId: {
+      type: String,
+      trim: true,
+      default: "",
+      index: true,
+    },
     participant: {
       type: assessmentParticipantSchema,
       required: true,

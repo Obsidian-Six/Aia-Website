@@ -4,10 +4,18 @@ import mongoose from "mongoose";
 import FormSubmission, {
   FORM_TYPES,
 } from "../models/FormSubmission.js";
+import VisitorProfile from "../models/VisitorProfile.js";
 
 import {
   setBrochureAccessCookie,
 } from "../utils/brochureAccess.js";
+import {
+  ACTIVITY_STATUSES,
+  resolveOrCreateVisitorForForm,
+  attachVisitorActivityToSubmissions,
+  cleanupOrphanedVisitorProfile,
+  markVisitorActivitiesSeen,
+} from "../utils/visitorTracking.js";
 import { syncPendingGoogleSheets } from "../utils/googleSheetsWorker.js";
 import { sendFormThankYouEmail } from "../utils/emailService.js";
 
@@ -133,7 +141,28 @@ export const createFormSubmission = async (req, res) => {
       "article-reader",
     ];
 
+    let visitorId = "";
+    try {
+      const visitor = await resolveOrCreateVisitorForForm(req, res, {
+        formType,
+        name:
+          data.fullName ||
+          data.name ||
+          data.ceoName ||
+          data.submittedByName ||
+          "",
+        email: getEmail(data),
+        phone: String(data.phone || data.phoneNumber || data.mobile || "").trim(),
+        company: String(data.companyName || data.company || "").trim(),
+        sourcePage: String(sourcePage || "").trim(),
+      });
+      visitorId = visitor?.visitorId || "";
+    } catch (visitorErr) {
+      console.warn("Visitor tracking skipped on form submission:", visitorErr.message);
+    }
+
     const submission = await FormSubmission.create({
+      visitorId,
       formType,
       sourcePage: String(sourcePage || "").trim(),
       data,
@@ -215,7 +244,24 @@ export const createBrochureEnquiry = async (req, res) => {
       req.body?.sourcePage || submittedData?.sourcePage || ""
     ).trim();
 
+    let visitorId = "";
+    try {
+      const visitor = await resolveOrCreateVisitorForForm(req, res, {
+        formType: "brochure-enquiry",
+        formLabel: "Brochure Enquiry",
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        sourcePage,
+        grantContentAccess: true,
+      });
+      visitorId = visitor?.visitorId || "";
+    } catch (visitorErr) {
+      console.warn("Visitor tracking skipped on brochure form:", visitorErr.message);
+    }
+
     const submission = await FormSubmission.create({
+      visitorId,
       formType: "brochure-enquiry",
       sourcePage,
       data,
@@ -304,6 +350,7 @@ export const getFormSubmissions = async (req, res) => {
       const regex = new RegExp(escapedSearch, "i");
 
       filter.$or = [
+  { visitorId: regex },
   { "data.fullName": regex },
   { "data.name": regex },
   { "data.companyName": regex },
@@ -326,13 +373,15 @@ export const getFormSubmissions = async (req, res) => {
       FormSubmission.countDocuments(filter),
     ]);
 
+    const enriched = await attachVisitorActivityToSubmissions(submissions);
+
     return res.status(200).json({
       success: true,
-      count: submissions.length,
+      count: enriched.length,
       total,
       page: safePage,
       totalPages: Math.ceil(total / safeLimit),
-      data: submissions,
+      data: enriched,
     });
   } catch (error) {
     console.error("Get Form Submissions Error:", error);
@@ -368,9 +417,13 @@ export const getFormSubmissionById = async (req, res) => {
       await submission.save();
     }
 
+    const [enriched] = await attachVisitorActivityToSubmissions([
+      submission.toObject ? submission.toObject() : submission,
+    ]);
+
     return res.status(200).json({
       success: true,
-      data: submission,
+      data: enriched,
     });
   } catch (error) {
     console.error("Get Form Submission Error:", error);
@@ -414,6 +467,11 @@ export const updateFormSubmissionStatus = async (req, res) => {
       });
     }
 
+    await cleanupOrphanedVisitorProfile({
+      visitorId: submission.visitorId,
+      email: getEmail(submission.data || {}),
+    });
+
     return res.status(200).json({
       success: true,
       message: "Submission status updated.",
@@ -447,6 +505,11 @@ export const deleteFormSubmission = async (req, res) => {
         message: "Submission not found.",
       });
     }
+
+    await cleanupOrphanedVisitorProfile({
+      visitorId: submission.visitorId,
+      email: getEmail(submission.data || {}),
+    });
 
     return res.status(200).json({
       success: true,
@@ -500,6 +563,79 @@ export const getFormSubmissionStats = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to fetch form submission statistics.",
+    });
+  }
+};
+
+// ADMIN: Update individual visitor activity status
+export const updateVisitorActivityStatus = async (req, res) => {
+  try {
+    const visitorId = String(req.params.visitorId || "").trim();
+    const activityId = String(req.params.activityId || "").trim();
+    const status = String(req.body?.status || "").trim();
+
+    if (!visitorId || !mongoose.Types.ObjectId.isValid(activityId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Valid visitor ID and activity ID are required.",
+      });
+    }
+
+    if (!ACTIVITY_STATUSES.includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid activity status.",
+      });
+    }
+
+    const updated = await VisitorProfile.findOneAndUpdate(
+      { visitorId, "activities._id": activityId },
+      { $set: { "activities.$.status": status } },
+      { new: true }
+    );
+
+    if (!updated) {
+      return res.status(404).json({
+        success: false,
+        message: "Visitor activity not found.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Activity status updated.",
+      data: { visitorId, activityId, status },
+    });
+  } catch (error) {
+    console.error("Update Visitor Activity Status Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to update activity status.",
+    });
+  }
+};
+
+// ADMIN: Mark a visitor's tracking updates as seen
+export const markVisitorActivitySeen = async (req, res) => {
+  try {
+    const visitorId = String(req.params.visitorId || "").trim();
+    if (!visitorId) {
+      return res.status(400).json({
+        success: false,
+        message: "Visitor ID is required.",
+      });
+    }
+
+    const result = await markVisitorActivitiesSeen(visitorId);
+    return res.status(200).json({
+      success: true,
+      data: result,
+    });
+  } catch (error) {
+    console.error("Mark Visitor Activity Seen Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to mark visitor activity as seen.",
     });
   }
 };

@@ -3,6 +3,7 @@
 import Enquiry from "../models/Enquiry.js";
 import FormSubmission from "../models/FormSubmission.js";
 import { sendFormThankYouEmail } from "../utils/emailService.js";
+import { resolveOrCreateVisitorForForm } from "../utils/visitorTracking.js";
 
 
 // =====================================================
@@ -347,13 +348,26 @@ const {
     // =================================================
 
     try {
+      const resolvedSource =
+        typeof sourcePage === "string" && sourcePage.trim()
+          ? sourcePage.trim()
+          : req.headers.referer || "";
+
+      const visitor = await resolveOrCreateVisitorForForm(req, res, {
+        formType: "general-inquiry",
+        formLabel: "General Inquiry",
+        name: normalizedName,
+        email: normalizedEmail,
+        phone: normalizedPhone,
+        company: normalizedCompanyName,
+        sourcePage: resolvedSource,
+      });
+
       await FormSubmission.create({
+        visitorId: visitor?.visitorId || "",
         formType: "general-inquiry",
 
-        sourcePage:
-          typeof sourcePage === "string" && sourcePage.trim()
-            ? sourcePage.trim()
-            : req.headers.referer || "",
+        sourcePage: resolvedSource,
 
         data: {
           category: category.trim(),

@@ -7,6 +7,8 @@ import {
   updateFormSubmissionStatus,
   deleteFormSubmission,
   getFormSubmissionStats,
+  updateVisitorActivityStatus,
+  markVisitorActivitySeen,
 } from "../controllers/formSubmissionController.js";
 import { adminAuth } from "../middleware/adminAuth.js";
 
@@ -17,6 +19,16 @@ formSubmissionRouter.post("/", createFormSubmission);
 
 // Admin only: CMS management
 formSubmissionRouter.get("/stats", adminAuth, getFormSubmissionStats);
+formSubmissionRouter.patch(
+  "/visitor/:visitorId/activities/:activityId/status",
+  adminAuth,
+  updateVisitorActivityStatus
+);
+formSubmissionRouter.patch(
+  "/visitor/:visitorId/activities/seen",
+  adminAuth,
+  markVisitorActivitySeen
+);
 formSubmissionRouter.get("/", adminAuth, getFormSubmissions);
 formSubmissionRouter.get("/:id", adminAuth, getFormSubmissionById);
 formSubmissionRouter.patch("/:id/status", adminAuth, updateFormSubmissionStatus);

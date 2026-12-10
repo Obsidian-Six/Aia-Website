@@ -1433,6 +1433,16 @@ import {
   getPublicArticleMetadata,
 } from "../utils/articleContent.js";
 import FormSubmission from "../models/FormSubmission.js";
+import {
+  setBrochureAccessCookie,
+  hasBrochureAccess,
+} from "../utils/brochureAccess.js";
+import {
+  getCookieValue,
+  resolveOrCreateVisitorForForm,
+  recordVisitorActivity,
+  getVisitorIdFromRequest,
+} from "../utils/visitorTracking.js";
 
 const ARTICLE_FOLDER = "AIA-Project-Assets/Articles";
 
@@ -1449,52 +1459,38 @@ const getReaderCookieOptions = () => {
     httpOnly: true,
     secure: isProduction,
     sameSite: isProduction ? "none" : "lax",
-    path: "/api/articles",
+    path: "/",
     maxAge: 180 * 24 * 60 * 60 * 1000,
   };
 };
 
-const getCookieValue = (req, cookieName) => {
-  const cookieHeader = req.headers.cookie || "";
-
-  const cookies = cookieHeader.split(";");
-
-  const cookie = cookies.find((item) =>
-    item.trim().startsWith(`${cookieName}=`)
-  );
-
-  if (!cookie) return null;
-
-  try {
-    return decodeURIComponent(
-      cookie.trim().substring(cookieName.length + 1)
-    );
-  } catch {
-    return null;
+const getAuthenticatedReader = async (req, res = null) => {
+  if (await hasBrochureAccess(req, res)) {
+    return {
+      type: "shared-visitor",
+      visitorId: getVisitorIdFromRequest(req) || "",
+    };
   }
-};
 
-const getAuthenticatedReader = (req) => {
   const token = getCookieValue(req, READER_COOKIE_NAME);
 
-  if (!token || !process.env.ARTICLE_ACCESS_JWT_SECRET) {
-    return null;
-  }
+  if (token && process.env.ARTICLE_ACCESS_JWT_SECRET) {
+    try {
+      const decoded = jwt.verify(
+        token,
+        process.env.ARTICLE_ACCESS_JWT_SECRET
+      );
 
-  try {
-    const decoded = jwt.verify(
-      token,
-      process.env.ARTICLE_ACCESS_JWT_SECRET
-    );
-
-    if (decoded.type !== "article-reader" || !decoded.readerId) {
+      if (decoded.type === "article-reader" && decoded.readerId) {
+        const exists = await ArticleReader.exists({ _id: decoded.readerId });
+        if (exists) return decoded;
+      }
+    } catch {
       return null;
     }
-
-    return decoded;
-  } catch {
-    return null;
   }
+
+  return null;
 };
 
 const setReaderCookie = (res, reader) => {
@@ -1977,6 +1973,8 @@ export const getArticleBySlug = async (req, res) => {
     }
 
     const totalWords = getArticleWordCount(article);
+    const reader = await getAuthenticatedReader(req, res);
+    const requestFull = String(req.query.full || "").toLowerCase() === "true";
 
     // Articles up to 500 words are fully public.
     if (totalWords <= 500) {
@@ -1985,6 +1983,7 @@ export const getArticleBySlug = async (req, res) => {
         data: {
           article,
           accessGranted: true,
+          hasReaderAccess: Boolean(reader),
           totalWords,
           hasMore: false,
           currentSegment: "full",
@@ -1992,15 +1991,24 @@ export const getArticleBySlug = async (req, res) => {
       });
     }
 
-    // A registered reader can access every article.
-    const reader = getAuthenticatedReader(req);
+    // Unlock full article only when explicitly requested after the 500 -> 1000 Read More steps.
+    if (reader && requestFull) {
+      await recordVisitorActivity(req, {
+        res,
+        type: "article_read",
+        label: "Extended Article Read",
+        module: "article",
+        resourceId: String(article._id),
+        details: `${article.title} (Extended Article Read)`,
+        deduplicateWindowMs: 5000,
+      });
 
-    if (reader) {
       return res.json({
         success: true,
         data: {
           article,
           accessGranted: true,
+          hasReaderAccess: true,
           totalWords,
           hasMore: false,
           currentSegment: "full",
@@ -2008,7 +2016,7 @@ export const getArticleBySlug = async (req, res) => {
       });
     }
 
-    // First 500 words are public.
+    // Always start with the first 500 words so the Read More progression remains visible.
     const segment = getArticleSegment(article, 1);
 
     return res.json({
@@ -2016,6 +2024,7 @@ export const getArticleBySlug = async (req, res) => {
       data: {
         article: segment.article,
         accessGranted: false,
+        hasReaderAccess: Boolean(reader),
         totalWords,
         hasMore: totalWords > 500,
         currentSegment: 1,
@@ -2050,6 +2059,8 @@ export const getNextArticleSegment = async (req, res) => {
     }
 
     const totalWords = getArticleWordCount(article);
+    const reader = await getAuthenticatedReader(req, res);
+    const requestFull = String(req.query.full || "").toLowerCase() === "true";
 
     // If the article has no more than 1000 words,
     // return its complete content without registration.
@@ -2059,6 +2070,7 @@ export const getNextArticleSegment = async (req, res) => {
         data: {
           article,
           accessGranted: true,
+          hasReaderAccess: Boolean(reader),
           totalWords,
           hasMore: false,
           currentSegment: "full",
@@ -2066,15 +2078,24 @@ export const getNextArticleSegment = async (req, res) => {
       });
     }
 
-    // Registered readers always get the full article.
-    const reader = getAuthenticatedReader(req);
+    // Registered readers clicking Read More at 1000 words unlock full content and record activity.
+    if (reader && requestFull) {
+      await recordVisitorActivity(req, {
+        res,
+        type: "article_read",
+        label: "Extended Article Read",
+        module: "article",
+        resourceId: String(article._id),
+        details: `${article.title} (Extended Article Read)`,
+        deduplicateWindowMs: 5000,
+      });
 
-    if (reader) {
       return res.json({
         success: true,
         data: {
           article,
           accessGranted: true,
+          hasReaderAccess: true,
           totalWords,
           hasMore: false,
           currentSegment: "full",
@@ -2082,7 +2103,7 @@ export const getNextArticleSegment = async (req, res) => {
       });
     }
 
-    // Return cumulative content: words 1–1000.
+    // Return cumulative content: words 1–1000 (keeps Read More visible at 1000 words).
     const segment = getArticleSegment(article, 2);
 
     return res.json({
@@ -2090,6 +2111,7 @@ export const getNextArticleSegment = async (req, res) => {
       data: {
         article: segment.article,
         accessGranted: false,
+        hasReaderAccess: Boolean(reader),
         totalWords,
         hasMore: totalWords > 1000,
         currentSegment: 2,
@@ -2124,7 +2146,7 @@ export const registerArticleReader = async (req, res) => {
     }
 
     // Already authenticated reader
-    const existingReader = getAuthenticatedReader(req);
+    const existingReader = await getAuthenticatedReader(req, res);
 
     if (existingReader) {
       return res.json({
@@ -2185,12 +2207,32 @@ export const registerArticleReader = async (req, res) => {
       phone,
     });
 
+    const sourcePage = String(
+      req.body.sourcePage || "article-reader-registration"
+    ).trim();
+
+    let visitorId = "";
+    try {
+      const visitor = await resolveOrCreateVisitorForForm(req, res, {
+        formType: "article-reader",
+        formLabel: "Article Reader Registration",
+        name,
+        email,
+        phone,
+        company,
+        sourcePage,
+        grantContentAccess: true,
+      });
+      visitorId = visitor?.visitorId || "";
+    } catch (visitorErr) {
+      console.warn("Visitor tracking skipped on article reader:", visitorErr.message);
+    }
+
     // Save registration in CMS + Google Sheets queue
     const readerSubmission = await FormSubmission.create({
+      visitorId,
       formType: "article-reader",
-      sourcePage: String(
-        req.body.sourcePage || "article-reader-registration"
-      ).trim(),
+      sourcePage,
       data: {
         name,
         email,
@@ -2204,8 +2246,9 @@ export const registerArticleReader = async (req, res) => {
       },
     });
 
-    // Generate access cookie only after both saves succeed
+    // Generate shared access cookies (Article + Brochure/Event) after both saves succeed
     setReaderCookie(res, reader);
+    setBrochureAccessCookie(res);
     await Promise.allSettled([
       syncPendingGoogleSheets({
         formType: "article-reader",
@@ -2221,6 +2264,7 @@ export const registerArticleReader = async (req, res) => {
     return res.status(201).json({
       success: true,
       accessGranted: true,
+      visitorId,
       message:
         "Registration successful. All restricted articles are unlocked.",
     });

@@ -483,9 +483,25 @@ export default function ArticleDetailsPage() {
       return;
     }
 
-    // After 1000 words, ask the reader to register.
+    // After 1000 words: unlock and track directly if reader already submitted a form elsewhere,
+    // otherwise open the registration modal.
     if (Number(currentSegment) >= 2) {
       if (totalWords > 1000) {
+        try {
+          setLoadingNextSegment(true);
+          const response = await getNextArticleSegment(slug, { full: true });
+          if (response?.accessGranted && response?.article) {
+            applyArticleResponse(response);
+            return;
+          }
+          if (response) {
+            applyArticleResponse(response);
+          }
+        } catch (error) {
+          console.error("Full article unlock check error:", error);
+        } finally {
+          setLoadingNextSegment(false);
+        }
         setRegistrationOpen(true);
       }
       return;
@@ -531,8 +547,8 @@ export default function ArticleDetailsPage() {
       });
 
       // Fetch again after the access cookie is set.
-      // This returns the complete article for registered readers.
-      const response = await getArticleBySlug(slug);
+      // This returns the complete article for registered readers and logs the Article Read click.
+      const response = await getArticleBySlug(slug, { full: true });
 
       if (!response?.article || !response.accessGranted) {
         throw new Error(

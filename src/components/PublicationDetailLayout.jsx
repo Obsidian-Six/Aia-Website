@@ -195,6 +195,7 @@ import ArticleNavigation from "./publication/ArticleNavigation";
 import SpecialArticleRegistrationModal from "./publication/SpecialArticleRegistrationModal";
 
 import { submitArticleFeedback } from "../services/api";
+import { trackVisitorActivity } from "../utils/visitorActivity";
 
 export default function PublicationDetailLayout({
   publication,
@@ -257,6 +258,12 @@ export default function PublicationDetailLayout({
   const canDownloadPdf = accessGranted;
 
   const handleDownloadPdf = () => {
+    trackVisitorActivity({
+      type: "download",
+      module: "article",
+      resourceId: publication._id,
+      details: `${publication.title || "Article"} (PDF)`,
+    });
     window.print();
   };
 

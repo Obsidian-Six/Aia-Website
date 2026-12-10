@@ -2284,18 +2284,20 @@ export const getArticles = async (admin = false) => {
 // Response contains:
 // article, accessGranted, isWordRestricted,
 // totalWords, hasMore, currentSegment
-export const getArticleBySlug = async (slug) => {
+export const getArticleBySlug = async (slug, { full = false } = {}) => {
   const res = await api.get(
-    `/articles/slug/${encodeURIComponent(slug)}`
+    `/articles/slug/${encodeURIComponent(slug)}`,
+    full ? { params: { full: "true" } } : undefined
   );
 
   return res.data.data || null;
 };
 
 // Get next article segment
-export const getNextArticleSegment = async (slug) => {
+export const getNextArticleSegment = async (slug, { full = false } = {}) => {
   const res = await api.get(
-    `/articles/slug/${encodeURIComponent(slug)}/next`
+    `/articles/slug/${encodeURIComponent(slug)}/next`,
+    full ? { params: { full: "true" } } : undefined
   );
 
   return res.data.data || null;

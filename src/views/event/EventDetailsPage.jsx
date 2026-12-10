@@ -14,6 +14,7 @@ import EventTemplateSections, { useEventTemplate } from "../../admin/EventTempla
 import EventDownloadSections, { eventDownloadUrl } from "../../components/event/EventDownloadSections";
 import OptimizedImage from "@/components/common/OptimizedImage";
 import FormPrivacyConsent from "@/components/common/FormPrivacyConsent";
+import { trackVisitorActivity } from "@/utils/visitorActivity";
 
 const enquiryApi = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(/\/+$/, "");
 
@@ -308,6 +309,12 @@ export default function EventDetailsPage() {
       window.location.assign(eventDownloadUrl(event._id, action.resourceId));
       return;
     }
+    trackVisitorActivity({
+      type: "download",
+      module: "event",
+      resourceId: event._id,
+      details: `${event.title || "Event"} — Event Information (PDF)`,
+    });
     return handlePrint();
   };
 
