@@ -98,7 +98,7 @@ function StickyCard({
       }}
     >
       <div
-        className={`mx-auto grid w-full max-w-[1400px] items-center gap-3 px-5 ${showNumbers ? "grid-cols-[70px_1fr]" : "grid-cols-1"} sm:gap-8 sm:px-8 ${showNumbers ? "sm:grid-cols-[80px_1fr]" : "sm:grid-cols-1"} md:gap-12
+        className={`mx-auto grid w-full max-w-[1400px] items-center gap-3 px-5 ${showNumbers ? "grid-cols-[30px_1fr]" : "grid-cols-1"} sm:gap-8 sm:px-8 ${showNumbers ? "sm:grid-cols-[80px_1fr]" : "sm:grid-cols-1"} md:gap-12
           ${showNumbers ? "md:grid-cols-[80px_1fr]" : "md:grid-cols-1"} lg:gap-24 lg:px-12 ${showNumbers ? "lg:grid-cols-[90px_1fr]" : "lg:grid-cols-1"} xl:px-16 ${showNumbers ? "xl:grid-cols-[100px_1fr]" : "xl:grid-cols-1"} py-5 sm:py-6
         `}
       >

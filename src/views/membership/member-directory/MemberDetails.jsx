@@ -159,11 +159,11 @@ export default function MemberDetails() {
       {/* ABOUT */}
       {member.about && (
         <section className="mx-auto w-full max-w-6xl bg-white px-5 py-8 text-center sm:px-8 lg:px-12">
-          <h2 className="mb-5 text-4xl font-semibold text-[#1F2937]">
+          <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-[#1F2937] tracking-tight text-center mb-6 font-semibold">
             About
           </h2>
 
-          <p className="whitespace-pre-line text-sm leading-[1.7] text-gray-600 sm:text-base">
+          <p className="whitespace-pre-line text-sm leading-[1.7] text-gray-600 sm:text-base text-left">
             {member.about}
           </p>
         </section>
