@@ -288,6 +288,13 @@
 
 
 import React from "react";
+import { getAdminToken } from "../services/adminAuth";
+import {
+  SERVERLESS_SAFE_FILE_BYTES,
+  uploadMediaDirectToCloudinary,
+} from "../utils/directCloudinaryUpload";
+
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(/\/+$/, "");
 
 const input = "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm";
 const action = "rounded-lg border px-3 py-2 text-sm font-semibold text-[#E25238]";
@@ -314,7 +321,7 @@ export function loadEventContent(content) {
   return { ...loaded, originalResources: loaded.resources };
 }
 
-export function appendEventContent(formData, content, { allowDraft = false } = {}) {
+export async function appendEventContent(formData, content, { allowDraft = false } = {}) {
   const payload = {};
   for (const key of ["highlights", "takeaways", "videos"]) {
     const entries = content[key].filter(
@@ -362,11 +369,36 @@ export function appendEventContent(formData, content, { allowDraft = false } = {
         publicId, fileName, title,
       }));
     }
-    payload.resources = selected.map(({ file, title }, index) => {
-      const cleanTitle = stripDocExtension(title) || stripDocExtension(file.name) || "Document";
-      formData.append(`eventResource_${index}`, file);
-      return { title: cleanTitle, type: "pdf" };
-    });
+    const totalSelectedBytes = selected.reduce(
+      (sum, item) => sum + (item.file?.size || 0),
+      0
+    );
+    const useDirectForBatch =
+      totalSelectedBytes > Math.min(SERVERLESS_SAFE_FILE_BYTES, 2 * 1024 * 1024);
+
+    payload.resources = await Promise.all(
+      selected.map(async ({ file, title }, index) => {
+        const cleanTitle = stripDocExtension(title) || stripDocExtension(file.name) || "Document";
+        if (useDirectForBatch || file.size > SERVERLESS_SAFE_FILE_BYTES) {
+          const uploaded = await uploadMediaDirectToCloudinary({
+            file,
+            folder: "AIA-Project-Assets/Events/Resources",
+            resourceType: "raw",
+            apiBaseUrl: API_URL,
+            token: getAdminToken(),
+          });
+          return {
+            title: cleanTitle,
+            type: "pdf",
+            directUrl: uploaded.url,
+            directPublicId: uploaded.publicId,
+            fileName: cleanTitle,
+          };
+        }
+        formData.append(`eventResource_${index}`, file);
+        return { title: cleanTitle, type: "pdf" };
+      })
+    );
   }
   if (renamedResources.length) {
     payload.renamedResources = renamedResources;
@@ -399,11 +431,16 @@ export default function EventContentEditor({ value, onChange }) {
                     onChange={(event) => {
                       const allFiles = Array.from(event.target.files || []);
                       const files = allFiles.filter(
-                        (file) => /\.pdf$/i.test(file.name) && (!file.type || file.type === "application/pdf")
+                        (file) =>
+                          /\.pdf$/i.test(file.name) &&
+                          (!file.type || file.type === "application/pdf") &&
+                          file.size <= 20 * 1024 * 1024
                       );
                       event.target.value = "";
                       setResourceError(
-                        files.length < allFiles.length ? "Only PDF files are allowed. Non-PDF files were skipped." : ""
+                        files.length < allFiles.length
+                          ? "Only PDF files up to 20 MB are allowed. Invalid or oversized files were skipped."
+                          : ""
                       );
                       if (!files.length) return;
                       update([...value.resources, ...files.map((file) => ({

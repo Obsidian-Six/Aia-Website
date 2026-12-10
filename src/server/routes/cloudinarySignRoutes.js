@@ -4,6 +4,8 @@ import { adminAuth } from "../middleware/adminAuth.js";
 
 const AUTHENTICATED_RAW_FOLDERS = new Set([
   "AIA-Project-Assets/Events/Gallery-PDFs",
+  "AIA-Project-Assets/Events/Resources",
+  "AIA-Project-Assets/Events/Brochures",
 ]);
 
 const ALLOWED_FOLDERS = new Set([

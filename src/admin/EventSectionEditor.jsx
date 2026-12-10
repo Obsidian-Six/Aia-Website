@@ -387,7 +387,7 @@ export async function appendEventSections(formData, sections, { allowDraft = fal
     if (pdfField) {
       const customPdfName = stripPdfExtension(pdfFileName);
       if (pdfFile) {
-        if (pdfFile.size > SERVERLESS_SAFE_FILE_BYTES) {
+        if (pdfFile.size > Math.min(SERVERLESS_SAFE_FILE_BYTES, 2 * 1024 * 1024)) {
           const uploaded = await uploadMediaDirectToCloudinary({
             file: pdfFile,
             folder: "AIA-Project-Assets/Events/Gallery-PDFs",

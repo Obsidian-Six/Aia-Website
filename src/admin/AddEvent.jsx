@@ -27,6 +27,13 @@ import EventContentEditor, { appendEventContent, loadEventContent } from "./Even
 import EventSectionEditor, { appendEventSections, loadEventSections } from "./EventSectionEditor";
 
 import { createEvent, updateEvent } from "../services/api";
+import { getAdminToken } from "../services/adminAuth";
+import {
+  SERVERLESS_SAFE_FILE_BYTES,
+  uploadMediaDirectToCloudinary,
+} from "../utils/directCloudinaryUpload";
+
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(/\/+$/, "");
 import {
   clearEventDraft,
   loadEventDraft,
@@ -1473,7 +1480,20 @@ export default function AddEvent({
       if (agendaImageFile) formData.append("agendaImage", agendaImageFile);
 
       if (brochureFile) {
-        formData.append("brochurePdf", brochureFile);
+        if (brochureFile.size > Math.min(SERVERLESS_SAFE_FILE_BYTES, 2 * 1024 * 1024)) {
+          const uploadedBrochure = await uploadMediaDirectToCloudinary({
+            file: brochureFile,
+            folder: "AIA-Project-Assets/Events/Brochures",
+            resourceType: "raw",
+            apiBaseUrl: API_URL,
+            token: getAdminToken(),
+          });
+          formData.append("directBrochureUrl", uploadedBrochure.url);
+          formData.append("directBrochurePublicId", uploadedBrochure.publicId);
+          formData.append("directBrochureFileName", brochureFile.name);
+        } else {
+          formData.append("brochurePdf", brochureFile);
+        }
       } else if (removeExistingBrochure) {
         formData.append("removeBrochure", "true");
       }
@@ -1513,7 +1533,7 @@ export default function AddEvent({
       };
 
       await appendEventSections(formData, eventSections, { allowDraft: saveAsDraft });
-      appendEventContent(formData, eventContent, { allowDraft: saveAsDraft });
+      await appendEventContent(formData, eventContent, { allowDraft: saveAsDraft });
       formData.append("detailPage", JSON.stringify(detailPayload));
 
       let savedEvent;

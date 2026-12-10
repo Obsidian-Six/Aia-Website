@@ -7859,6 +7859,24 @@ const uploadEventBrochure = async (file) => {
   };
 };
 
+const resolveUploadedBrochure = async (req, files) => {
+  if (files.brochurePdf) {
+    return uploadEventBrochure(files.brochurePdf);
+  }
+  const directUrl = String(req.body.directBrochureUrl || "").trim();
+  const directPublicId = String(req.body.directBrochurePublicId || "").trim();
+  if (!directUrl && !directPublicId) return null;
+  if (!isValidCloudinaryAssetUrl(directUrl, directPublicId)) {
+    throw invalid("Invalid direct brochure PDF upload payload.");
+  }
+  return {
+    publicId: directPublicId,
+    fileName:
+      String(req.body.directBrochureFileName || "event-brochure.pdf").trim() ||
+      "event-brochure.pdf",
+  };
+};
+
 const deleteEventBrochure = async (publicId) => {
   if (!publicId) return;
 
@@ -8663,7 +8681,8 @@ async function readEventContent(req, previous, uploadedIds) {
     const entry = { ...summary(item), type: item.type };
     const field = `eventResource_${index}`;
     const file = files.get(field);
-    if (incremental && (entry.type !== "pdf" || !file || item._id != null)) {
+    const hasDirectResource = Boolean(item?.directUrl || item?.directPublicId);
+    if (incremental && (entry.type !== "pdf" || (!file && !hasDirectResource) || item._id != null)) {
       throw invalid("Each new resource must be a PDF file.");
     }
 
@@ -8671,7 +8690,7 @@ async function readEventContent(req, previous, uploadedIds) {
 
     if (entry.type === "link") {
       entry.url = asHttpUrl(item.url);
-      if (!entry.url || file) throw invalid("External resources require a URL.");
+      if (!entry.url || file || hasDirectResource) throw invalid("External resources require a URL.");
     } else if (entry.type === "pdf" || entry.type === "presentation") {
       if (file) {
         if (entry.type !== "pdf" || eventResourceType(file) !== "pdf") {
@@ -8679,6 +8698,19 @@ async function readEventContent(req, previous, uploadedIds) {
         }
         pending.push({ file, entry });
         files.delete(field);
+      } else if (hasDirectResource) {
+        if (entry.type !== "pdf") {
+          throw invalid("Event resources must be PDF files only.");
+        }
+        if (!isValidCloudinaryAssetUrl(item.directUrl, item.directPublicId)) {
+          throw invalid("Invalid direct resource PDF upload payload.");
+        }
+        const directPublicId = trim(item.directPublicId);
+        uploadedIds.push(directPublicId);
+        const cleanTitle = stripDocExtension(entry.title) || stripDocExtension(item.fileName) || "Document";
+        entry.title = cleanTitle;
+        entry.publicId = directPublicId;
+        entry.fileName = cleanTitle;
       } else {
         if (old?.type !== entry.type) {
           throw invalid(`"${entry.title}" could not be matched to an existing resource. Reopen the event before editing its PDFs.`);
@@ -8983,11 +9015,7 @@ export const createEvent = async (req, res) => {
 
     uploadedDetail = detailResult.uploaded;
 
-    if (files.brochurePdf) {
-      uploadedBrochure = await uploadEventBrochure(
-        files.brochurePdf
-      );
-    }
+    uploadedBrochure = await resolveUploadedBrochure(req, files);
 
     const eventOrder =
       orderValidation.value !== null
@@ -9216,11 +9244,7 @@ export const updateEvent = async (req, res) => {
     uploadedDetail = detailResult.uploaded;
 
     // Upload a replacement brochure, if provided.
-    if (files.brochurePdf) {
-      uploadedBrochure = await uploadEventBrochure(
-        files.brochurePdf
-      );
-    }
+    uploadedBrochure = await resolveUploadedBrochure(req, files);
 
     const oldCardPublicId = event.imagePublicId;
     const oldBrochurePublicId = event.brochurePublicId;
