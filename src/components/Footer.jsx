@@ -299,27 +299,52 @@ export default function Footer() {
         {/* Bottom Footer */}
         <div className="flex flex-col-reverse items-center justify-between gap-6 py-6 sm:flex-row sm:py-7">
           {/* Copyright & Legal */}
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-xs font-normal tracking-wide text-white/85 sm:justify-start sm:text-left">
-            <p>© AIA . All Rights Reserved 2026</p>
-            <span aria-hidden="true" className="text-white/40">
-              |
-            </span>
-            <Link
-              href="/privacy-policy"
-              className="text-white/85 transition-colors duration-300 hover:text-white hover:underline underline-offset-2"
-            >
-              Privacy Policy
-            </Link>
-            <span aria-hidden="true" className="text-white/40">
-              |
-            </span>
-            <button
-              type="button"
-              onClick={openCookiePreferences}
-              className="text-white/85 transition-colors duration-300 hover:text-white hover:underline underline-offset-2"
-            >
-              Cookie Preferences
-            </button>
+          <div className="flex flex-col items-center gap-2 text-center sm:items-start sm:text-left">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-normal tracking-wide text-white/85 sm:justify-start">
+              <p>© AIA . All Rights Reserved 2026</p>
+              <span aria-hidden="true" className="text-white/40">
+                |
+              </span>
+              <Link
+                href="/privacy-policy"
+                className="text-white/85 transition-colors duration-300 hover:text-white hover:underline underline-offset-2"
+              >
+                Privacy Policy
+              </Link>
+              <span aria-hidden="true" className="text-white/40">
+                |
+              </span>
+              <button
+                type="button"
+                onClick={openCookiePreferences}
+                className="text-white/85 transition-colors duration-300 hover:text-white hover:underline underline-offset-2"
+              >
+                Cookie Preferences
+              </button>
+            </div>
+            <p className="text-xs font-normal tracking-wide text-white/75">
+              Website Designed &amp; Developed by{" "}
+              <a
+                href="https://steadypebbles.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-white underline underline-offset-2 transition-opacity hover:opacity-80"
+              >
+                Steady Pebbles
+              </a>{" "}
+              <span aria-hidden="true" className="mx-1 text-white/40">
+                |
+              </span>{" "}
+              For technical assistance, contact{" "}
+              <a
+                href="https://steadypebbles.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-white underline underline-offset-2 transition-opacity hover:opacity-80"
+              >
+                Steady Pebbles
+              </a>
+            </p>
           </div>
 
           {/* Social & Scroll Top */}
