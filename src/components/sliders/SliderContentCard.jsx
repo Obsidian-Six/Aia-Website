@@ -85,6 +85,9 @@ export default function SliderContentCard({
   const hasTextContent =
     hasTitle || hasDesignation || hasDescription || hasLink;
 
+  const imageAspectClass =
+    hasTitle || hasDescription ? "aspect-square" : "aspect-[16/9]";
+
   useEffect(() => {
     setExpanded(false);
   }, [description]);
@@ -113,7 +116,7 @@ export default function SliderContentCard({
     <article className="group h-full w-full overflow-hidden">
       {/* Image */}
       {image ? (
-        <div className="aspect-square w-full overflow-hidden rounded-[5px]">
+        <div className={`${imageAspectClass} w-full overflow-hidden rounded-[5px]`}>
           <OptimizedImage
             src={image}
             alt={imageAlt || title || "Card image"}
@@ -124,7 +127,7 @@ export default function SliderContentCard({
           />
         </div>
       ) : (
-        <div className="flex aspect-square w-full items-center justify-center rounded-[5px] bg-gray-100 text-xs text-black/40">
+        <div className={`flex ${imageAspectClass} w-full items-center justify-center rounded-[5px] bg-gray-100 text-xs text-black/40`}>
           No image available
         </div>
       )}
