@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useRef, useState } from "react";
 import OptimizedImage from "@/components/common/OptimizedImage";
 // export default function SliderContentCard({
 //   image,
@@ -63,6 +64,10 @@ export default function SliderContentCard({
   link,
   linkText = "Read More",
 }) {
+  const [expanded, setExpanded] = useState(false);
+  const [isTruncated, setIsTruncated] = useState(false);
+  const descRef = useRef(null);
+
   const hasTitle =
     typeof title === "string" && title.trim().length > 0;
 
@@ -80,11 +85,35 @@ export default function SliderContentCard({
   const hasTextContent =
     hasTitle || hasDesignation || hasDescription || hasLink;
 
+  useEffect(() => {
+    setExpanded(false);
+  }, [description]);
+
+  useEffect(() => {
+    if (!hasDescription || expanded) return;
+    const el = descRef.current;
+    if (!el) {
+      setIsTruncated(false);
+      return;
+    }
+
+    const checkOverflow = () => {
+      setIsTruncated(el.scrollHeight > el.clientHeight + 1);
+    };
+
+    checkOverflow();
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(checkOverflow);
+      observer.observe(el);
+      return () => observer.disconnect();
+    }
+  }, [description, hasDescription, expanded]);
+
   return (
     <article className="group h-full w-full overflow-hidden">
       {/* Image */}
       {image ? (
-        <div className="aspect-[16/9] w-full overflow-hidden rounded-[5px]">
+        <div className="aspect-square w-full overflow-hidden rounded-[5px]">
           <OptimizedImage
             src={image}
             alt={imageAlt || title || "Card image"}
@@ -95,7 +124,7 @@ export default function SliderContentCard({
           />
         </div>
       ) : (
-        <div className="flex min-h-[200px] w-full items-center justify-center bg-gray-100 text-xs text-black/40">
+        <div className="flex aspect-square w-full items-center justify-center rounded-[5px] bg-gray-100 text-xs text-black/40">
           No image available
         </div>
       )}
@@ -117,9 +146,25 @@ export default function SliderContentCard({
           )}
 
           {hasDescription && (
-            <p className="mt-2 line-clamp-5 max-w-full text-sm leading-relaxed text-[#17202B] sm:mt-5 sm:text-[13px] lg:mt-2">
-              {description}
-            </p>
+            <div className="mt-2 sm:mt-3 lg:mt-2">
+              <p
+                ref={descRef}
+                className={`whitespace-pre-line max-w-full text-sm leading-relaxed text-[#17202B] sm:text-[13px] ${
+                  expanded ? "" : "line-clamp-6"
+                }`}
+              >
+                {description}
+              </p>
+              {(isTruncated || expanded) && (
+                <button
+                  type="button"
+                  onClick={() => setExpanded((prev) => !prev)}
+                  className="mt-1 inline-flex items-center text-xs font-semibold text-[#E96F62] transition-colors hover:text-[#C9452E] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E25238]"
+                >
+                  {expanded ? "Read less" : "...read more"}
+                </button>
+              )}
+            </div>
           )}
 
           {hasLink && (
