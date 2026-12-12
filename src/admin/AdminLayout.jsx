@@ -140,7 +140,7 @@
 //   const [homeMenuOpen, setHomeMenuOpen] = useState(true);
 //   const [aboutMenuOpen, setAboutMenuOpen] = useState(true);
 //   const [eventMenuOpen, setEventMenuOpen] = useState(true);
-//   const [initiativeMenuOpen, setInitiativeMenuOpen] = useState(true);
+// 
 //   const [campusConnectMenuOpen, setCampusConnectMenuOpen] = useState(true);
 //   const [publicationMenuOpen, setPublicationMenuOpen] = useState(true);
 //   const [membershipMenuOpen, setMembershipMenuOpen] = useState(true);
@@ -1493,7 +1493,7 @@
 //   const [homeMenuOpen, setHomeMenuOpen] = useState(true);
 //   const [aboutMenuOpen, setAboutMenuOpen] = useState(true);
 //   const [eventMenuOpen, setEventMenuOpen] = useState(true);
-//   const [initiativeMenuOpen, setInitiativeMenuOpen] = useState(true);
+// 
 //   const [campusConnectMenuOpen, setCampusConnectMenuOpen] = useState(true);
 //   const [publicationMenuOpen, setPublicationMenuOpen] = useState(true);
 //   const [membershipMenuOpen, setMembershipMenuOpen] = useState(true);
@@ -2844,26 +2844,16 @@ import {
 
 import AddHomeBanner from "./AddHomeBanner.jsx";
 import AllBanners from "./AllBanners.jsx";
-import AddService from "./AddService.jsx";
-import AllServices from "./AllServices.jsx";
-import AddAboutContent from "./AddAboutContent.jsx";
-import AllAboutAIA from "./AllAboutAIA.jsx";
-import AddRoadmap from "./AddRoadmap.jsx";
-import AllRoadmap from "./AllRoadmap.jsx";
 import AddCouncilMember from "./AddCouncilMember.jsx";
 import AllCouncilMembers from "./AllCouncilMembers.jsx";
 import AddPastPresident from "./AddPastPresident.jsx";
 import AllPastPresidents from "./AllPastPresidents.jsx";
 import AddEvent from "./AddEvent.jsx";
 import AllEvents from "./AllEvents.jsx";
-import AddInitiative from "./AddInitiative.jsx";
-import AllInitiatives from "./AllInitiatives.jsx";
 import AddPillarFootprint from "./AddPillarFootprint.jsx";
 import AllPillarFootprints from "./AllPillarFootprints.jsx";
 import AddCampusEvent from "./AddCampusEvent.jsx";
 import AllCampusEvents from "./AllCampusEvents.jsx";
-import AddPublication from "./AddPublication.jsx";
-import AllPublications from "./AllPublications.jsx";
 import AdminDashboard from "./AdminDashboard.jsx";
 import AddWhatAIADoes from "./AddWhatAIADoes.jsx";
 import AllWhatAIADoes from "./AllWhatAIADoes.jsx";
@@ -2923,7 +2913,7 @@ export default function AdminLayout({ onExitAdmin }) {
   const [homeMenuOpen, setHomeMenuOpen] = useState(true);
   const [aboutMenuOpen, setAboutMenuOpen] = useState(true);
   const [eventMenuOpen, setEventMenuOpen] = useState(true);
-  const [initiativeMenuOpen, setInitiativeMenuOpen] = useState(true);
+
   const [campusConnectMenuOpen, setCampusConnectMenuOpen] = useState(true);
   const [publicationMenuOpen, setPublicationMenuOpen] = useState(true);
   const [membershipMenuOpen, setMembershipMenuOpen] = useState(true);
@@ -2962,8 +2952,6 @@ export default function AdminLayout({ onExitAdmin }) {
       [
         "add-banner",
         "all-banners",
-        "add-service",
-        "all-services",
         "add-what-aia",
         "all-what-aia",
         "home-features-cms",
@@ -2979,11 +2967,6 @@ export default function AdminLayout({ onExitAdmin }) {
     // About section
     if (
       [
-        "add-about",
-        "all-about",
-        "all-about-aia",
-        "add-roadmap",
-        "all-roadmap",
         "add-council",
         "all-council",
         "add-past-president",
@@ -3003,10 +2986,7 @@ export default function AdminLayout({ onExitAdmin }) {
       setEventMenuOpen(true);
     }
 
-    // Initiatives section
-    if (["add-initiative", "all-initiatives"].includes(urlTab)) {
-      setInitiativeMenuOpen(true);
-    }
+
 
     // Campus Connect section
     if (
@@ -3023,8 +3003,6 @@ export default function AdminLayout({ onExitAdmin }) {
     // Publications section
     if (
       [
-        "add-publication",
-        "all-publications",
         "all-entries",
         "add-article",
         "all-articles",
@@ -3100,8 +3078,6 @@ export default function AdminLayout({ onExitAdmin }) {
       [
         "add-banner",
         "all-banners",
-        "add-service",
-        "all-services",
         "add-what-aia",
         "all-what-aia",
         "home-features-cms",
@@ -3117,11 +3093,6 @@ export default function AdminLayout({ onExitAdmin }) {
     // About section
     if (
       [
-        "add-about",
-        "all-about",
-        "all-about-aia",
-        "add-roadmap",
-        "all-roadmap",
         "add-council",
         "all-council",
         "add-past-president",
@@ -3141,10 +3112,7 @@ export default function AdminLayout({ onExitAdmin }) {
       setEventMenuOpen(true);
     }
 
-    // Initiatives section
-    if (["add-initiative", "all-initiatives"].includes(tab)) {
-      setInitiativeMenuOpen(true);
-    }
+
 
     // Campus Connect section
     if (
@@ -3161,8 +3129,6 @@ export default function AdminLayout({ onExitAdmin }) {
     // Publications section
     if (
       [
-        "add-publication",
-        "all-publications",
         "all-entries",
         "add-article",
         "all-articles",
@@ -3328,8 +3294,6 @@ export default function AdminLayout({ onExitAdmin }) {
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${[
                   "add-banner",
                   "all-banners",
-                  "add-service",
-                  "all-services",
                   "add-what-aia",
                   "all-what-aia",
                 ].includes(currentTab)
@@ -3412,26 +3376,6 @@ export default function AdminLayout({ onExitAdmin }) {
                       }`}
                   >
                     All Submissions
-                  </button>
-
-                  <button
-                    onClick={() => handleNavigate("add-service")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-service"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    Add Services
-                  </button>
-
-                  <button
-                    onClick={() => handleNavigate("all-services")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-services"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    All Services
                   </button>
 
                   <button
@@ -3782,9 +3726,6 @@ export default function AdminLayout({ onExitAdmin }) {
               <button
                 onClick={() => setAboutMenuOpen(!aboutMenuOpen)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${[
-                  "add-about",
-                  "add-roadmap",
-                  "all-roadmap",
                   "add-council",
                   "all-council",
                   "add-past-president",
@@ -3831,47 +3772,6 @@ export default function AdminLayout({ onExitAdmin }) {
                       }`}
                   >
                     Slider 2 CMS
-                  </button>
-
-                  <button
-                    onClick={() => handleNavigate("add-about")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-about"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    Add About Content
-                  </button>
-
-                  <button
-                    onClick={() => handleNavigate("all-about")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-about" ||
-                      currentTab === "all-about-aia"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    All About-AIA
-                  </button>
-
-                  <button
-                    onClick={() => handleNavigate("add-roadmap")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-roadmap"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    Roadmap &amp; Vision
-                  </button>
-
-                  <button
-                    onClick={() => handleNavigate("all-roadmap")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-roadmap"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    All Milestones
                   </button>
 
                   <button
@@ -4001,56 +3901,6 @@ export default function AdminLayout({ onExitAdmin }) {
             </div>
 
             {/* ==========================================
-                INITIATIVES SECTION
-            ========================================== */}
-
-            <div>
-              <button
-                onClick={() => setInitiativeMenuOpen(!initiativeMenuOpen)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${["add-initiative", "all-initiatives"].includes(currentTab)
-                  ? "text-[#FF6B55] bg-white/5"
-                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
-                  }`}
-              >
-                <div className="flex items-center gap-3">
-                  <Sparkles className="w-4 h-4 shrink-0" />
-                  {!sidebarCollapsed && <span>Our Initiatives</span>}
-                </div>
-
-                {!sidebarCollapsed &&
-                  (initiativeMenuOpen ? (
-                    <ChevronUp className="w-3.5 h-3.5 text-gray-400" />
-                  ) : (
-                    <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
-                  ))}
-              </button>
-
-              {initiativeMenuOpen && !sidebarCollapsed && (
-                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
-                  <button
-                    onClick={() => handleNavigate("add-initiative")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-initiative"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    Add Initiative
-                  </button>
-
-                  <button
-                    onClick={() => handleNavigate("all-initiatives")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-initiatives"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    All Initiatives
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* ==========================================
                 CAMPUS CONNECT SECTION
             ========================================== */}
 
@@ -4139,8 +3989,6 @@ export default function AdminLayout({ onExitAdmin }) {
               <button
                 onClick={() => setPublicationMenuOpen(!publicationMenuOpen)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${[
-                  "add-publication",
-                  "all-publications",
                   "all-entries",
                   "add-article",
                   "all-articles",
@@ -4166,26 +4014,6 @@ export default function AdminLayout({ onExitAdmin }) {
 
               {publicationMenuOpen && !sidebarCollapsed && (
                 <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
-                  <button
-                    onClick={() => handleNavigate("add-publication")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-publication"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    Add Publication
-                  </button>
-
-                  <button
-                    onClick={() => handleNavigate("all-publications")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-publications"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    Show All Publications
-                  </button>
-
                   <button
                     onClick={() => handleNavigate("all-entries")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-entries"
@@ -4358,15 +4186,6 @@ export default function AdminLayout({ onExitAdmin }) {
               <AllSmartFactoryVideos onNavigate={handleNavigate} />
             )}
 
-            {/* Services */}
-            {currentTab === "add-service" && (
-              <AddService onNavigate={handleNavigate} />
-            )}
-
-            {currentTab === "all-services" && (
-              <AllServices onNavigate={handleNavigate} />
-            )}
-
             {/* What AIA Does */}
             {currentTab === "add-what-aia" && (
               <AddWhatAIADoes onNavigate={handleNavigate} />
@@ -4501,24 +4320,6 @@ export default function AdminLayout({ onExitAdmin }) {
               <ManageHomeFeatures key="iafsm-features" pageKey="iafsm" />
             )}
 
-            {/* About AIA */}
-            {currentTab === "add-about" && (
-              <AddAboutContent onNavigate={handleNavigate} />
-            )}
-
-            {(currentTab === "all-about" || currentTab === "all-about-aia") && (
-              <AllAboutAIA onNavigate={handleNavigate} />
-            )}
-
-            {/* Roadmap */}
-            {currentTab === "add-roadmap" && (
-              <AddRoadmap onNavigate={handleNavigate} />
-            )}
-
-            {currentTab === "all-roadmap" && (
-              <AllRoadmap onNavigate={handleNavigate} />
-            )}
-
             {/* Council */}
             {currentTab === "add-council" && (
               <AddCouncilMember onNavigate={handleNavigate} />
@@ -4550,15 +4351,6 @@ export default function AdminLayout({ onExitAdmin }) {
               <AllEvents onNavigate={handleNavigate} />
             )}
 
-            {/* Initiatives */}
-            {currentTab === "add-initiative" && (
-              <AddInitiative onNavigate={handleNavigate} />
-            )}
-
-            {currentTab === "all-initiatives" && (
-              <AllInitiatives onNavigate={handleNavigate} />
-            )}
-
             {/* Campus Connect */}
             {currentTab === "add-campus-event" && (
               <AddCampusEvent onNavigate={handleNavigate} />
@@ -4575,15 +4367,6 @@ export default function AdminLayout({ onExitAdmin }) {
 
             {currentTab === "all-pillar-footprints" && (
               <AllPillarFootprints onNavigate={handleNavigate} />
-            )}
-
-            {/* Publications */}
-            {currentTab === "add-publication" && (
-              <AddPublication onNavigate={handleNavigate} />
-            )}
-
-            {currentTab === "all-publications" && (
-              <AllPublications onNavigate={handleNavigate} />
             )}
 
             {currentTab === "all-entries" && (

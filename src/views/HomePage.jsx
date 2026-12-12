@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import Hero from "../components/Hero.jsx";
 import GovernmentInitiative from "../components/GovernmentInitiative.jsx";
 import WhoAreYou from "../components/WhoAreYou.jsx";
-import HomeServices from "../components/HomeServices.jsx";
+
 import IndustrySectors from "../components/IndustrySectors.jsx";
 import ImpactDashboard from "../components/ImpactDashboard.jsx";
 // import FactoryInsight from "../components/FactoryInsight.jsx";
@@ -104,7 +104,7 @@ export default function HomePage() {
       <ResourceCenter />
 
       <FeaturedCompanyHighlights />
-      {/* <HomeServices />
+      {/*
       <WhoAreYou />
       <ImpactDashboard />
       <BuildYourFactory /> */}

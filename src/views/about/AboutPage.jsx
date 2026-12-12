@@ -1,8 +1,8 @@
 "use client";
 import React from "react";
 import AboutHero from "../../components/AboutHero.jsx";
-import AboutAIAOverview from "../../components/AboutAIAOverview.jsx";
-import VisionMissionObjectives from "../../components/VisionMissionObjectives.jsx";
+
+
 import PastPresidents from "../../components/PastPresidents.jsx";
 import CurrentExecutiveCouncil from "../../components/CurrentExecutiveCouncil.jsx";
 import AutomationEcosystem from "../../components/AutomationEcosystem.jsx";
@@ -89,7 +89,7 @@ export default function AboutPage() {
 
 
       {/* 3. Dynamic Vision, Mission, Objectives with Dotted Curves */}
-      {/* <VisionMissionObjectives /> */}
+      
 
       {/* Second Slider - different CMS content */}
       <CmsSliderSection pageKey="about-aia" sectionKey="about-slider-2" />
@@ -104,7 +104,7 @@ export default function AboutPage() {
       {/* 2. Dynamic 3-Card About Overview */}
       {/* 4. AIA Past Presidents matching Image 1 */}
       <PastPresidents />
-      {/* <AboutAIAOverview /> */}
+      
 
       {/* 6. Automation Ecosystem */}
       {/* <AutomationEcosystem /> */}

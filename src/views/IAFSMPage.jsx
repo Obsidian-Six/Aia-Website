@@ -4,7 +4,7 @@ import IAFSMHero from '../components/IAFSMHero.jsx'
 import IAFSMPillars from '../components/IAFSMPillars.jsx'
 import WhatIsIAFSM from '../components/WhatIsIAFSM.jsx'
 import EventsSection from '../components/EventsSection.jsx'
-import OurInitiatives from '../components/OurInitiatives.jsx'
+
 import HomeFeatureSection from '../components/home/HomeFeatureSection.jsx'
 import DynamicPageHero from '../components/common/DynamicPageHero.jsx'
 import DynamicContentSection from '../components/DynamicContentSection.jsx'
@@ -42,7 +42,7 @@ export default function IAFSMPage() {
       {/* <EventsSection /> */}
 
       {/* 5. Our Initiatives Section matching Image 2 */}
-      {/* <OurInitiatives /> */}
+      
     </div>
   )
 }

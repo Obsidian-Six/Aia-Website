@@ -61,7 +61,7 @@ export default function TalentConnectPage() {
       <FAQSections /> */}
 
       {/* 3. Dynamic Vision, Mission, Objectives with Dotted Curves */}
-      {/* <VisionMissionObjectives /> */}
+      
 
       {/* 4. AIA Past Presidents matching Image 1 */}
       {/* <PastPresidents /> */}

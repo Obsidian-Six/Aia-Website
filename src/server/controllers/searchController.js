@@ -3,7 +3,7 @@ import { Article } from "../models/Article.js";
 import { News } from "../models/News.js";
 import { Event } from "../models/Event.js";
 import Member from "../models/Member.js";
-import { Publication } from "../models/Publication.js";
+
 
 const escapeRegex = (value) =>
   value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -78,14 +78,6 @@ const memberFields = [
   "familyMember.organization",
 ];
 
-const publicationFields = [
-  "title",
-  "description",
-  "category",
-  "author",
-  "date",
-];
-
 const makeResult = ({
   item,
   type,
@@ -132,7 +124,7 @@ export const globalSearch = async (req, res) => {
     const safeQuery = escapeRegex(query);
     const regex = new RegExp(safeQuery, "i");
 
-    const [articles, news, events, members, publications] =
+    const [articles, news, events, members] =
       await Promise.all([
         Article.find({
           isActive: true,
@@ -169,14 +161,6 @@ export const globalSearch = async (req, res) => {
           ...makeSearchConditions(memberFields, regex),
         })
           .select("name shortName slug category about logo createdAt")
-          .limit(30)
-          .lean(),
-
-        Publication.find({
-          isActive: true,
-          ...makeSearchConditions(publicationFields, regex),
-        })
-          .select("title description category author date images link createdAt")
           .limit(30)
           .lean(),
       ]);
@@ -244,19 +228,6 @@ export const globalSearch = async (req, res) => {
             : "/membership/member-directory",
           date: item.createdAt,
           image: item.logo?.url || "",
-        })
-      ),
-
-      ...publications.map((item) =>
-        makeResult({
-          item,
-          type: "Publication",
-          title: item.title,
-          description: item.description,
-          category: item.category,
-          url: item.link || "/industry-insight/articles",
-          date: item.date || item.createdAt,
-          image: item.images?.[0] || "",
         })
       ),
     ];

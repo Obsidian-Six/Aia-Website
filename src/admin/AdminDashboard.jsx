@@ -201,7 +201,6 @@
 import React, { useState, useEffect } from "react";
 import {
   Image as ImageIcon,
-  Briefcase,
   Calendar,
   Sparkles,
   Layers,
@@ -225,13 +224,9 @@ import { adminRequest } from "../services/adminAuth";
 
 const initialCmsStats = {
   banners: 0,
-  services: 0,
   events: 0,
-  initiatives: 0,
   footprints: 0,
   campusEvents: 0,
-  publications: 0,
-  about: 0,
 };
 
 const initialSubmissionStats = {
@@ -329,22 +324,6 @@ export default function AdminDashboard({ onNavigate }) {
       tab: "all-banners",
     },
     {
-      title: "Active Services / Programs",
-      value: stats.services,
-      icon: Briefcase,
-      iconBg: "bg-emerald-50",
-      iconColor: "text-emerald-600",
-      tab: "all-services",
-    },
-    {
-      title: "IAFSM Initiatives",
-      value: stats.initiatives,
-      icon: Sparkles,
-      iconBg: "bg-purple-50",
-      iconColor: "text-purple-600",
-      tab: "all-initiatives",
-    },
-    {
       title: "Pillar Footprints",
       value: stats.footprints,
       icon: Layers,
@@ -359,22 +338,6 @@ export default function AdminDashboard({ onNavigate }) {
       iconBg: "bg-teal-50",
       iconColor: "text-teal-600",
       tab: "all-campus-events",
-    },
-    {
-      title: "Technical Publications",
-      value: stats.publications,
-      icon: BookOpen,
-      iconBg: "bg-orange-50",
-      iconColor: "text-[#E25238]",
-      tab: "all-publications",
-    },
-    {
-      title: "About AIA Records",
-      value: stats.about,
-      icon: FileText,
-      iconBg: "bg-indigo-50",
-      iconColor: "text-indigo-600",
-      tab: "all-about",
     },
   ];
 
