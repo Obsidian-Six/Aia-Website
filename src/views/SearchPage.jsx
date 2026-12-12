@@ -203,8 +203,8 @@ export default function SearchPage() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-gray-300 sm:text-base">
-            Discover members, events, articles, news, publications
-            and information across the Automation Industry Association.
+            Discover pages, members, events, articles, news, leadership
+            and programs across the Automation Industry Association.
           </p>
 
           <div className="mx-auto mt-8 flex max-w-2xl items-center gap-3 rounded-xl bg-white p-2 shadow-2xl">
@@ -235,7 +235,7 @@ export default function SearchPage() {
           </div>
 
           <p className="mt-3 text-xs text-gray-400">
-            Search by keyword, topic, company, event or publication.
+            Search by page, keyword, topic, company, event, article, or leader.
           </p>
         </div>
       </section>
@@ -255,6 +255,26 @@ export default function SearchPage() {
             <p className="mt-2 text-sm text-gray-500">
               Enter at least 2 characters to search across AIA.
             </p>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+              {[
+                "Membership",
+                "Events",
+                "Articles",
+                "Executive Council",
+                "Campus Connect",
+                "Self-Assessment",
+              ].map((term) => (
+                <button
+                  key={term}
+                  type="button"
+                  onClick={() => setInput(term)}
+                  className="rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-xs font-medium text-gray-600 transition hover:border-[#E25238] hover:text-[#E25238]"
+                >
+                  {term}
+                </button>
+              ))}
+            </div>
           </div>
         ) : (
           <>
