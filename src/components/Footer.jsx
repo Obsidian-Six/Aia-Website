@@ -186,6 +186,7 @@ const footerLinks = [
       { label: "Member Directory", href: "/membership/member-directory" },
       { label: "Technology Providers", href: "/technology-providers" },
       { label: "Service Providers", href: "/service-providers" },
+      { label: "Become a Member", href: "/request-form/membership" },
     ],
   },
   {
@@ -285,13 +286,6 @@ export default function Footer() {
               >
                 Join Samarth Community
               </Link>
-
-              <a
-                href="/request-form/membership"
-                className="items-start text-[14px] font-semibold text-white underline underline-offset-2 transition-opacity hover:opacity-70"
-              >
-                Become a Member
-              </a>
             </div>
           </div>
         </div>
@@ -324,18 +318,6 @@ export default function Footer() {
             </div>
             <p className="text-xs font-normal tracking-wide text-white/75">
               Website Designed &amp; Developed by{" "}
-              <a
-                href="https://steadypebbles.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-white underline underline-offset-2 transition-opacity hover:opacity-80"
-              >
-                Steady Pebbles
-              </a>{" "}
-              <span aria-hidden="true" className="mx-1 text-white/40">
-                |
-              </span>{" "}
-              For technical assistance, contact{" "}
               <a
                 href="https://steadypebbles.com/"
                 target="_blank"

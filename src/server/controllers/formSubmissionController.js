@@ -142,23 +142,25 @@ export const createFormSubmission = async (req, res) => {
     ];
 
     let visitorId = "";
-    try {
-      const visitor = await resolveOrCreateVisitorForForm(req, res, {
-        formType,
-        name:
-          data.fullName ||
-          data.name ||
-          data.ceoName ||
-          data.submittedByName ||
-          "",
-        email: getEmail(data),
-        phone: String(data.phone || data.phoneNumber || data.mobile || "").trim(),
-        company: String(data.companyName || data.company || "").trim(),
-        sourcePage: String(sourcePage || "").trim(),
-      });
-      visitorId = visitor?.visitorId || "";
-    } catch (visitorErr) {
-      console.warn("Visitor tracking skipped on form submission:", visitorErr.message);
+    if (formType !== "contact-us") {
+      try {
+        const visitor = await resolveOrCreateVisitorForForm(req, res, {
+          formType,
+          name:
+            data.fullName ||
+            data.name ||
+            data.ceoName ||
+            data.submittedByName ||
+            "",
+          email: getEmail(data),
+          phone: String(data.phone || data.phoneNumber || data.mobile || "").trim(),
+          company: String(data.companyName || data.company || "").trim(),
+          sourcePage: String(sourcePage || "").trim(),
+        });
+        visitorId = visitor?.visitorId || "";
+      } catch (visitorErr) {
+        console.warn("Visitor tracking skipped on form submission:", visitorErr.message);
+      }
     }
 
     const submission = await FormSubmission.create({

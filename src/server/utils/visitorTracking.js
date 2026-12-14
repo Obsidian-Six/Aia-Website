@@ -342,6 +342,18 @@ export async function recordVisitorActivity(
   }
 }
 
+const isStandaloneFormSubmission = (item) => {
+  const formType = String(item?.formType || "").trim().toLowerCase();
+  if (formType === "contact-us" || formType === "self-assessment") {
+    return true;
+  }
+  // SelfAssessmentSubmission documents have participant/responses and no formType
+  if (!formType && (item?.participant || Array.isArray(item?.responses))) {
+    return true;
+  }
+  return false;
+};
+
 export async function attachVisitorActivityToSubmissions(submissions = []) {
   if (!Array.isArray(submissions) || !submissions.length) return [];
 
@@ -359,6 +371,7 @@ export async function attachVisitorActivityToSubmissions(submissions = []) {
   };
 
   for (const item of submissions) {
+    if (isStandaloneFormSubmission(item)) continue;
     if (item?.visitorId) visitorIds.add(String(item.visitorId).trim());
     const email = extractEmail(item);
     if (email) emails.add(email);
@@ -367,7 +380,9 @@ export async function attachVisitorActivityToSubmissions(submissions = []) {
   if (!visitorIds.size && !emails.size) {
     return submissions.map((item) => ({
       ...item,
-      visitorId: item?.visitorId || "",
+      visitorId: isStandaloneFormSubmission(item) ? "" : (item?.visitorId || ""),
+      hasUnreadActivity: false,
+      unreadActivityCount: 0,
       activitySummary: { downloads: 0, articleReads: 0, adClicks: 0, formSubmissions: 0, total: 0 },
       activities: [],
     }));
@@ -389,6 +404,24 @@ export async function attachVisitorActivityToSubmissions(submissions = []) {
   }
 
   return submissions.map((item) => {
+    if (isStandaloneFormSubmission(item)) {
+      return {
+        ...item,
+        visitorId: "",
+        hasUnreadActivity: false,
+        unreadActivityCount: 0,
+        lastActiveAt: item?.createdAt,
+        activitySummary: {
+          downloads: 0,
+          articleReads: 0,
+          adClicks: 0,
+          formSubmissions: 0,
+          total: 0,
+        },
+        activities: [],
+      };
+    }
+
     const email = extractEmail(item);
     const profile =
       (item?.visitorId && byVisitorId.get(item.visitorId)) ||

@@ -689,21 +689,7 @@ export const submitSelfAssessment = async (req, res) => {
       });
     }
 
-    let visitorId = "";
-    try {
-      const visitor = await resolveOrCreateVisitorForForm(req, res, {
-        formType: "self-assessment",
-        formLabel: "Self-Assessment",
-        name: String(participant.name).trim(),
-        email,
-        phone: `${String(participant.countryCode).trim()} ${String(participant.mobile).trim()}`.trim(),
-        company: String(participant.company).trim(),
-        sourcePage: "/manufacturers-self-assessment",
-      });
-      visitorId = visitor?.visitorId || "";
-    } catch (visitorErr) {
-      console.warn("Visitor tracking skipped on self-assessment:", visitorErr.message);
-    }
+    const visitorId = "";
 
     const submission = await SelfAssessmentSubmission.create({
       visitorId,
