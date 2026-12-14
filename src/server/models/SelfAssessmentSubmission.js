@@ -265,6 +265,12 @@ const selfAssessmentSubmissionSchema = new Schema(
       default: "",
       index: true,
     },
+    assessmentId: {
+      type: String,
+      trim: true,
+      default: "",
+      index: true,
+    },
     participant: {
       type: assessmentParticipantSchema,
       required: true,

@@ -3,6 +3,7 @@ import VisitorProfile, {
   generateNextVisitorId,
 } from "../models/VisitorProfile.js";
 import { ArticleReader } from "../models/ArticleReader.js";
+import { ArticleFeedback } from "../models/ArticleFeedback.js";
 import FormSubmission from "../models/FormSubmission.js";
 import SelfAssessmentSubmission from "../models/SelfAssessmentSubmission.js";
 
@@ -547,7 +548,10 @@ export async function cleanupOrphanedVisitorProfile({
 
     await VisitorProfile.deleteOne({ _id: profile._id });
     if (emailRegex) {
-      await ArticleReader.deleteMany({ email: emailRegex });
+      await Promise.all([
+        ArticleReader.deleteMany({ email: emailRegex }),
+        ArticleFeedback.deleteMany({ contributionEmail: emailRegex }),
+      ]);
     }
 
     return { deleted: true, visitorId: targetVisitorId };

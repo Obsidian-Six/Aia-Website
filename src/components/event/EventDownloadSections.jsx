@@ -250,38 +250,6 @@ export default function EventDownloadSections({
                 </span>
               </span>
             </button>
-
-            {/* {hasPdfs && (
-            <a
-              className={button}
-              href={eventDownloadUrl(event._id, "all-pdfs")}
-            >
-              <FileText size={22} aria-hidden="true" />
-              <span className="flex-1">
-                Presentations (All Sessions)
-                <span className="block text-xs font-normal text-slate-600">
-                  ZIP · All PDFs
-                </span>
-              </span>
-              <Download size={18} aria-hidden="true" />
-            </a>
-          )} */}
-            {hasPdfs && (
-              <button
-                type="button"
-                className={button}
-                onClick={onDownloadAllPdfs}
-              >
-                <FileText size={22} aria-hidden="true" />
-                <span className="flex-1 text-left">
-                  Presentations (All Sessions)
-                  <span className="block text-xs font-normal text-slate-600">
-                    ZIP · All PDFs
-                  </span>
-                </span>
-                <Download size={18} aria-hidden="true" />
-              </button>
-            )}
           </div>
 
           {downloadableResources.length > 0 && (

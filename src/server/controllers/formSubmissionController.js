@@ -142,29 +142,43 @@ export const createFormSubmission = async (req, res) => {
     ];
 
     let visitorId = "";
-    if (formType !== "contact-us") {
-      try {
-        const visitor = await resolveOrCreateVisitorForForm(req, res, {
-          formType,
-          name:
-            data.fullName ||
-            data.name ||
-            data.ceoName ||
-            data.submittedByName ||
-            "",
-          email: getEmail(data),
-          phone: String(data.phone || data.phoneNumber || data.mobile || "").trim(),
-          company: String(data.companyName || data.company || "").trim(),
-          sourcePage: String(sourcePage || "").trim(),
-        });
-        visitorId = visitor?.visitorId || "";
-      } catch (visitorErr) {
-        console.warn("Visitor tracking skipped on form submission:", visitorErr.message);
-      }
+    try {
+      const visitor = await resolveOrCreateVisitorForForm(req, res, {
+        formType,
+        name:
+          data.fullName ||
+          data.name ||
+          data.ceoName ||
+          data.submittedByName ||
+          "",
+        email: getEmail(data),
+        phone: String(data.phone || data.phoneNumber || data.mobile || "").trim(),
+        company: String(data.companyName || data.company || "").trim(),
+        sourcePage: String(sourcePage || "").trim(),
+      });
+      visitorId = visitor?.visitorId || "";
+    } catch (visitorErr) {
+      console.warn("Visitor tracking skipped on form submission:", visitorErr.message);
+    }
+
+    let enquiryId = "";
+    if (formType === "contact-us") {
+      const latestEnquiry = await FormSubmission.findOne({
+        formType: "contact-us",
+        enquiryId: /^ENQ-\d+$/,
+      })
+        .sort({ createdAt: -1 })
+        .select("enquiryId")
+        .lean();
+      const lastNum = latestEnquiry?.enquiryId
+        ? parseInt(latestEnquiry.enquiryId.replace("ENQ-", ""), 10) || 0
+        : await FormSubmission.countDocuments({ formType: "contact-us" });
+      enquiryId = `ENQ-${String(lastNum + 1).padStart(5, "0")}`;
     }
 
     const submission = await FormSubmission.create({
       visitorId,
+      enquiryId,
       formType,
       sourcePage: String(sourcePage || "").trim(),
       data,
@@ -638,6 +652,74 @@ export const markVisitorActivitySeen = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Failed to mark visitor activity as seen.",
+    });
+  }
+};
+
+// ADMIN: List all Common Visitor Profiles with their Website Activities
+export const getVisitorProfiles = async (req, res) => {
+  try {
+    const { page = 1, limit = 20, search = "" } = req.query;
+    const safePage = Math.max(1, Number(page) || 1);
+    const safeLimit = Math.min(100, Math.max(1, Number(limit) || 20));
+
+    const filter = {};
+    if (String(search).trim()) {
+      const escaped = String(search)
+        .trim()
+        .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(escaped, "i");
+      filter.$or = [
+        { visitorId: regex },
+        { name: regex },
+        { email: regex },
+        { company: regex },
+        { phone: regex },
+      ];
+    }
+
+    const [profiles, total] = await Promise.all([
+      VisitorProfile.find(filter)
+        .sort({ lastActiveAt: -1, updatedAt: -1 })
+        .skip((safePage - 1) * safeLimit)
+        .limit(safeLimit)
+        .lean(),
+      VisitorProfile.countDocuments(filter),
+    ]);
+
+    const data = profiles.map((profile) => {
+      const activities = [...(profile.activities || [])].sort(
+        (a, b) =>
+          new Date(b.createdAt || 0).getTime() -
+          new Date(a.createdAt || 0).getTime()
+      );
+      return {
+        ...profile,
+        createdAt: profile.lastActiveAt || profile.createdAt,
+        activitySummary: {
+          downloads: activities.filter((a) => a.type === "download").length,
+          articleReads: activities.filter((a) => a.type === "article_read").length,
+          adClicks: activities.filter((a) => a.type === "ad_click").length,
+          formSubmissions: activities.filter((a) => a.type === "form_submission").length,
+          total: activities.length,
+        },
+        activities,
+      };
+    });
+
+    return res.status(200).json({
+      success: true,
+      count: data.length,
+      total,
+      page: safePage,
+      totalPages: Math.ceil(total / safeLimit),
+      data,
+    });
+  } catch (error) {
+    console.error("Get Visitor Profiles Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch visitor activity profiles.",
     });
   }
 };

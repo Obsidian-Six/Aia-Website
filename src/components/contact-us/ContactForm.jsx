@@ -139,14 +139,30 @@ const SUCCESS_TITLE = "Thank You for Connecting with AIA!";
 const SUCCESS_DESCRIPTION =
   "Your details have been successfully submitted. Our team will review your submission and connect with you regarding the next steps.";
 
+const CONTACT_SUBMITTED_STORAGE_KEY = "aia_contact_last_submitted_at";
+const CONTACT_WINDOW_MS = 15 * 24 * 60 * 60 * 1000;
+
 export default function ContactForm({ onSubmit }) {
   const [form, setForm] = useState(initialForm);
   const [privacyConsent, setPrivacyConsent] = useState(false);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [enquiryPromptMode, setEnquiryPromptMode] = useState("none");
 
   const formRef = useRef(null);
+
+  useEffect(() => {
+    try {
+      const rawTs = window.localStorage.getItem(CONTACT_SUBMITTED_STORAGE_KEY);
+      const ts = Number(rawTs);
+      if (Number.isFinite(ts) && ts > 0 && Date.now() - ts < CONTACT_WINDOW_MS) {
+        setEnquiryPromptMode("prompt");
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
@@ -492,6 +508,15 @@ export default function ContactForm({ onSubmit }) {
 
       await onSubmit(payload);
 
+      try {
+        window.localStorage.setItem(
+          CONTACT_SUBMITTED_STORAGE_KEY,
+          String(Date.now()),
+        );
+      } catch {
+        // Ignore storage access errors
+      }
+
       setForm({
         ...initialForm,
         technologyStream: [],
@@ -691,6 +716,55 @@ export default function ContactForm({ onSubmit }) {
       </div>
     );
   };
+
+  if (enquiryPromptMode === "prompt") {
+    return (
+      <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        <h3 className="text-lg font-semibold text-[#172033]">
+          Existing enquiry detected
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-gray-600">
+          Your contact details have already been submitted, and our team will
+          reach out to you regarding your existing enquiry.
+        </p>
+        <p className="mt-4 text-sm font-medium text-[#172033]">
+          Would you like to submit a new enquiry?
+        </p>
+
+        <div className="mt-5 flex flex-col gap-3">
+          <button
+            type="button"
+            onClick={() => setEnquiryPromptMode("none")}
+            className="w-full rounded-lg border border-gray-200 bg-gray-100 px-4 py-3 text-sm font-semibold text-[#172033] transition hover:bg-gray-200"
+          >
+            Yes, Submit New Enquiry
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setEnquiryPromptMode("cancelled")}
+            className="w-full rounded-lg px-4 py-2.5 text-sm font-semibold text-[#172033] transition hover:bg-gray-50"
+          >
+            No, Cancel
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (enquiryPromptMode === "cancelled") {
+    return (
+      <div className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm sm:p-8">
+        <h3 className="text-lg font-semibold text-[#172033]">
+          Thank you!
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-gray-600">
+          Our AIA team will reach out to you soon regarding your enquiry.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <>
       <form ref={formRef} onSubmit={handleSubmit} noValidate>
@@ -986,7 +1060,10 @@ export default function ContactForm({ onSubmit }) {
           <div className="relative w-full max-w-md rounded-xl bg-white px-6 py-9 text-center shadow-2xl sm:px-9">
             <button
               type="button"
-              onClick={() => setShowSuccessModal(false)}
+              onClick={() => {
+  setShowSuccessModal(false);
+  setEnquiryPromptMode("prompt");
+}}
               aria-label="Close success message"
               className="absolute right-4 top-4 rounded-full p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-800"
             >
@@ -1010,7 +1087,10 @@ export default function ContactForm({ onSubmit }) {
 
             <button
               type="button"
-              onClick={() => setShowSuccessModal(false)}
+              onClick={() => {
+  setShowSuccessModal(false);
+  setEnquiryPromptMode("prompt");
+}}
               className="mt-7 min-h-[42px] rounded-md bg-[#E87565] px-8 py-3 text-xs font-semibold text-white transition hover:bg-[#D95F50]"
             >
               Close

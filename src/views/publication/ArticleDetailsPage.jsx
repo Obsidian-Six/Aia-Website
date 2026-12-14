@@ -492,6 +492,7 @@ export default function ArticleDetailsPage() {
           const response = await getNextArticleSegment(slug, { full: true });
           if (response?.accessGranted && response?.article) {
             applyArticleResponse(response);
+            setReaderRegistered(true);
             return;
           }
           if (response) {

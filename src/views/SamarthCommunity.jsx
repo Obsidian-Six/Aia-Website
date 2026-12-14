@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import React from "react";
 import {
   ArrowUpRight,
@@ -249,48 +249,6 @@ const SamarthCommunity = () => {
               technology, your knowledge and perspective can contribute
               to this collective journey.
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* COMING SOON HIGHLIGHT */}
-      <section className="px-5 pb-16 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-[#17202B] px-6 py-12 text-white sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10" />
-          <div className="pointer-events-none absolute -right-10 -top-10 h-52 w-52 rounded-full border border-[#E25238]/30" />
-          <div className="pointer-events-none absolute bottom-0 right-0 h-2 w-1/2 bg-[#E25238]" />
-
-          <div className="relative max-w-4xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E25238]/40 bg-[#E25238]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#FF8A76]">
-              <Sparkles size={15} />
-              Coming Soon
-            </div>
-
-            <h2 className="mt-8 text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl lg:text-5xl">
-              The Digital Community Platform
-              <span className="mt-2 block text-[#FF725D]">
-                Is Coming Soon.
-              </span>
-            </h2>
-
-            <p className="mt-7 max-w-3xl text-base leading-8 text-gray-300 sm:text-lg">
-              We are developing a dedicated digital platform to bring
-              the Samarth ecosystem closer together. The upcoming platform
-              will facilitate knowledge exchange, professional connections,
-              collaborative discussions and access to community initiatives.
-            </p>
-
-            <div className="mt-9 flex flex-col gap-4 border-t border-white/15 pt-7 sm:flex-row sm:items-start">
-              <CheckCircle2
-                size={21}
-                className="shrink-0 text-[#FF725D]"
-              />
-
-              <p className="text-sm font-medium leading-7 text-gray-200 sm:text-base">
-                The platform is currently under development. Stay connected
-                with AIA for updates on its launch.
-              </p>
-            </div>
           </div>
         </div>
       </section>

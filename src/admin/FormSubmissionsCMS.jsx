@@ -686,6 +686,7 @@ const TABS = [
   { value: "all", label: "All Submissions", icon: Inbox },
   { value: "website", label: "Website Forms", icon: Globe },
   { value: "assessment", label: "Self-Assessment", icon: ClipboardCheck },
+  { value: "visitors", label: "Visitor Activity", icon: BookOpen },
 ];
 
 const PAGE_LIMIT = 10;
@@ -1083,6 +1084,7 @@ export default function FormSubmissionsCMS() {
   const [activeTab, setActiveTab] = useState("all");
 
   const [submissions, setSubmissions] = useState([]);
+  const [unreadVisitorsCount, setUnreadVisitorsCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -1098,6 +1100,15 @@ export default function FormSubmissionsCMS() {
   const [detailLoading, setDetailLoading] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
   const [expandedRowKeys, setExpandedRowKeys] = useState({});
+
+  useEffect(() => {
+    adminRequest("/form-submissions/visitors?limit=100")
+      .then((res) => {
+        const count = (res?.data || []).filter((v) => v?.hasUnreadActivity).length;
+        setUnreadVisitorsCount(count);
+      })
+      .catch(() => {});
+  }, [submissions]);
 
   const markActivitiesSeen = useCallback(async (visitorId) => {
     if (!visitorId) return;
@@ -1151,6 +1162,28 @@ export default function FormSubmissionsCMS() {
 
         setSubmissions(
           (result.data || []).map(normalizeWebsiteSubmission),
+        );
+        setTotal(result.total ?? result.count ?? 0);
+        setTotalPages(result.totalPages || 1);
+        return;
+      }
+
+      if (activeTab === "visitors") {
+        const result = await adminRequest(
+          `/form-submissions/visitors?${params.toString()}`,
+        );
+
+        setSubmissions(
+          (result.data || []).map((item) => ({
+            ...item,
+            submissionType: "visitor",
+            data: {
+              fullName: item.name || "",
+              email: item.email || "",
+              companyName: item.company || "",
+              phone: item.phone || "",
+            },
+          })),
         );
         setTotal(result.total ?? result.count ?? 0);
         setTotalPages(result.totalPages || 1);
@@ -1449,10 +1482,12 @@ export default function FormSubmissionsCMS() {
 
       {/* Tabs */}
       <div className="bg-white border border-slate-200 rounded-2xl p-2">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.value;
+            const showVisitorBadge =
+              tab.value === "visitors" && unreadVisitorsCount > 0;
 
             return (
               <button
@@ -1465,7 +1500,18 @@ export default function FormSubmissionsCMS() {
                   }`}
               >
                 <Icon className="w-4 h-4" />
-                {tab.label}
+                <span>{tab.label}</span>
+                {showVisitorBadge && (
+                  <span
+                    className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      active
+                        ? "bg-white text-[#E25238]"
+                        : "bg-amber-500 text-white animate-pulse"
+                    }`}
+                  >
+                    {unreadVisitorsCount} New
+                  </span>
+                )}
               </button>
             );
           })}
@@ -1637,6 +1683,8 @@ export default function FormSubmissionsCMS() {
                   {submissions.map((item) => {
                     const isAssessment =
                       item.submissionType === "assessment";
+                    const isVisitorRow =
+                      item.submissionType === "visitor";
                     const isStandaloneForm =
                       isAssessment || item.formType === "contact-us";
                     const rowKey = `${item.submissionType}-${item._id}`;
@@ -1714,7 +1762,9 @@ export default function FormSubmissionsCMS() {
                               )}
                               {isAssessment
                                 ? "Self-Assessment"
-                                : getFormLabel(item.formType)}
+                                : isVisitorRow
+                                  ? `Visitor · ${item.visitorId || ""}`
+                                  : getFormLabel(item.formType)}
                             </span>
                           </td>
 
@@ -1738,7 +1788,15 @@ export default function FormSubmissionsCMS() {
 
                           <td className="px-5 py-4">
                             {isStandaloneForm ? (
-                              <span className="text-xs text-slate-400">—</span>
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                {(item.enquiryId || item.assessmentId) ? (
+                                  <span className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
+                                    {item.enquiryId || item.assessmentId}
+                                  </span>
+                                ) : (
+                                  <span className="text-xs text-slate-400">—</span>
+                                )}
+                              </div>
                             ) : (
                               <button
                                 type="button"

@@ -689,10 +689,36 @@ export const submitSelfAssessment = async (req, res) => {
       });
     }
 
-    const visitorId = "";
+    let visitorId = "";
+    try {
+      const visitor = await resolveOrCreateVisitorForForm(req, res, {
+        formType: "self-assessment",
+        formLabel: "Self-Assessment",
+        name: String(participant.name).trim(),
+        email,
+        phone: `${String(participant.countryCode).trim()} ${String(participant.mobile).trim()}`.trim(),
+        company: String(participant.company).trim(),
+        sourcePage: "/manufacturers-self-assessment",
+      });
+      visitorId = visitor?.visitorId || "";
+    } catch (visitorErr) {
+      console.warn("Visitor tracking skipped on self-assessment:", visitorErr.message);
+    }
+
+    const latestAssessment = await SelfAssessmentSubmission.findOne({
+      assessmentId: /^ASM-\d+$/,
+    })
+      .sort({ createdAt: -1 })
+      .select("assessmentId")
+      .lean();
+    const lastAsmNum = latestAssessment?.assessmentId
+      ? parseInt(latestAssessment.assessmentId.replace("ASM-", ""), 10) || 0
+      : await SelfAssessmentSubmission.countDocuments();
+    const assessmentId = `ASM-${String(lastAsmNum + 1).padStart(5, "0")}`;
 
     const submission = await SelfAssessmentSubmission.create({
       visitorId,
+      assessmentId,
       participant: {
         name: String(participant.name).trim(),
         function: String(participant.function).trim(),
