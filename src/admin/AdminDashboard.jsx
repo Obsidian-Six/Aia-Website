@@ -209,6 +209,9 @@ import {
   GraduationCap,
   FileText,
   BookOpen,
+  Newspaper,
+  Building2,
+  Users,
   Inbox,
   Bell,
   Clock,
@@ -227,6 +230,10 @@ const initialCmsStats = {
   events: 0,
   footprints: 0,
   campusEvents: 0,
+  articles: 0,
+  news: 0,
+  members: 0,
+  council: 0,
 };
 
 const initialSubmissionStats = {
@@ -308,12 +315,36 @@ export default function AdminDashboard({ onNavigate }) {
 
   const cmsCards = [
     {
+      title: "Articles",
+      value: stats.articles,
+      icon: BookOpen,
+      iconBg: "bg-orange-50",
+      iconColor: "text-[#E25238]",
+      tab: "all-articles",
+    },
+    {
+      title: "News & Updates",
+      value: stats.news,
+      icon: Newspaper,
+      iconBg: "bg-sky-50",
+      iconColor: "text-sky-600",
+      tab: "all-news",
+    },
+    {
       title: "Events & Conferences",
       value: stats.events,
       icon: Calendar,
-      iconBg: "bg-orange-50",
-      iconColor: "text-[#E25238]",
+      iconBg: "bg-indigo-50",
+      iconColor: "text-indigo-600",
       tab: "all-events",
+    },
+    {
+      title: "Member Directory",
+      value: stats.members,
+      icon: Building2,
+      iconBg: "bg-emerald-50",
+      iconColor: "text-emerald-600",
+      tab: "all-members",
     },
     {
       title: "Hero Banners",
@@ -322,6 +353,14 @@ export default function AdminDashboard({ onNavigate }) {
       iconBg: "bg-blue-50",
       iconColor: "text-blue-600",
       tab: "all-banners",
+    },
+    {
+      title: "Executive Council",
+      value: stats.council,
+      icon: Users,
+      iconBg: "bg-purple-50",
+      iconColor: "text-purple-600",
+      tab: "all-council",
     },
     {
       title: "Pillar Footprints",
@@ -408,18 +447,18 @@ export default function AdminDashboard({ onNavigate }) {
           </h1>
 
           <p className="text-sm text-blue-100 max-w-xl leading-relaxed">
-            Manage your Hero Banners, Services, Events, Initiatives,
-            Campus Connect, Publications and Form Submissions in real-time.
+            Manage your Articles, News, Events, Member Directory, Hero Banners,
+            Campus Connect and Form Submissions in real-time.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-3">
           <button
-            onClick={() => onNavigate("add-publication")}
+            onClick={() => onNavigate("add-article")}
             className="px-5 py-2.5 rounded-xl bg-[#E25238] hover:bg-[#c9452e] text-white font-semibold text-xs shadow-md transition active:scale-95 flex items-center gap-1.5"
           >
             <BookOpen className="w-3.5 h-3.5" />
-            <span>+ Add Publication</span>
+            <span>+ Add Article</span>
           </button>
 
           <button
@@ -430,10 +469,10 @@ export default function AdminDashboard({ onNavigate }) {
           </button>
 
           <button
-            onClick={() => onNavigate("add-pillar-footprint")}
+            onClick={() => onNavigate("add-member")}
             className="px-5 py-2.5 rounded-xl bg-blue-900/60 hover:bg-blue-900 text-white font-semibold text-xs border border-white/20 transition active:scale-95"
           >
-            + Add Footprint
+            + Add Member
           </button>
         </div>
       </div>

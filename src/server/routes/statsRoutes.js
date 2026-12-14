@@ -64,6 +64,10 @@ import { Banner } from "../models/Banner.js";
 import { Event } from "../models/Event.js";
 import { PillarFootprint } from "../models/PillarFootprint.js";
 import { CampusEvent } from "../models/CampusEvent.js";
+import { Article } from "../models/Article.js";
+import { News } from "../models/News.js";
+import Member from "../models/Member.js";
+import { CouncilMember } from "../models/CouncilMember.js";
 
 export const statsRouter = express.Router();
 
@@ -75,11 +79,19 @@ statsRouter.get("/", adminAuth, async (req, res) => {
       eventCount,
       footprintCount,
       campusEventCount,
+      articleCount,
+      newsCount,
+      memberCount,
+      councilCount,
     ] = await Promise.all([
       Banner.countDocuments(),
       Event.countDocuments(),
       PillarFootprint.countDocuments(),
       CampusEvent.countDocuments(),
+      Article.countDocuments(),
+      News.countDocuments(),
+      Member.countDocuments(),
+      CouncilMember.countDocuments(),
     ]);
 
     return res.status(200).json({
@@ -89,7 +101,10 @@ statsRouter.get("/", adminAuth, async (req, res) => {
         events: eventCount,
         footprints: footprintCount,
         campusEvents: campusEventCount,
-        queries: 18,
+        articles: articleCount,
+        news: newsCount,
+        members: memberCount,
+        council: councilCount,
       },
     });
   } catch (error) {
