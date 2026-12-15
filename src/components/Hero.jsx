@@ -1045,7 +1045,21 @@ export default function Hero({ onBecomeMemberClick }) {
           <div className="absolute inset-0 z-0 bg-[#111]" />
         )}
 
-        <div className="pointer-events-none absolute inset-0 z-10 bg-black/60" />
+        <div
+          className="pointer-events-none absolute inset-0 z-10 bg-black"
+          style={{
+            opacity:
+              Math.min(
+                100,
+                Math.max(
+                  0,
+                  typeof hero?.overlayOpacity === "number"
+                    ? hero.overlayOpacity
+                    : 50
+                )
+              ) / 100,
+          }}
+        />
 
         <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-black/70 via-black/35 to-black/20" />
 

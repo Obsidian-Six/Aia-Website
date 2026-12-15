@@ -714,6 +714,7 @@ const initialForm = {
   ctaPrimaryUrl: "",
   ctaSecondaryText: "",
   ctaSecondaryUrl: "",
+  overlayOpacity: 60,
 };
 
 function getVideoUrl(url) {
@@ -798,6 +799,10 @@ export default function AddHomeBanner({ onBannerAdded }) {
             activeBanner.ctaSecondaryText || "",
           ctaSecondaryUrl:
             activeBanner.ctaSecondaryUrl || "",
+          overlayOpacity:
+            typeof activeBanner.overlayOpacity === "number"
+              ? activeBanner.overlayOpacity
+              : 60,
         });
 
         setVideoPreview(getVideoUrl(activeBanner.videoUrl));
@@ -969,6 +974,7 @@ export default function AddHomeBanner({ onBannerAdded }) {
             ctaPrimaryUrl: form.ctaPrimaryUrl,
             ctaSecondaryText: form.ctaSecondaryText,
             ctaSecondaryUrl: form.ctaSecondaryUrl,
+            overlayOpacity: form.overlayOpacity,
             videoUrl: uploaded.url,
             videoPublicId: uploaded.publicId,
           }),
@@ -982,6 +988,7 @@ export default function AddHomeBanner({ onBannerAdded }) {
         formData.append("ctaPrimaryUrl", form.ctaPrimaryUrl);
         formData.append("ctaSecondaryText", form.ctaSecondaryText);
         formData.append("ctaSecondaryUrl", form.ctaSecondaryUrl);
+        formData.append("overlayOpacity", String(form.overlayOpacity));
 
         if (video) {
           formData.append("video", video);
@@ -1161,6 +1168,39 @@ export default function AddHomeBanner({ onBannerAdded }) {
               No video preview available. Upload a new video to replace it.
             </p>
           )}
+        </div>
+
+        {/* BLACK OVERLAY OPACITY */}
+        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <label
+              htmlFor="overlayOpacity"
+              className="text-sm font-semibold text-slate-700"
+            >
+              Video Black Overlay Opacity
+            </label>
+            <span className="rounded-md bg-slate-900 px-2.5 py-0.5 text-xs font-semibold text-white">
+              {form.overlayOpacity}%
+            </span>
+          </div>
+          <input
+            id="overlayOpacity"
+            type="range"
+            min="0"
+            max="100"
+            step="5"
+            value={form.overlayOpacity}
+            onChange={(e) =>
+              setForm((prev) => ({
+                ...prev,
+                overlayOpacity: Number(e.target.value),
+              }))
+            }
+            className="w-full cursor-pointer accent-blue-600"
+          />
+          <p className="mt-1.5 text-xs text-slate-500">
+            0% = no black overlay (clear video), 100% = full black overlay.
+          </p>
         </div>
 
         {/* TITLE */}

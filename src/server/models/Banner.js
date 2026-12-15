@@ -51,6 +51,13 @@ const bannerSchema = new mongoose.Schema(
       default: "#build-factory",
     },
 
+    overlayOpacity: {
+      type: Number,
+      default: 60,
+      min: 0,
+      max: 100,
+    },
+
     isActive: {
       type: Boolean,
       default: true,

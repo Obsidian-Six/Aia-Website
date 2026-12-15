@@ -245,6 +245,11 @@ export const createBanner = async (req, res) => {
       ctaSecondaryText: req.body.ctaSecondaryText || "",
       ctaSecondaryUrl: req.body.ctaSecondaryUrl || "",
 
+      overlayOpacity:
+        req.body.overlayOpacity !== undefined
+          ? Math.min(100, Math.max(0, Number(req.body.overlayOpacity) || 0))
+          : 60,
+
       isActive: true,
     });
 
@@ -336,6 +341,13 @@ export const updateBanner = async (req, res) => {
         banner[field] = req.body[field];
       }
     });
+
+    if (req.body.overlayOpacity !== undefined) {
+      banner.overlayOpacity = Math.min(
+        100,
+        Math.max(0, Number(req.body.overlayOpacity) || 0)
+      );
+    }
 
     if (req.body.isActive !== undefined) {
       banner.isActive =
