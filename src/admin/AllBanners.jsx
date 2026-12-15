@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react'
-import { Trash2, CheckCircle2, Eye, EyeOff, Loader2, RefreshCw, Image as ImageIcon, Plus } from 'lucide-react'
+import { Trash2, CheckCircle2, Eye, EyeOff, Loader2, RefreshCw, Image as ImageIcon, Plus, Pencil } from 'lucide-react'
 import { getBanners, deleteBanner, updateBanner } from '../services/api'
 import OptimizedImage from "@/components/common/OptimizedImage";
 
@@ -123,13 +123,24 @@ export default function AllBanners({ onNavigate }) {
               key={banner._id || index}
               className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-lg transition-all duration-200 flex flex-col justify-between"
             >
-              {/* Image Thumbnail Container */}
+              {/* Media Thumbnail Container */}
               <div className="relative h-48 bg-slate-900 overflow-hidden group">
-                <OptimizedImage
-                  src={banner.imageUrl}
-                  alt={banner.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
+                {banner.videoUrl ? (
+                  <video
+                    src={banner.videoUrl}
+                    controls
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <OptimizedImage
+                    src={banner.imageUrl}
+                    alt={banner.name || banner.title || "Banner"}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                )}
                 <div className="absolute top-3 left-3 bg-black/70 text-white text-[11px] font-semibold px-2.5 py-1 rounded-md backdrop-blur-xs">
                   #{index + 1}
                 </div>
@@ -153,27 +164,39 @@ export default function AllBanners({ onNavigate }) {
                 </div>
 
                 {/* Actions */}
-                <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
-                  <button
-                    onClick={() => handleToggleActive(banner)}
-                    disabled={actionLoading === banner._id}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${banner.isActive
-                      ? 'bg-amber-50 text-amber-700 hover:bg-amber-100'
-                      : 'bg-green-50 text-green-700 hover:bg-green-100'
-                      }`}
-                  >
-                    {banner.isActive ? (
-                      <>
-                        <EyeOff className="w-3.5 h-3.5" />
-                        <span>Deactivate</span>
-                      </>
-                    ) : (
-                      <>
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>Activate</span>
-                      </>
-                    )}
-                  </button>
+                <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => handleToggleActive(banner)}
+                      disabled={actionLoading === banner._id}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${banner.isActive
+                        ? 'bg-amber-50 text-amber-700 hover:bg-amber-100'
+                        : 'bg-green-50 text-green-700 hover:bg-green-100'
+                        }`}
+                    >
+                      {banner.isActive ? (
+                        <>
+                          <EyeOff className="w-3.5 h-3.5" />
+                          <span>Deactivate</span>
+                        </>
+                      ) : (
+                        <>
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>Activate</span>
+                        </>
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => onNavigate?.('add-banner')}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 transition"
+                      title="Edit Banner"
+                    >
+                      <Pencil className="w-3.5 h-3.5" />
+                      <span>Edit</span>
+                    </button>
+                  </div>
 
                   <button
                     onClick={() => handleDelete(banner._id, banner.name)}

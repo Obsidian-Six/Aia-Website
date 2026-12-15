@@ -1237,72 +1237,22 @@ export default function AddHomeBanner({ onBannerAdded }) {
           />
         </div>
 
-        {/* PRIMARY CTA */}
-
-        <div className="grid gap-5 md:grid-cols-2">
-          <div>
-            <label className="mb-2 block text-sm font-semibold text-slate-700">
-              Primary Button Text
-            </label>
-
-            <input
-              type="text"
-              name="ctaPrimaryText"
-              value={form.ctaPrimaryText}
-              onChange={handleChange}
-              placeholder="Connect with us"
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-            />
-          </div>
-
-          <div>
-            <label className="mb-2 block text-sm font-semibold text-slate-700">
-              Primary Button URL
-            </label>
-
-            <input
-              type="text"
-              name="ctaPrimaryUrl"
-              value={form.ctaPrimaryUrl}
-              onChange={handleChange}
-              placeholder="#membership"
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-            />
-          </div>
-        </div>
-
-        {/* SECONDARY CTA */}
-
-        <div className="grid gap-5 md:grid-cols-2">
-          <div>
-            <label className="mb-2 block text-sm font-semibold text-slate-700">
-              Secondary Button Text
-            </label>
-
-            <input
-              type="text"
-              name="ctaSecondaryText"
-              value={form.ctaSecondaryText}
-              onChange={handleChange}
-              placeholder="Explore Smart Factory"
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-            />
-          </div>
-
-          <div>
-            <label className="mb-2 block text-sm font-semibold text-slate-700">
-              Secondary Button URL
-            </label>
-
-            <input
-              type="text"
-              name="ctaSecondaryUrl"
-              value={form.ctaSecondaryUrl}
-              onChange={handleChange}
-              placeholder="/learn-more"
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-            />
-          </div>
+        {/* HERO VIDEO BUTTON */}
+        <div>
+          <label className="mb-2 block text-sm font-semibold text-slate-700">
+            Hero Video Button Text
+          </label>
+          <input
+            type="text"
+            name="ctaSecondaryText"
+            value={form.ctaSecondaryText}
+            onChange={handleChange}
+            placeholder="Smart Factory"
+            className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          />
+          <p className="mt-1.5 text-xs text-slate-500">
+            Clicking this button on the Home Hero opens the video popup.
+          </p>
         </div>
 
         {/* SUCCESS MESSAGE */}
