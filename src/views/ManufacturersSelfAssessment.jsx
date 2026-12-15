@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, LoaderCircle } from "lucide-react";
+import OptimizedImage from "@/components/common/OptimizedImage";
 
 import SelfAssessmentStepOne from "../components/self-assessment/SelfAssessmentStepOne";
 import SelfAssessmentStepTwo from "../components/self-assessment/SelfAssessmentStepTwo";
@@ -221,12 +222,14 @@ const ManufacturersSelfAssessment = () => {
           <button
             type="button"
             onClick={() => router.push("/")}
-            className="flex items-center gap-2"
+            className="flex items-center gap-3"
             aria-label="Go to home"
           >
-            <span className="text-2xl font-extrabold tracking-tight text-[#E25238]">
-              AIA
-            </span>
+            <OptimizedImage
+              src="/aia-logo-blue.png"
+              alt="Automation Industry Association"
+              className="h-10 w-auto object-contain sm:h-11"
+            />
             <span className="hidden border-l border-gray-300 pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-gray-500 sm:inline">
               Smart Manufacturing
             </span>

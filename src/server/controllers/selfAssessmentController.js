@@ -678,9 +678,7 @@ export const submitSelfAssessment = async (req, res) => {
       });
     }
 
-    const validFunction = config.functionOptions.includes(
-      participant.function
-    );
+    const validFunction = String(participant.function || "").trim().length > 0;
 
     if (!validFunction) {
       return res.status(400).json({

@@ -79,22 +79,105 @@ const SelfAssessmentStepOne = ({
             <label className={labelClass}>
               Function <span className="text-[#E25238]">*</span>
             </label>
-            <select
-              value={participant.function}
-              onChange={(e) => onChange("function", e.target.value)}
-              className={`${inputClass} ${participant.function ? "" : "text-gray-400"
+            <details className="group relative">
+              <summary
+                className={`${inputClass} flex cursor-pointer list-none items-center justify-between gap-2 ${
+                  participant.function ? "text-[#172033]" : "text-gray-400"
                 }`}
-              required
-            >
-              <option value="" disabled>
-                Select your function
-              </option>
-              {functionOptions.map((option, index) => (
-                <option key={`${option}-${index}`} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
+              >
+                <span className="truncate">
+                  {participant.function || "Select up to 3 functions"}
+                </span>
+                <span className="text-xs text-gray-400">▾</span>
+              </summary>
+              <div className="absolute left-0 right-0 z-30 mt-1 max-h-60 overflow-y-auto rounded-lg border border-gray-200 bg-white p-2 shadow-lg">
+                {[...functionOptions, "Other"].map((option, index) => {
+                  const selectedList = String(participant.function || "")
+                    .split(",")
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+                  const knownSet = new Set(functionOptions);
+                  const customValue =
+                    selectedList.find((s) => !knownSet.has(s) && s !== "Other") || "";
+                  const isOther = option === "Other";
+                  const isChecked = isOther
+                    ? selectedList.includes("Other") || Boolean(customValue)
+                    : selectedList.includes(option);
+
+                  const toggleOption = (event) => {
+                    let next = [...selectedList];
+                    if (!isChecked && selectedList.length >= 3) {
+                      return;
+                    }
+                    if (isOther) {
+                      if (isChecked) {
+                        next = next.filter((s) => knownSet.has(s));
+                      } else if (!next.includes("Other")) {
+                        next.push("Other");
+                      }
+                    } else {
+                      if (isChecked) {
+                        next = next.filter((s) => s !== option);
+                      } else {
+                        next.push(option);
+                      }
+                    }
+                    onChange("function", next.join(", "));
+                    if (next.length >= 3) {
+                      event.currentTarget.closest("details")?.removeAttribute("open");
+                    }
+                  };
+
+                  return (
+                    <label
+                      key={`${option}-${index}`}
+                      className="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-[#172033] hover:bg-gray-50"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        disabled={!isChecked && selectedList.length >= 3}
+                        onChange={(e) => toggleOption(e)}
+                        className="h-4 w-4 rounded border-gray-300 accent-[#E25238] disabled:opacity-40"
+                      />
+                      <span>{isOther ? "Other (User Defined)" : option}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </details>
+
+            {(() => {
+              const selectedList = String(participant.function || "")
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean);
+              const knownSet = new Set(functionOptions);
+              const hasOther =
+                selectedList.includes("Other") ||
+                selectedList.some((s) => !knownSet.has(s));
+              if (!hasOther) return null;
+              const customVal =
+                selectedList.find((s) => !knownSet.has(s) && s !== "Other") || "";
+
+              return (
+                <input
+                  type="text"
+                  value={customVal}
+                  onChange={(e) => {
+                    const typed = e.target.value;
+                    const knownSelected = selectedList.filter((s) => knownSet.has(s));
+                    const next = typed.trim()
+                      ? [...knownSelected, typed]
+                      : [...knownSelected, "Other"];
+                    onChange("function", next.join(", "));
+                  }}
+                  placeholder="Please specify your function"
+                  className={`${inputClass} mt-2`}
+                  required
+                />
+              );
+            })()}
           </div>
 
           <div>
