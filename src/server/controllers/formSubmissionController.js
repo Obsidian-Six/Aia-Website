@@ -5,6 +5,7 @@ import FormSubmission, {
   FORM_TYPES,
 } from "../models/FormSubmission.js";
 import VisitorProfile from "../models/VisitorProfile.js";
+import { getNextSequence } from "../models/Counter.js";
 
 import {
   setBrochureAccessCookie,
@@ -173,7 +174,8 @@ export const createFormSubmission = async (req, res) => {
       const lastNum = latestEnquiry?.enquiryId
         ? parseInt(latestEnquiry.enquiryId.replace("ENQ-", ""), 10) || 0
         : await FormSubmission.countDocuments({ formType: "contact-us" });
-      enquiryId = `ENQ-${String(lastNum + 1).padStart(5, "0")}`;
+      const nextNum = await getNextSequence("enquiryId", lastNum);
+      enquiryId = `ENQ-${String(nextNum).padStart(5, "0")}`;
     }
 
     const submission = await FormSubmission.create({

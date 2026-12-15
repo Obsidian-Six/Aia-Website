@@ -13,11 +13,16 @@ import {
   checkContactEnquiryStatus,
 } from "../controllers/formSubmissionController.js";
 import { adminAuth } from "../middleware/adminAuth.js";
+import { rateLimit } from "../middleware/rateLimit.js";
 
 const formSubmissionRouter = Router();
 
 // Public form submission
-formSubmissionRouter.post("/", createFormSubmission);
+formSubmissionRouter.post(
+  "/",
+  rateLimit({ windowMs: 60 * 1000, max: 30 }),
+  createFormSubmission
+);
 formSubmissionRouter.get("/contact-status", checkContactEnquiryStatus);
 
 // Admin only: CMS management

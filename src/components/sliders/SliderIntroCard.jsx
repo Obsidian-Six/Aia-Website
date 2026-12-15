@@ -7,7 +7,7 @@ export default function SliderIntroCard({
 }) {
   return (
     <article
-      className={`relative flex w-full flex-col justify-between overflow-hidden rounded-[5px] p-5 text-white sm:p-6 lg:p-7 xl:p-8 ${
+      className={`relative flex w-full flex-col justify-start gap-4 overflow-hidden rounded-[5px] p-5 text-white sm:p-6 lg:p-7 xl:p-8 ${
         mobile
           ? "min-h-[240px] sm:min-h-[280px]"
           : "min-h-[315px] sm:min-h-[350px] lg:min-h-[420px] xl:min-h-[450px]"

@@ -423,6 +423,7 @@ import mongoose from "mongoose";
 
 import SelfAssessmentConfig from "../models/SelfAssessmentConfig.js";
 import SelfAssessmentSubmission from "../models/SelfAssessmentSubmission.js";
+import { getNextSequence } from "../models/Counter.js";
 import { syncPendingGoogleSheets } from "../utils/googleSheetsWorker.js";
 import { sendFormThankYouEmail } from "../utils/emailService.js";
 import {
@@ -712,7 +713,8 @@ export const submitSelfAssessment = async (req, res) => {
     const lastAsmNum = latestAssessment?.assessmentId
       ? parseInt(latestAssessment.assessmentId.replace("ASM-", ""), 10) || 0
       : await SelfAssessmentSubmission.countDocuments();
-    const assessmentId = `ASM-${String(lastAsmNum + 1).padStart(5, "0")}`;
+    const nextAsmNum = await getNextSequence("assessmentId", lastAsmNum);
+    const assessmentId = `ASM-${String(nextAsmNum).padStart(5, "0")}`;
 
     const submission = await SelfAssessmentSubmission.create({
       visitorId,
