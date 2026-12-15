@@ -723,3 +723,23 @@ export const getVisitorProfiles = async (req, res) => {
     });
   }
 };
+
+// PUBLIC: Check if a previously submitted Contact Us enquiry still exists in CMS
+export const checkContactEnquiryStatus = async (req, res) => {
+  try {
+    const id = String(req.query.id || "").trim();
+    if (!id || !mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(200).json({ success: true, exists: false });
+    }
+    const found = await FormSubmission.exists({
+      _id: id,
+      formType: "contact-us",
+    });
+    return res.status(200).json({
+      success: true,
+      exists: Boolean(found),
+    });
+  } catch {
+    return res.status(200).json({ success: true, exists: false });
+  }
+};

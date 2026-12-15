@@ -141,6 +141,7 @@ const SUCCESS_DESCRIPTION =
 
 const CONTACT_SUBMITTED_STORAGE_KEY = "aia_contact_last_submitted_at";
 const CONTACT_WINDOW_MS = 15 * 24 * 60 * 60 * 1000;
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(/\/+$/, "");
 
 export default function ContactForm({ onSubmit }) {
   const [form, setForm] = useState(initialForm);
@@ -153,15 +154,50 @@ export default function ContactForm({ onSubmit }) {
   const formRef = useRef(null);
 
   useEffect(() => {
-    try {
-      const rawTs = window.localStorage.getItem(CONTACT_SUBMITTED_STORAGE_KEY);
-      const ts = Number(rawTs);
-      if (Number.isFinite(ts) && ts > 0 && Date.now() - ts < CONTACT_WINDOW_MS) {
-        setEnquiryPromptMode("prompt");
+    let cancelled = false;
+    const checkExistingEnquiry = async () => {
+      try {
+        const raw = window.localStorage.getItem(CONTACT_SUBMITTED_STORAGE_KEY);
+        if (!raw) return;
+
+        let ts = 0;
+        let id = "";
+        if (raw.startsWith("{")) {
+          const parsed = JSON.parse(raw);
+          ts = Number(parsed?.ts || 0);
+          id = String(parsed?.id || "").trim();
+        } else {
+          ts = Number(raw);
+        }
+
+        if (!Number.isFinite(ts) || ts <= 0 || Date.now() - ts >= CONTACT_WINDOW_MS) {
+          window.localStorage.removeItem(CONTACT_SUBMITTED_STORAGE_KEY);
+          return;
+        }
+
+        if (id) {
+          const res = await fetch(
+            `${API_BASE_URL}/form-submissions/contact-status?id=${encodeURIComponent(id)}`,
+          );
+          const data = await res.json();
+          if (cancelled) return;
+          if (data?.exists) {
+            setEnquiryPromptMode("prompt");
+          } else {
+            window.localStorage.removeItem(CONTACT_SUBMITTED_STORAGE_KEY);
+          }
+        } else if (!cancelled) {
+          setEnquiryPromptMode("prompt");
+        }
+      } catch {
+        // Ignore storage or network errors
       }
-    } catch {
-      // Ignore storage access errors
-    }
+    };
+
+    checkExistingEnquiry();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -506,12 +542,13 @@ export default function ContactForm({ onSubmit }) {
           : [],
       };
 
-      await onSubmit(payload);
+      const submitResponse = await onSubmit(payload);
+      const createdId = submitResponse?.data?._id || submitResponse?._id || "";
 
       try {
         window.localStorage.setItem(
           CONTACT_SUBMITTED_STORAGE_KEY,
-          String(Date.now()),
+          JSON.stringify({ ts: Date.now(), id: createdId }),
         );
       } catch {
         // Ignore storage access errors

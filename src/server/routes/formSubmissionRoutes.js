@@ -10,6 +10,7 @@ import {
   updateVisitorActivityStatus,
   markVisitorActivitySeen,
   getVisitorProfiles,
+  checkContactEnquiryStatus,
 } from "../controllers/formSubmissionController.js";
 import { adminAuth } from "../middleware/adminAuth.js";
 
@@ -17,6 +18,7 @@ const formSubmissionRouter = Router();
 
 // Public form submission
 formSubmissionRouter.post("/", createFormSubmission);
+formSubmissionRouter.get("/contact-status", checkContactEnquiryStatus);
 
 // Admin only: CMS management
 formSubmissionRouter.get("/stats", adminAuth, getFormSubmissionStats);
