@@ -121,7 +121,7 @@ const SelfAssessmentStepTwo = ({
                   Select your response...
                 </option>
 
-                {(section.options || []).map((option, optionIndex) => (
+                {["Poor", "Moderate", "Good", "Ideal"].map((option, optionIndex) => (
                   <option
                     key={`${section._id}-${optionIndex}`}
                     value={option}
