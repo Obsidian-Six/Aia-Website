@@ -1295,10 +1295,13 @@ export default function FormSubmissionsCMS() {
       }
 
       const isAssessment = submission.submissionType === "assessment";
+      const isVisitor = submission.submissionType === "visitor";
 
       const endpoint = isAssessment
         ? `${SELF_ASSESSMENT_ENDPOINT}/${submission._id}`
-        : `/form-submissions/${submission._id}`;
+        : isVisitor
+          ? `/form-submissions/visitors/${submission._id}`
+          : `/form-submissions/${submission._id}`;
 
       const result = await adminRequest(endpoint);
 
@@ -1393,10 +1396,13 @@ export default function FormSubmissionsCMS() {
       setActionLoading(true);
 
       const isAssessment = submission.submissionType === "assessment";
+      const isVisitor = submission.submissionType === "visitor";
 
       const endpoint = isAssessment
         ? `${SELF_ASSESSMENT_ENDPOINT}/${submission._id}`
-        : `/form-submissions/${submission._id}`;
+        : isVisitor
+          ? `/form-submissions/visitors/${submission._id}`
+          : `/form-submissions/${submission._id}`;
 
       await adminRequest(endpoint, {
         method: "DELETE",

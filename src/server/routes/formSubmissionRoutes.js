@@ -11,6 +11,7 @@ import {
   markVisitorActivitySeen,
   getVisitorProfiles,
   checkContactEnquiryStatus,
+  deleteVisitorProfile,
 } from "../controllers/formSubmissionController.js";
 import { adminAuth } from "../middleware/adminAuth.js";
 import { rateLimit } from "../middleware/rateLimit.js";
@@ -28,6 +29,7 @@ formSubmissionRouter.get("/contact-status", checkContactEnquiryStatus);
 // Admin only: CMS management
 formSubmissionRouter.get("/stats", adminAuth, getFormSubmissionStats);
 formSubmissionRouter.get("/visitors", adminAuth, getVisitorProfiles);
+formSubmissionRouter.delete("/visitors/:id", adminAuth, deleteVisitorProfile);
 formSubmissionRouter.patch(
   "/visitor/:visitorId/activities/:activityId/status",
   adminAuth,

@@ -745,3 +745,32 @@ export const checkContactEnquiryStatus = async (req, res) => {
     return res.status(200).json({ success: true, exists: false });
   }
 };
+
+// ADMIN: Delete a VisitorProfile from Visitor Activity tab
+export const deleteVisitorProfile = async (req, res) => {
+  try {
+    const id = String(req.params.id || "").trim();
+    const query = mongoose.Types.ObjectId.isValid(id)
+      ? { _id: id }
+      : { visitorId: id };
+
+    const deleted = await VisitorProfile.findOneAndDelete(query);
+    if (!deleted) {
+      return res.status(404).json({
+        success: false,
+        message: "Visitor profile not found.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Visitor profile deleted successfully.",
+    });
+  } catch (error) {
+    console.error("Delete Visitor Profile Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to delete visitor profile.",
+    });
+  }
+};
