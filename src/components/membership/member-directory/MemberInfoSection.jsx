@@ -29,21 +29,21 @@ export default function MemberInfoSection({
         {/* Mission */}
         {member.mission && (
           <InfoBlock title="Mission">
-            <p className="text-lg leading-7 text-gray-600">{member.mission}</p>
+            <p className="whitespace-pre-line text-lg leading-7 text-gray-600">{member.mission}</p>
           </InfoBlock>
         )}
 
         {/* Vision */}
         {member.vision && (
           <InfoBlock title="Vision">
-            <p className="text-lg leading-7 text-gray-600">{member.vision}</p>
+            <p className="whitespace-pre-line text-lg leading-7 text-gray-600">{member.vision}</p>
           </InfoBlock>
         )}
 
         {/* Quality Policy */}
         {member.qualityPolicy && (
           <InfoBlock title="Quality Policy">
-            <p className="text-lg leading-7 text-gray-600">
+            <p className="whitespace-pre-line text-lg leading-7 text-gray-600">
               {member.qualityPolicy}
             </p>
           </InfoBlock>
@@ -59,7 +59,7 @@ export default function MemberInfoSection({
                   className="flex items-start gap-2 text-lg leading-6 text-gray-600"
                 >
                   <span className="mt-0.5 shrink-0 text-[#E87565]">•</span>
-                  <span>{objective}</span>
+                  <span className="whitespace-pre-line">{objective}</span>
                 </li>
               ))}
             </ul>
@@ -69,7 +69,7 @@ export default function MemberInfoSection({
         {/* Our Commitment */}
         {member.commitment && (
           <InfoBlock title="Our Commitment:">
-            <p className="text-lg leading-7 text-gray-600">
+            <p className="whitespace-pre-line text-lg leading-7 text-gray-600">
               {member.commitment}
             </p>
           </InfoBlock>
