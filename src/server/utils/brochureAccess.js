@@ -72,25 +72,7 @@ export const hasBrochureAccess = async (req, res = null) => {
 
   if (await hasValidReaderCookie(req)) return true;
 
-  try {
-    const token = getCookieValue(req, COOKIE_NAME);
-
-    if (token) {
-      const decoded = jwt.verify(token, getSecret(), {
-        algorithms: ["HS256"],
-      });
-
-      if (
-        typeof decoded === "object" &&
-        decoded !== null &&
-        decoded.scope === "brochure-access"
-      ) {
-        return true;
-      }
-    }
-  } catch {
-    return false;
-  }
-
+  // No valid VisitorProfile or ArticleReader found in DB -> clear any stale cookies
+  clearDeletedVisitorCookies(res);
   return false;
 };
