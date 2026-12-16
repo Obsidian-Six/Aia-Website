@@ -369,7 +369,6 @@ import {
 } from "../../services/api";
 
 import PublicationDetailLayout from "../../components/PublicationDetailLayout";
-import TextToSpeech from "../../components/common/TextToSpeech";
 
 export default function ArticleDetailsPage() {
   const { slug } = useParams();
@@ -621,11 +620,6 @@ export default function ArticleDetailsPage() {
 
   return (
     <div ref={contentRef}>
-      <TextToSpeech
-        contentRef={contentRef}
-        title="Listen to this article"
-      />
-
       <PublicationDetailLayout
         publication={article}
         previousArticle={previousArticle}

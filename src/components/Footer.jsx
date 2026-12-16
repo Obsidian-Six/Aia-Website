@@ -272,12 +272,8 @@ export default function Footer() {
             </div>
           ))}
 
-          {/* Manufacturers */}
+          {/* Join Samarth Community */}
           <div className="col-span-2 sm:col-span-1">
-            <h3 className="mb-6 text-lg font-semibold tracking-wide text-white">
-              Manufacturers
-            </h3>
-
             <div className="flex flex-col items-start gap-4 lg:items-start">
               <Link
                 href={"/samarth-community"}

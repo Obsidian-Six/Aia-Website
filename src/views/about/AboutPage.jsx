@@ -1,5 +1,6 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { getMembers } from "../../services/api";
 import AboutHero from "../../components/AboutHero.jsx";
 
 
@@ -19,6 +20,34 @@ import AutomationEcosystemData from "../../data/aboutpagedata/AutomationEcosyste
 
 
 export default function AboutPage() {
+  const [cmsMembers, setCmsMembers] = useState([]);
+
+  useEffect(() => {
+    let active = true;
+    getMembers({ limit: 100 })
+      .then((res) => {
+        if (!active) return;
+        const list = Array.isArray(res?.data) ? res.data : Array.isArray(res) ? res : [];
+        const mapped = list
+          .map((item) => ({
+            id: item._id || item.slug || item.name,
+            name: item.name || item.shortName || "Member",
+            logo: item.logo?.url || (typeof item.logo === "string" ? item.logo : ""),
+            alt: item.logo?.alt || item.name || "Member logo",
+          }))
+          .filter((item) => Boolean(item.logo));
+        if (mapped.length > 0) {
+          setCmsMembers(mapped);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const carouselMembers = cmsMembers.length > 0 ? cmsMembers : membersData;
+
   const automationItems = [
     {
       id: 1,
@@ -110,12 +139,12 @@ export default function AboutPage() {
       {/* <AutomationEcosystem /> */}
       <MembersCarousel
         title="Our Members"
-        members={membersData}
+        members={carouselMembers}
         slidesPerView={5}
         autoplay
         autoplayDelay={3500}
         pauseOnHover
-        indicatorCount={3}
+        indicatorCount={Math.max(1, Math.ceil(carouselMembers.length / 5))}
       />
     </div>
   );

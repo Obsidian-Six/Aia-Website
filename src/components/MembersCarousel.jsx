@@ -30,15 +30,26 @@ export default function MembersCarousel({
    * Example:
    * 15 members / 5 visible = 3 slides
    */
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const update = () => setIsMobile(window.innerWidth < 640);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  const effectivePerView = isMobile ? Math.min(3, slidesPerView) : slidesPerView;
+
   const pages = useMemo(() => {
     const result = [];
 
-    for (let i = 0; i < totalMembers; i += slidesPerView) {
-      result.push(members.slice(i, i + slidesPerView));
+    for (let i = 0; i < totalMembers; i += effectivePerView) {
+      result.push(members.slice(i, i + effectivePerView));
     }
 
     return result;
-  }, [members, slidesPerView, totalMembers]);
+  }, [members, effectivePerView, totalMembers]);
 
   const totalSlides = pages.length;
 
@@ -342,24 +353,24 @@ function MemberLogo({ member }) {
     <div
       className="
         flex
-        h-[60px]
-        w-[145px]
-        shrink-0
+        h-[56px]
+        w-full
+        max-w-[120px]
         items-center
         justify-center
-        px-3
+        px-2
 
         sm:h-[65px]
-        sm:w-[165px]
+        sm:max-w-[165px]
         sm:px-4
 
         md:h-[70px]
-        md:w-[185px]
+        md:max-w-[185px]
 
         lg:h-[75px]
-        lg:w-[205px]
+        lg:max-w-[205px]
 
-        xl:w-[220px]
+        xl:max-w-[220px]
       "
     >
       <OptimizedImage

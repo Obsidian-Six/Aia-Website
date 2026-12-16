@@ -207,11 +207,22 @@ export default function SearchPage() {
             and programs across the Automation Industry Association.
           </p>
 
-          <div className="mx-auto mt-8 flex max-w-2xl items-center gap-3 rounded-xl bg-white p-2 shadow-2xl">
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              const value = input.trim();
+              setQuery(value);
+              router.replace(
+                value ? `/search?q=${encodeURIComponent(value)}` : "/search",
+                { scroll: false }
+              );
+            }}
+            className="mx-auto mt-8 flex max-w-2xl items-center gap-2 rounded-xl bg-white p-2 shadow-2xl"
+          >
             <Search className="ml-2 shrink-0 text-gray-400" size={21} />
 
             <input
-              type="search"
+              type="text"
               value={input}
               onChange={(event) => setInput(event.target.value)}
               onKeyDown={(event) => {
@@ -232,7 +243,15 @@ export default function SearchPage() {
                 <X size={18} />
               </button>
             )}
-          </div>
+
+            <button
+              type="submit"
+              aria-label="Search"
+              className="inline-flex h-11 shrink-0 items-center justify-center rounded-lg bg-[#E25238] px-4 text-white transition hover:bg-[#c9452e]"
+            >
+              <Search size={18} />
+            </button>
+          </form>
 
           <p className="mt-3 text-xs text-gray-400">
             Search by page, keyword, topic, company, event, article, or leader.
