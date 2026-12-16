@@ -265,7 +265,7 @@ export default function AdminDashboard({ onNavigate }) {
     setError("");
 
     try {
-      const response = await getStats();
+      const response = await adminRequest("/stats");
       const data = normalizeStats(response);
 
       setStats((prev) => ({
@@ -285,16 +285,23 @@ export default function AdminDashboard({ onNavigate }) {
     setSubmissionError("");
 
     try {
-      const response = await adminRequest("/form-submissions/stats");
-      const data = normalizeStats(response);
+      const [formRes, assessmentRes] = await Promise.all([
+        adminRequest("/form-submissions/stats"),
+        adminRequest("/self-assessment/admin/submissions?page=1&limit=1000").catch(() => ({ data: [] })),
+      ]);
+      const data = normalizeStats(formRes);
+      const assessments = Array.isArray(assessmentRes?.data) ? assessmentRes.data : [];
+
+      const countByStatus = (st) => assessments.filter((a) => (a.status || "new") === st).length;
+      const unreadAssessments = assessments.filter((a) => !a.isRead).length;
 
       setSubmissionStats({
-        total: Number(data.total ?? 0),
-        new: Number(data.new ?? 0),
-        unread: Number(data.unread ?? 0),
-        contacted: Number(data.contacted ?? 0),
-        closed: Number(data.closed ?? 0),
-        pending: Number(data.pending ?? 0),
+        total: Number(data.total ?? 0) + assessments.length,
+        new: Number(data.new ?? 0) + countByStatus("new"),
+        unread: Number(data.unread ?? 0) + unreadAssessments,
+        contacted: Number(data.contacted ?? 0) + countByStatus("contacted"),
+        closed: Number(data.closed ?? 0) + countByStatus("closed"),
+        pending: Number(data.pending ?? 0) + countByStatus("pending"),
       });
     } catch (err) {
       console.error("Form Submission Stats Error:", err);
