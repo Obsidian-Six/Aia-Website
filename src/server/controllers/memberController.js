@@ -314,10 +314,9 @@ export const getAllMembers = async (req, res) => {
       ];
     }
 
-    const members = await Member.find(filter).sort({
-      displayOrder: 1,
-      createdAt: -1,
-    });
+    const members = await Member.find(filter)
+      .collation({ locale: "en", strength: 2 })
+      .sort({ name: 1 });
 
     return res.status(200).json({
       success: true,
@@ -362,10 +361,9 @@ export const getAdminMembers = async (req, res) => {
       ];
     }
 
-    const members = await Member.find(filter).sort({
-      displayOrder: 1,
-      createdAt: -1,
-    });
+    const members = await Member.find(filter)
+      .collation({ locale: "en", strength: 2 })
+      .sort({ name: 1 });
 
     const total = await Member.countDocuments();
     const active = await Member.countDocuments({ isActive: true });

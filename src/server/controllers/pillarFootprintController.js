@@ -4,6 +4,7 @@ import fs from "fs/promises";
 import path from "path";
 
 import { PillarFootprint } from "../models/PillarFootprint.js";
+import { PillarFootprintSection } from "../models/PillarFootprintSection.js";
 import cloudinary from "../config/cloudinary.js";
 import uploadToCloudinary from "../utils/uploadToCloudinary.js";
 import { hasBrochureAccess } from "../utils/brochureAccess.js";
@@ -597,6 +598,54 @@ return res.status(200).send(pdfBuffer);
     return res.status(500).json({
       success: false,
       message: "Unable to download brochure. Please try again.",
+    });
+  }
+};
+
+export const getPillarFootprintSection = async (req, res) => {
+  try {
+    let section = await PillarFootprintSection.findOne({ key: "default" }).lean();
+    if (!section) {
+      section = await PillarFootprintSection.create({ key: "default" });
+    }
+    return res.status(200).json({ success: true, data: section });
+  } catch (error) {
+    console.error("Get Pillar Footprint Section Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch section header.",
+    });
+  }
+};
+
+export const updatePillarFootprintSection = async (req, res) => {
+  try {
+    const eyebrow = String(req.body?.eyebrow || "").trim();
+    const heading = String(req.body?.heading || "").trim();
+    const description = String(req.body?.description || "").trim();
+
+    const updated = await PillarFootprintSection.findOneAndUpdate(
+      { key: "default" },
+      {
+        $set: {
+          ...(eyebrow && { eyebrow }),
+          ...(heading && { heading }),
+          description,
+        },
+      },
+      { new: true, upsert: true }
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Section header updated successfully.",
+      data: updated,
+    });
+  } catch (error) {
+    console.error("Update Pillar Footprint Section Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to update section header.",
     });
   }
 };

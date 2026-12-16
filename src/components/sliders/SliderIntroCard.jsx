@@ -24,7 +24,7 @@ export default function SliderIntroCard({
       />
 
       {eyebrow && (
-        <p className="relative z-10 text-sm font-medium sm:text-base lg:text-[16px]">
+        <p className="relative z-10 text-[22px] font-semibold leading-snug sm:text-[24px] lg:text-[26px]">
           {eyebrow}
         </p>
       )}

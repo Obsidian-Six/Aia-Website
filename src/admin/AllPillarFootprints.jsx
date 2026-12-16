@@ -64,6 +64,48 @@ const getResponseData = (response) => {
 export default function AllPillarFootprints() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [sectionHeader, setSectionHeader] = useState({
+    eyebrow: "OUR FOUNDATION",
+    heading: "Three Pillars of AIA",
+    description: "",
+  });
+  const [savingSection, setSavingSection] = useState(false);
+
+  useEffect(() => {
+    api
+      .get("/pillar-footprints/section")
+      .then((res) => {
+        if (res?.data?.success && res?.data?.data) {
+          setSectionHeader({
+            eyebrow: res.data.data.eyebrow || "",
+            heading: res.data.data.heading || "",
+            description: res.data.data.description || "",
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleSaveSectionHeader = async (e) => {
+    e.preventDefault();
+    try {
+      setSavingSection(true);
+      const token =
+        typeof window !== "undefined" ? localStorage.getItem("adminToken") : "";
+      const res = await api.put("/pillar-footprints/section", sectionHeader, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      if (res?.data?.success) {
+        setSuccessMessage("Section header updated successfully!");
+      }
+    } catch (err) {
+      setErrorMessage(
+        err?.response?.data?.message || "Failed to update section header."
+      );
+    } finally {
+      setSavingSection(false);
+    }
+  };
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
 
@@ -484,6 +526,80 @@ export default function AllPillarFootprints() {
             <option value="inactive">Inactive</option>
           </select>
         </div>
+
+        {/* SECTION HEADER CMS */}
+        <form
+          onSubmit={handleSaveSectionHeader}
+          className="rounded-md border border-gray-200 bg-white p-5 space-y-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
+            <div>
+              <h2 className="font-semibold text-[#17202B]">
+                Section Header (Three Pillars of AIA)
+              </h2>
+              <p className="text-xs text-gray-500">
+                Edit the eyebrow, heading, and description shown above the 3 pillar cards.
+              </p>
+            </div>
+            <button
+              type="submit"
+              disabled={savingSection}
+              className="inline-flex items-center gap-2 rounded-md bg-[#E52B18] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#c92414] disabled:opacity-60"
+            >
+              {savingSection ? "Saving..." : "Save Header"}
+            </button>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-gray-700">
+                Eyebrow
+              </label>
+              <input
+                type="text"
+                value={sectionHeader.eyebrow}
+                onChange={(e) =>
+                  setSectionHeader((prev) => ({ ...prev, eyebrow: e.target.value }))
+                }
+                placeholder="OUR FOUNDATION"
+                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#E52B18]"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-gray-700">
+                Heading
+              </label>
+              <input
+                type="text"
+                value={sectionHeader.heading}
+                onChange={(e) =>
+                  setSectionHeader((prev) => ({ ...prev, heading: e.target.value }))
+                }
+                placeholder="Three Pillars of AIA"
+                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#E52B18]"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-gray-700">
+              Description
+            </label>
+            <textarea
+              rows={3}
+              value={sectionHeader.description}
+              onChange={(e) =>
+                setSectionHeader((prev) => ({
+                  ...prev,
+                  description: e.target.value,
+                }))
+              }
+              placeholder="Enter section description..."
+              className="w-full resize-y rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#E52B18]"
+            />
+          </div>
+        </form>
 
         {/* PILLAR LIST */}
         <div className="overflow-hidden rounded-md border border-gray-200 bg-white">

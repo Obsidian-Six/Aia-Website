@@ -3450,6 +3450,164 @@ export default function AdminLayout({ onExitAdmin }) {
             </div>
 
             {/* ==========================================
+                ABOUT US SECTION
+            ========================================== */}
+
+            <div>
+              <button
+                onClick={() => setAboutMenuOpen(!aboutMenuOpen)}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${[
+                  "add-council",
+                  "all-council",
+                  "add-past-president",
+                  "all-past-presidents",
+                  "about-aia-slider-cms",
+                  "about-aia-slider-2-cms",
+                  "about-aia-why-join-cms",
+                  "sticky-stack-about-cms",
+                ].includes(currentTab)
+                  ? "text-[#FF6B55] bg-white/5"
+                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  }`}
+              >
+                <div className="flex items-center gap-3">
+                  <Users className="w-4 h-4 shrink-0" />
+                  {!sidebarCollapsed && <span>About Us Section</span>}
+                </div>
+
+                {!sidebarCollapsed &&
+                  (aboutMenuOpen ? (
+                    <ChevronUp className="w-3.5 h-3.5 text-gray-400" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
+                  ))}
+              </button>
+
+              {aboutMenuOpen && !sidebarCollapsed && (
+                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
+                  <button
+                    onClick={() => handleNavigate("about-aia-slider-cms")}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "about-aia-slider-cms"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
+                  >
+                    Slider CMS
+                  </button>
+
+                  <button
+                    onClick={() => handleNavigate("about-aia-slider-2-cms")}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "about-aia-slider-2-cms"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
+                  >
+                    Slider 2 CMS
+                  </button>
+
+                  <button
+                    onClick={() => handleNavigate("about-aia-why-join-cms")}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "about-aia-why-join-cms"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
+                  >
+                    Why Join CMS
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate("sticky-stack-about-cms")}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "sticky-stack-about-cms"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
+                  >
+                    About Sticky Stack CMS
+                  </button>
+
+                  <div className="pt-1.5 pb-1 border-t border-white/10">
+                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
+                      Council Leadership
+                    </span>
+                  </div>
+
+                  <button
+                    onClick={() => handleNavigate("add-council")}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-council"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
+                  >
+                    Add Council Executive
+                  </button>
+
+                  <button
+                    onClick={() => handleNavigate("all-council")}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-council"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
+                  >
+                    All Council Members
+                  </button>
+
+                  <div className="pt-1.5 pb-1 border-t border-white/10">
+                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
+                      Past Leadership
+                    </span>
+                  </div>
+
+                  <button
+                    onClick={() => handleNavigate("add-past-president")}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-past-president"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
+                  >
+                    Add Past President
+                  </button>
+
+                  <button
+                    onClick={() => handleNavigate("all-past-presidents")}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-past-presidents"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
+                  >
+                    All Past Presidents
+                  </button>
+
+                  <div className="pt-1.5 pb-1 border-t border-white/10">
+                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
+                      Pillar Footprints
+                    </span>
+                  </div>
+
+                  <button
+                    onClick={() => handleNavigate("add-pillar-footprint")}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-pillar-footprint"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
+                  >
+                    Our Pillar Footprints
+                  </button>
+
+                  <button
+                    onClick={() => handleNavigate("all-pillar-footprints")}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-pillar-footprints"
+                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
+                  >
+                    Show All Pillar Footprints
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* ==========================================
                 MEMBERSHIP SECTION
             ========================================== */}
 
@@ -3719,138 +3877,6 @@ export default function AdminLayout({ onExitAdmin }) {
             </div>
 
             {/* ==========================================
-                ABOUT US SECTION
-            ========================================== */}
-
-            <div>
-              <button
-                onClick={() => setAboutMenuOpen(!aboutMenuOpen)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${[
-                  "add-council",
-                  "all-council",
-                  "add-past-president",
-                  "all-past-presidents",
-                  "about-aia-slider-cms",
-                  "about-aia-slider-2-cms",
-                  "about-aia-why-join-cms",
-                  "sticky-stack-about-cms",
-                ].includes(currentTab)
-                  ? "text-[#FF6B55] bg-white/5"
-                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
-                  }`}
-              >
-                <div className="flex items-center gap-3">
-                  <Users className="w-4 h-4 shrink-0" />
-                  {!sidebarCollapsed && <span>About Us Section</span>}
-                </div>
-
-                {!sidebarCollapsed &&
-                  (aboutMenuOpen ? (
-                    <ChevronUp className="w-3.5 h-3.5 text-gray-400" />
-                  ) : (
-                    <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
-                  ))}
-              </button>
-
-              {aboutMenuOpen && !sidebarCollapsed && (
-                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
-                  <button
-                    onClick={() => handleNavigate("about-aia-slider-cms")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "about-aia-slider-cms"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    Slider CMS
-                  </button>
-
-                  <button
-                    onClick={() => handleNavigate("about-aia-slider-2-cms")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "about-aia-slider-2-cms"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    Slider 2 CMS
-                  </button>
-
-                  <button
-                    onClick={() => handleNavigate("about-aia-why-join-cms")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "about-aia-why-join-cms"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    Why Join CMS
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleNavigate("sticky-stack-about-cms")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "sticky-stack-about-cms"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    About Sticky Stack CMS
-                  </button>
-
-                  <div className="pt-1.5 pb-1 border-t border-white/10">
-                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
-                      Council Leadership
-                    </span>
-                  </div>
-
-                  <button
-                    onClick={() => handleNavigate("add-council")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-council"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    Add Council Executive
-                  </button>
-
-                  <button
-                    onClick={() => handleNavigate("all-council")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-council"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    All Council Members
-                  </button>
-
-                  <div className="pt-1.5 pb-1 border-t border-white/10">
-                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
-                      Past Leadership
-                    </span>
-                  </div>
-
-                  <button
-                    onClick={() => handleNavigate("add-past-president")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-past-president"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    Add Past President
-                  </button>
-
-                  <button
-                    onClick={() => handleNavigate("all-past-presidents")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-past-presidents"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    All Past Presidents
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* ==========================================
                 EVENTS SECTION
             ========================================== */}
 
@@ -3952,31 +3978,6 @@ export default function AdminLayout({ onExitAdmin }) {
                     Show All Events
                   </button>
 
-                  <div className="pt-1.5 pb-1 border-t border-white/10">
-                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
-                      Pillar Footprints
-                    </span>
-                  </div>
-
-                  <button
-                    onClick={() => handleNavigate("add-pillar-footprint")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-pillar-footprint"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    Our Pillar Footprints
-                  </button>
-
-                  <button
-                    onClick={() => handleNavigate("all-pillar-footprints")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-pillar-footprints"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    Show All Pillar Footprints
-                  </button>
                 </div>
               )}
             </div>

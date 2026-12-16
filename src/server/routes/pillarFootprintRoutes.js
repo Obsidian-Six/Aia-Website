@@ -48,6 +48,8 @@ import {
   updatePillarFootprint,
   deletePillarFootprint,
   downloadPillarFootprintBrochure,
+  getPillarFootprintSection,
+  updatePillarFootprintSection,
 } from "../controllers/pillarFootprintController.js";
 
 import { pillarFootprintUpload } from "../config/pillarFootprintUpload.js";
@@ -56,6 +58,8 @@ export const pillarFootprintRouter = express.Router();
 
 // Public routes
 pillarFootprintRouter.get("/", getPillarFootprints);
+pillarFootprintRouter.get("/section", getPillarFootprintSection);
+pillarFootprintRouter.put("/section", adminAuth, updatePillarFootprintSection);
 
 // Public brochure download route
 pillarFootprintRouter.get(

@@ -2,6 +2,8 @@
 import React, { useEffect, useState } from "react";
 import { Download, Loader2, X, ArrowRight } from "lucide-react";
 import { getPillarFootprints } from "../services/api";
+
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(/\/$/, "");
 import OptimizedImage from "@/components/common/OptimizedImage";
 import FormPrivacyConsent from "@/components/common/FormPrivacyConsent";
 
@@ -48,6 +50,12 @@ const fallbackPillars = [
 
 export default function ThreePillarsFootprint() {
   const [pillars, setPillars] = useState([]);
+  const [sectionHeader, setSectionHeader] = useState({
+    eyebrow: "Our Foundation",
+    heading: "Three Pillars of AIA",
+    description:
+      "The future of manufacturing depends on skilled professionals, advanced infrastructure and effective industry-academia collaboration.\nAIA's three pillars focus on strengthening knowledge, developing practical capabilities and establishing robust management systems to advance industrial automation education and skill development across India.",
+  });
   const [loading, setLoading] = useState(true);
 
   const [selectedPillar, setSelectedPillar] = useState(null);
@@ -69,6 +77,21 @@ export default function ThreePillarsFootprint() {
     const fetchPillars = async () => {
       try {
         const response = await getPillarFootprints();
+      fetch(`${API_URL}/pillar-footprints/section`)
+        .then((r) => r.json())
+        .then((res) => {
+          if (res?.success && res?.data) {
+            setSectionHeader((prev) => ({
+              eyebrow: res.data.eyebrow || prev.eyebrow,
+              heading: res.data.heading || prev.heading,
+              description:
+                res.data.description !== undefined
+                  ? res.data.description
+                  : prev.description,
+            }));
+          }
+        })
+        .catch(() => {});
 
         if (!isMounted) return;
 
@@ -283,18 +306,28 @@ export default function ThreePillarsFootprint() {
 
         {/* SECTION HEADING */}
         <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-12">
-          <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.22em] text-[#E52B18] sm:text-sm">
-            Our Foundation
-          </span>
+          {sectionHeader.eyebrow && (
+            <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.22em] text-[#E52B18] sm:text-sm">
+              {sectionHeader.eyebrow}
+            </span>
+          )}
 
           <h2 className="text-3xl font-semibold leading-tight text-[#17202B] sm:text-4xl lg:text-5xl">
-            Three Pillars of{" "}
-            <span className="text-[#E52B18]">AIA</span>
+            {sectionHeader.heading?.endsWith("AIA") ? (
+              <>
+                {sectionHeader.heading.slice(0, -3)}
+                <span className="text-[#E52B18]">AIA</span>
+              </>
+            ) : (
+              sectionHeader.heading
+            )}
           </h2>
 
-          <p className="mb-5 text-sm font-normal leading-[1.7] text-gray-600 sm:text-base sm:leading-[1.7] lg:text-lg lg:leading-[1.75]">
-            The future of manufacturing depends on skilled professionals, advanced infrastructure and effective industry-academia collaboration. <br /> AIA's three pillars focus on strengthening knowledge, developing practical capabilities and establishing robust management systems to advance industrial automation education and skill development across India.
-          </p>
+          {sectionHeader.description && (
+            <p className="mb-5 whitespace-pre-line text-sm font-normal leading-[1.7] text-gray-600 sm:text-base sm:leading-[1.7] lg:text-lg lg:leading-[1.75]">
+              {sectionHeader.description}
+            </p>
+          )}
         </div>
       </div>
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
