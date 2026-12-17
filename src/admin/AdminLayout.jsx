@@ -3270,12 +3270,12 @@ export default function AdminLayout({ onExitAdmin }) {
             {/* Page Hero CMS */}
             <button
               onClick={() => handleNavigate("page-hero-cms")}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${currentTab === "page-hero-cms"
-                ? "bg-blue-600 text-white"
-                : "text-gray-600 hover:bg-gray-100"
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${currentTab === "page-hero-cms"
+                ? "bg-[#E25238] text-white shadow-md"
+                : "text-gray-500 hover:bg-gray-100 hover:text-[#FF6B55]"
                 }`}
             >
-              <ImageIcon size={20} />
+              <ImageIcon className="w-4 h-4 shrink-0" />
               {!sidebarCollapsed && <span>Page Hero CMS</span>}
             </button>
 

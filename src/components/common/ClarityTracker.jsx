@@ -5,9 +5,14 @@ import {
   hasAnalyticsConsent,
 } from "@/utils/cookieConsent";
 
-// Set in Vercel > Settings > Environment Variables (Production), then redeploy.
+// Set in the server's .env.production (NEXT_PUBLIC_CLARITY_PROJECT_ID), then rebuild.
 const CLARITY_PROJECT_ID = (process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || "").trim();
 const SCRIPT_ID = "ms-clarity";
+
+// Record only the live website. Localhost, Vercel previews and the server IP
+// stay out of Clarity even when the project ID is set there.
+const LIVE_HOSTS = new Set(["www.aia-india.org", "aia-india.org"]);
+const isLiveSite = () => LIVE_HOSTS.has(window.location.hostname.toLowerCase());
 
 const loadClarity = () => {
   if (document.getElementById(SCRIPT_ID)) {
@@ -33,7 +38,7 @@ const loadClarity = () => {
 // Loads Microsoft Clarity only after the visitor allows analytics cookies.
 export default function ClarityTracker() {
   useEffect(() => {
-    if (!/^[a-z0-9]+$/i.test(CLARITY_PROJECT_ID)) return undefined;
+    if (!/^[a-z0-9]+$/i.test(CLARITY_PROJECT_ID) || !isLiveSite()) return undefined;
 
     if (hasAnalyticsConsent()) loadClarity();
 
