@@ -7,8 +7,7 @@ import GeneralInquiryForm from "../components/learn-more/GeneralInquiryForm";
 import AboutObjectivesSection from "../components/learn-more/AboutObjectivesSection";
 import CurrentExecutiveCouncil from "../components/CurrentExecutiveCouncil";
 import PastPresidents from "../components/PastPresidents";
-import MembersCarousel from "../components/MembersCarousel";
-import { membersData } from "../data/membersData";
+import CmsMembersCarousel from "../components/CmsMembersCarousel";
 
 export default function LearnMorePage() {
   useEffect(() => {
@@ -70,15 +69,7 @@ export default function LearnMorePage() {
 
       {/* <PastPresidents /> */}
 
-      <MembersCarousel
-        title="Our Members"
-        members={membersData}
-        slidesPerView={5}
-        autoplay
-        autoplayDelay={3500}
-        pauseOnHover
-        indicatorCount={3}
-      />
+      <CmsMembersCarousel title="Our Members" />
 
       {/* MESSAGE FROM PRESIDENT */}
       <SplitFeatureCard

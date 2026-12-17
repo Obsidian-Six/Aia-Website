@@ -3,9 +3,7 @@ import IndustryInsightHero from "../components/industry-insight/IndustryInsightH
 // import ReusableCardSlider from "../components/ReusableCardSlider";
 import ContentIntroSection from "../components/ContentIntroSection";
 import StickyStackCards from "../components/industry-insight/StickyStackCards";
-import { editorialItems } from "../data/editorialData";
 import CmsMembersCarousel from "../components/CmsMembersCarousel";
-import { insightSlides } from "../data/industryInsightData";
 import CmsSliderSection from "../components/sliders/CmsSliderSection";
 import StickyStackCmsSection from "../components/StickyStackCmsSection";
 import DynamicPageHero from "../components/common/DynamicPageHero";

@@ -10,7 +10,6 @@ import WhyJoinCmsSection from "../../components/why-join/WhyJoinCmsSection.jsx";
 import CmsSliderSection from "../../components/sliders/CmsSliderSection.jsx";
 import CmsMembersCarousel from "../../components/CmsMembersCarousel.jsx";
 import StickyStackCards from "../../components/industry-insight/StickyStackCards.jsx";
-import { editorialItems } from "../../data/editorialData.js";
 import StickyStackCmsSection from "../../components/StickyStackCmsSection.jsx";
 import DynamicPageHero from "../../components/common/DynamicPageHero.jsx";
 import DynamicContentSection from "../../components/DynamicContentSection.jsx";

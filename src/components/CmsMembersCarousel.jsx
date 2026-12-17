@@ -2,12 +2,11 @@
 import React, { useEffect, useState } from "react";
 import { getMembers } from "../services/api";
 import MembersCarousel from "./MembersCarousel.jsx";
-import { membersData } from "../data/membersData.js";
 
 const SLIDES_PER_VIEW = 5;
 
-// "Our Members" logo carousel fed by the Member CMS, falling back to the
-// static list until CMS members with logos are available.
+// "Our Members" logo carousel fed by the Member CMS (Admin > All Members).
+// Only members with a logo are shown; the section hides itself if none exist.
 export default function CmsMembersCarousel({ title = "Our Members" }) {
   const [cmsMembers, setCmsMembers] = useState([]);
 
@@ -25,9 +24,7 @@ export default function CmsMembersCarousel({ title = "Our Members" }) {
             alt: item.logo?.alt || item.name || "Member logo",
           }))
           .filter((item) => Boolean(item.logo));
-        if (mapped.length > 0) {
-          setCmsMembers(mapped);
-        }
+        setCmsMembers(mapped);
       })
       .catch(() => {});
     return () => {
@@ -35,7 +32,8 @@ export default function CmsMembersCarousel({ title = "Our Members" }) {
     };
   }, []);
 
-  const members = cmsMembers.length > 0 ? cmsMembers : membersData;
+  const members = cmsMembers;
+  if (members.length === 0) return null;
 
   return (
     <MembersCarousel

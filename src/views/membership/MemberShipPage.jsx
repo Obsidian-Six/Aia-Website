@@ -9,7 +9,6 @@ import MemberShipObjectives from "../../components/membership/MemberShipObjectiv
 import FAQSections from "../../components/membership/FAQSections";
 import ContentIntroSection from "../../components/ContentIntroSection";
 // import ReusableCardSlider from '../components/ReusableCardSlider'
-import { memberShipSlides } from "../../data/membersData";
 import CmsSliderSection from "../../components/sliders/CmsSliderSection";
 import WhyJoinCmsSection from "../../components/why-join/WhyJoinCmsSection";
 import DynamicPageHero from "../../components/common/DynamicPageHero";

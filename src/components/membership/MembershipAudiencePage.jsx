@@ -4,7 +4,6 @@ import React from "react";
 import MembershipFeeTable from "./MembershipFeeTable";
 import MembershipRegistrationForm from "./MembershipRegistrationForm";
 import MembershipPartners from "./MembershipPartners";
-import MembershipFAQ from "./MembershipFAQ";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { submitFormSubmission } from "../../services/formSubmissionApi";
@@ -111,7 +110,6 @@ export default function MembershipAudiencePage({ data }) {
 
         {/* FAQ */}
               <FAQSections />
-        {/* <MembershipFAQ faqs={data.faqs} /> */}
 
         <div className="flex item-center justify-center">
               {/* <h1 className="capitalize">

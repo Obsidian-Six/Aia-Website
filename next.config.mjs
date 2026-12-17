@@ -30,6 +30,15 @@ const nextConfig = {
     "jsonwebtoken",
     "cors",
   ],
+  // Duplicate URLs that show the same page: send visitors and search engines
+  // to the one canonical address (301).
+  async redirects() {
+    return [
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/about-us", destination: "/about", permanent: true },
+      { source: "/ifsm", destination: "/iafsm", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

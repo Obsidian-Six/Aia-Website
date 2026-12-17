@@ -3,10 +3,7 @@ import IndustryInsightHero from "../components/industry-insight/IndustryInsightH
 // import ReusableCardSlider from "../components/ReusableCardSlider";
 import ContentIntroSection from "../components/ContentIntroSection";
 import StickyStackCards from "../components/industry-insight/StickyStackCards";
-import { editorialItems } from "../data/editorialData";
 import MembersCarousel from "../components/MembersCarousel";
-import { membersData } from "../data/membersData";
-import { insightSlides } from "../data/industryInsightData";
 import TalenctConnectPrograme from "../components/talent-connect/TalenctConnectPrograme";
 import ReusableCardGrid from "../components/ReusableCardGrid";
 import { talentprograms } from "../data/talentData";
