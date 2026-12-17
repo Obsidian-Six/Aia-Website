@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import ContactForm from "./ContactForm";
 import OptimizedImage from "@/components/common/OptimizedImage";
@@ -81,8 +82,14 @@ export default function ContactSection({ onSubmit }) {
               </h2>
 
               <p className="mt-2 text-[12px] leading-relaxed text-gray-500">
-                Need something cleared up? Here are our most frequently asked
-                questions.
+                Need something cleared up?{" "}
+                <Link
+                  href="/membership#faqs"
+                  className="font-semibold text-[#E25238] underline underline-offset-2 hover:text-[#C8432B]"
+                >
+                  Here
+                </Link>{" "}
+                are our most frequently asked questions.
               </p>
             </div>
 

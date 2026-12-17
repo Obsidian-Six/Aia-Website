@@ -16,8 +16,10 @@ import StickyStackSection from "../models/StickyStackSection.js";
 import PageHero from "../models/PageHero.js";
 import FeaturedCompanyHighlight from "../models/FeaturedCompanyHighlight.js";
 import ContactDetail from "../models/ContactDetail.js";
+import Faq from "../models/Faq.js";
 import ContentSection from "../models/ContentSection.js";
 import { ensureAllContentSections } from "./contentSectionController.js";
+import { ensureFaqsSeeded } from "./faqController.js";
 
 const escapeRegex = (value) =>
   value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -243,6 +245,9 @@ const searchPageContent = async (tokens) => {
   await ensureAllContentSections().catch((error) =>
     console.error("[Search] content section seed failed:", error.message)
   );
+  await ensureFaqsSeeded().catch((error) =>
+    console.error("[Search] FAQ seed failed:", error.message)
+  );
 
   const [
     cardSections,
@@ -253,6 +258,7 @@ const searchPageContent = async (tokens) => {
     pillarSection,
     highlights,
     contactDetails,
+    faqs,
     heroes,
   ] = await Promise.all([
     searchCardSections(tokens),
@@ -306,6 +312,14 @@ const searchPageContent = async (tokens) => {
       ...makeMultiWordConditions(["title", "description", "value"], tokens),
     })
       .limit(10)
+      .lean(),
+
+    Faq.find({
+      isActive: true,
+      ...makeMultiWordConditions(["question", "answer"], tokens),
+    })
+      .sort({ order: 1 })
+      .limit(20)
       .lean(),
 
     PageHero.find({
@@ -398,6 +412,16 @@ const searchPageContent = async (tokens) => {
       description: doc.description || "",
       category: "Contact Us",
       url: "/contact-us",
+      date: doc.updatedAt,
+    })),
+
+    ...faqs.map((doc) => ({
+      type: "FAQ",
+      id: String(doc._id),
+      title: doc.question,
+      description: doc.answer,
+      category: "FAQ",
+      url: "/membership",
       date: doc.updatedAt,
     })),
 

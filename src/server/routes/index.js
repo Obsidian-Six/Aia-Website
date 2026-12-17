@@ -29,6 +29,7 @@ import cloudinarySignRoutes from "./cloudinarySignRoutes.js";
 import visitorRoutes from "./visitorRoutes.js";
 import contactDetailRouter from "./contactDetailRoutes.js";
 import contentSectionRouter from "./contentSectionRoutes.js";
+import faqRouter from "./faqRoutes.js";
 
 const apiRouter = Router();
 
@@ -64,5 +65,6 @@ apiRouter.use("/cloudinary-sign", cloudinarySignRoutes);
 apiRouter.use("/visitor", visitorRoutes);
 apiRouter.use("/contact-details", contactDetailRouter);
 apiRouter.use("/content-sections", contentSectionRouter);
+apiRouter.use("/faqs", faqRouter);
 
 export default apiRouter;

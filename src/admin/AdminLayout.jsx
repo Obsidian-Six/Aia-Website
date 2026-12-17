@@ -2841,6 +2841,7 @@ import {
   AudioLines,
   Phone,
   Target,
+  HelpCircle,
 } from "lucide-react";
 
 import AddHomeBanner from "./AddHomeBanner.jsx";
@@ -2883,6 +2884,7 @@ import AllSelfAssessmentSubmissions from "./AllSelfAssessmentSubmissions.jsx";
 import ManageSelfAssessment from "./ManageSelfAssessment.jsx";
 import ManageFeaturedCompanyHighlights from "./ManageFeaturedCompanyHighlights.jsx";
 import ManageContactDetails from "./ManageContactDetails.jsx";
+import ManageFaqs from "./ManageFaqs.jsx";
 import ManageContentSection from "./ManageContentSection.jsx";
 
 const AIMS_TABS = [
@@ -3287,6 +3289,18 @@ export default function AdminLayout({ onExitAdmin }) {
             >
               <Phone className="w-4 h-4 shrink-0" />
               {!sidebarCollapsed && <span>Contact Us CMS</span>}
+            </button>
+
+            {/* FAQs CMS: one FAQ list used on the membership pages */}
+            <button
+              onClick={() => handleNavigate("faqs-cms")}
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${currentTab === "faqs-cms"
+                ? "bg-[#E25238] text-white shadow-md"
+                : "text-gray-500 hover:bg-gray-100 hover:text-[#FF6B55]"
+                }`}
+            >
+              <HelpCircle className="w-4 h-4 shrink-0" />
+              {!sidebarCollapsed && <span>FAQs CMS</span>}
             </button>
 
             {/* ==========================================
@@ -4156,6 +4170,7 @@ export default function AdminLayout({ onExitAdmin }) {
 
             {/* Contact Us CMS */}
             {currentTab === "contact-us-cms" && <ManageContactDetails />}
+            {currentTab === "faqs-cms" && <ManageFaqs />}
 
             {/* Aims & Objectives: Blended Learning */}
             {currentTab === "blended-learning-cms" && (

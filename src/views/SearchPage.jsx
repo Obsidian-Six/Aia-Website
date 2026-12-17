@@ -17,6 +17,7 @@ import {
   PlayCircle,
   Layers,
   Phone,
+  HelpCircle,
 } from "lucide-react";
 import OptimizedImage from "@/components/common/OptimizedImage";
 
@@ -40,6 +41,7 @@ const categoryIcons = {
   Video: PlayCircle,
   Pillar: Layers,
   Contact: Phone,
+  FAQ: HelpCircle,
 };
 
 const formatDate = (value) => {
