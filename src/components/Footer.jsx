@@ -340,7 +340,7 @@ export default function Footer() {
           <div className="flex items-center gap-3">
             {/* LinkedIn */}
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/company/automation-industry-association/home"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
