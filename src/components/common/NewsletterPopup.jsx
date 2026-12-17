@@ -173,24 +173,28 @@ export default function NewsletterPopup() {
           </div>
         ) : (
           <>
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF1EE] text-[#E25238]">
-              <Mail size={22} />
-            </div>
-
             <h3
               id="newsletter-popup-title"
-              className="mt-4 text-xl font-semibold text-[#172033]"
+              className="pr-8 text-xl font-semibold text-[#172033]"
             >
-              Subscribe to AIA Updates
+              Stay Connected with AIA
             </h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-              Get newsletters, event invitations, and smart manufacturing insights
-              directly in your inbox.
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Get the latest updates on smart manufacturing, industry
+              developments, upcoming events, initiatives and AIA news delivered
+              to your inbox.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-5 space-y-3.5" noValidate>
               <div>
+                <label
+                  htmlFor="newsletter-email-input"
+                  className="mb-1.5 block text-sm font-medium text-slate-700"
+                >
+                  Email address
+                </label>
                 <input
+                  id="newsletter-email-input"
                   type="email"
                   value={email}
                   onChange={(e) => {
@@ -198,7 +202,6 @@ export default function NewsletterPopup() {
                     setError("");
                   }}
                   placeholder="Enter your email address"
-                  aria-label="Email address"
                   className="h-11 w-full rounded-lg border border-slate-300 px-3.5 text-sm text-[#172033] outline-none transition focus:border-[#E25238] focus:ring-2 focus:ring-[#E25238]/15"
                   required
                 />
@@ -233,23 +236,14 @@ export default function NewsletterPopup() {
                 </p>
               )}
 
-              <div className="flex items-center gap-3 pt-1">
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#E25238] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#c9452e] disabled:opacity-60"
-                >
-                  {submitting && <Loader2 size={16} className="animate-spin" />}
-                  {submitting ? "Subscribing..." : "Subscribe"}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleClose}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
-                >
-                  No thanks
-                </button>
-              </div>
+              <button
+                type="submit"
+                disabled={submitting}
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#E25238] px-4 text-sm font-semibold text-white transition hover:bg-[#c9452e] disabled:opacity-60"
+              >
+                {submitting && <Loader2 size={16} className="animate-spin" />}
+                {submitting ? "Subscribing..." : "Subscribe to Newsletter"}
+              </button>
             </form>
           </>
         )}
