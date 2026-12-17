@@ -151,7 +151,7 @@ export default function ManageContactDetails() {
 
   const valuePlaceholder = {
     email: "director@aia-india.org",
-    phone: "+91 011-41659981",
+    phone: "+91 11-41659981",
     address: "Street, City\nState PIN",
   }[form.type];
 

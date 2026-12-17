@@ -262,11 +262,11 @@ export default function PrivacyPolicyPage() {
                   director@aia-india.org
                 </a>
                 <a
-                  href="tel:+9101141659981"
+                  href="tel:+911141659981"
                   className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2.5 font-medium text-white transition hover:bg-white/20"
                 >
                   <Phone size={16} aria-hidden="true" />
-                  +91 011-41659981
+                  +91 11-41659981
                 </a>
                 <Link
                   href="/contact-us"

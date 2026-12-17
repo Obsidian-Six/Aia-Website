@@ -18,7 +18,7 @@ const DEFAULT_CONTACT_DETAILS = [
     type: "phone",
     title: "Mobile",
     description: "Mon–Fri from 10am to 5pm.",
-    value: "+91 011-41659981",
+    value: "+91 11-41659981",
     order: 2,
     isActive: true,
   },
