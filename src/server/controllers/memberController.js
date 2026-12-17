@@ -310,7 +310,6 @@ export const getAllMembers = async (req, res) => {
       filter.$or = [
         { name: regex },
         { shortName: regex },
-        { category: regex },
       ];
     }
 
@@ -357,7 +356,6 @@ export const getAdminMembers = async (req, res) => {
       filter.$or = [
         { name: regex },
         { shortName: regex },
-        { category: regex },
       ];
     }
 
@@ -445,7 +443,7 @@ export const getMemberBySlug = async (req, res) => {
         displayOrder: 1,
         createdAt: -1,
       })
-      .select("name slug category");
+      .select("name slug");
 
     const currentIndex = navigationMembers.findIndex(
       (item) => item.slug === member.slug

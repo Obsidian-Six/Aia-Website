@@ -13,6 +13,10 @@ import {
   Users,
   ArrowUpRight,
   X,
+  Mic,
+  PlayCircle,
+  Layers,
+  Phone,
 } from "lucide-react";
 import OptimizedImage from "@/components/common/OptimizedImage";
 
@@ -31,6 +35,11 @@ const categoryIcons = {
   Initiative: FileText,
   Council: Users,
   "Past President": Users,
+  Section: FileText,
+  Podcast: Mic,
+  Video: PlayCircle,
+  Pillar: Layers,
+  Contact: Phone,
 };
 
 const formatDate = (value) => {

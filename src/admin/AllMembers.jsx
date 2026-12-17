@@ -80,7 +80,6 @@ export default function AllMembers({ onNavigate }) {
       result = result.filter((member) => {
         const name = member.name || "";
         const shortName = member.shortName || "";
-        const category = member.category || "";
 
         // NEW: Email from familyMember object
         // OLD: Fallback for existing records
@@ -94,7 +93,6 @@ export default function AllMembers({ onNavigate }) {
         return (
           name.toLowerCase().includes(query) ||
           shortName.toLowerCase().includes(query) ||
-          category.toLowerCase().includes(query) ||
           email.toLowerCase().includes(query) ||
           slug.toLowerCase().includes(query)
         );
@@ -350,7 +348,7 @@ export default function AllMembers({ onNavigate }) {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search company name, category..."
+            placeholder="Search company name, email..."
             className="h-12 w-full rounded-lg border border-gray-200 bg-white pl-10 pr-10 text-sm outline-none transition focus:border-[#F27668] focus:ring-2 focus:ring-[#F27668]/10"
           />
 

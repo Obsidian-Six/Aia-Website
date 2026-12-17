@@ -4,7 +4,20 @@ import { Event } from "../models/Event.js";
 import Member from "../models/Member.js";
 import { CouncilMember } from "../models/CouncilMember.js";
 import { PastPresident } from "../models/PastPresident.js";
-import { CampusEvent } from "../models/CampusEvent.js";
+import { Conversation } from "../models/Conversation.js";
+import SmartFactoryVideo from "../models/SmartFactoryVideo.js";
+import { PillarFootprint } from "../models/PillarFootprint.js";
+import { PillarFootprintSection } from "../models/PillarFootprintSection.js";
+import { WhatAia } from "../models/WhatAia.js";
+import { SliderSection } from "../models/SliderSection.js";
+import { WhyJoinSection } from "../models/WhyJoinSection.js";
+import HomeFeatureSection from "../models/HomeFeatureSection.js";
+import StickyStackSection from "../models/StickyStackSection.js";
+import PageHero from "../models/PageHero.js";
+import FeaturedCompanyHighlight from "../models/FeaturedCompanyHighlight.js";
+import ContactDetail from "../models/ContactDetail.js";
+import ContentSection from "../models/ContentSection.js";
+import { ensureAllContentSections } from "./contentSectionController.js";
 
 const escapeRegex = (value) =>
   value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -73,7 +86,6 @@ const eventFields = [
 const memberFields = [
   "name",
   "shortName",
-  "category",
   "about",
   "mission",
   "vision",
@@ -89,7 +101,321 @@ const memberFields = [
 
 const councilFields = ["name", "role", "fullRole", "companyName"];
 const pastPresidentFields = ["name", "term", "role", "description"];
-const campusEventFields = ["title"];
+
+// ------------------------------------------------------------------
+// CMS-managed page content (sliders, sections, podcasts, videos ...)
+// ------------------------------------------------------------------
+
+// Where each CMS pageKey is shown on the website.
+const PAGE_BY_KEY = {
+  home: { url: "/", name: "Home" },
+  "about-aia": { url: "/about", name: "About AIA" },
+  "aims-objectives": { url: "/about/aims-objectives", name: "Aims & Objectives" },
+  membership: { url: "/membership", name: "Membership" },
+  "industry-insight": { url: "/industry-insight", name: "Industry Insights" },
+  "talent-connect": { url: "/talent-connect", name: "Talent Connect" },
+  events: { url: "/events", name: "Events" },
+  "contact-us": { url: "/contact-us", name: "Contact Us" },
+  iafsm: { url: "/iafsm", name: "IAFSM" },
+};
+
+const pageFor = (pageKey) =>
+  PAGE_BY_KEY[pageKey] || { url: "/", name: "AIA" };
+
+const textOf = (...values) =>
+  values
+    .flat(Infinity)
+    .filter((value) => typeof value === "string" && value)
+    .join(" ");
+
+const matchesAll = (text, tokens) => {
+  const haystack = text.toLowerCase();
+  return tokens.every((token) => haystack.includes(token));
+};
+
+const conversationFields = [
+  "title",
+  "expertName",
+  "expertDesignation",
+  "shortDescription",
+  "industryVertical",
+  "recap",
+  "keyTakeaways",
+  "pullQuotes",
+  "memberInsights",
+];
+
+// Sections that hold a list of cards/items. Each matching active item becomes
+// its own result; a section whose heading/subtitle matches becomes one result.
+const CARD_SECTIONS = [
+  {
+    model: SliderSection,
+    listKey: "cards",
+    sectionFields: ["heading", "subtitle", "intro.eyebrow", "intro.title"],
+    itemFields: ["title", "designation", "description"],
+  },
+  {
+    model: WhyJoinSection,
+    listKey: "items",
+    sectionFields: ["heading", "subtitle"],
+    itemFields: ["title", "description"],
+  },
+  {
+    model: HomeFeatureSection,
+    listKey: "items",
+    sectionFields: ["heading", "subtitle"],
+    itemFields: ["title", "description"],
+  },
+  {
+    model: StickyStackSection,
+    listKey: "items",
+    sectionFields: ["heading", "subtitle"],
+    itemFields: ["title", "description"],
+  },
+  {
+    model: WhatAia,
+    listKey: "cards",
+    sectionFields: ["heading", "subtitle"],
+    itemFields: ["title", "description"],
+    pageKey: "home",
+  },
+];
+
+const getPath = (object, path) =>
+  path.split(".").reduce((value, key) => value?.[key], object);
+
+const searchCardSections = async (tokens) => {
+  const groups = await Promise.all(
+    CARD_SECTIONS.map(async (config) => {
+      const fields = [
+        ...config.sectionFields,
+        ...config.itemFields.map((field) => `${config.listKey}.${field}`),
+      ];
+      const docs = await config.model
+        .find({ isActive: true, ...makeMultiWordConditions(fields, tokens) })
+        .limit(30)
+        .lean();
+
+      return docs.flatMap((doc) => {
+        // Skip sections of pages that are not on the website (e.g. Campus Connect)
+        if (!PAGE_BY_KEY[config.pageKey || doc.pageKey]) return [];
+        const page = pageFor(config.pageKey || doc.pageKey);
+        const heading = doc.heading || "";
+        const sectionText = textOf(config.sectionFields.map((f) => getPath(doc, f)));
+
+        const items = (doc[config.listKey] || [])
+          .filter((item) => item.isActive !== false)
+          .filter((item) =>
+            matchesAll(textOf(config.itemFields.map((f) => item[f]), heading), tokens)
+          )
+          .map((item) => ({
+            id: `${doc._id}-${item._id}`,
+            title: item.title || heading || page.name,
+            description: item.description || item.designation || doc.subtitle || "",
+            category: heading || page.name,
+            url: page.url,
+            image: item.imageUrl || "",
+            date: item.updatedAt || doc.updatedAt,
+          }));
+
+        if (items.length) return items;
+        if (!matchesAll(sectionText, tokens)) return [];
+
+        return [
+          {
+            id: String(doc._id),
+            title: heading || doc.intro?.title || page.name,
+            description: doc.subtitle || "",
+            category: page.name,
+            url: page.url,
+            image: "",
+            date: doc.updatedAt,
+          },
+        ];
+      });
+    })
+  );
+
+  return groups.flat();
+};
+
+const searchPageContent = async (tokens) => {
+  await ensureAllContentSections().catch((error) =>
+    console.error("[Search] content section seed failed:", error.message)
+  );
+
+  const [
+    cardSections,
+    contentSections,
+    conversations,
+    videos,
+    pillars,
+    pillarSection,
+    highlights,
+    contactDetails,
+    heroes,
+  ] = await Promise.all([
+    searchCardSections(tokens),
+
+    ContentSection.find({
+      isActive: true,
+      pageKey: { $in: Object.keys(PAGE_BY_KEY) },
+      ...makeMultiWordConditions(
+        ["heading", "paragraphs", "bullets", "closingParagraphs"],
+        tokens
+      ),
+    }).lean(),
+
+    Conversation.find({
+      status: "published",
+      ...makeMultiWordConditions(conversationFields, tokens),
+    })
+      .select("title slug expertName expertDesignation shortDescription industryVertical thumbnail publishedAt")
+      .limit(20)
+      .lean(),
+
+    SmartFactoryVideo.find({
+      isActive: true,
+      ...makeMultiWordConditions(["title", "description"], tokens),
+    })
+      .limit(20)
+      .lean(),
+
+    PillarFootprint.find({
+      isActive: true,
+      ...makeMultiWordConditions(["title", "description"], tokens),
+    })
+      .limit(20)
+      .lean(),
+
+    PillarFootprintSection.find(
+      makeMultiWordConditions(["eyebrow", "heading", "description"], tokens)
+    )
+      .limit(1)
+      .lean(),
+
+    FeaturedCompanyHighlight.find({
+      isActive: true,
+      ...makeMultiWordConditions(["name", "headline", "description"], tokens),
+    })
+      .limit(20)
+      .lean(),
+
+    ContactDetail.find({
+      isActive: true,
+      ...makeMultiWordConditions(["title", "description", "value"], tokens),
+    })
+      .limit(10)
+      .lean(),
+
+    PageHero.find({
+      isActive: true,
+      pageKey: { $in: Object.keys(PAGE_BY_KEY) },
+      ...makeMultiWordConditions(["heading", "pageName"], tokens),
+    })
+      .limit(10)
+      .lean(),
+  ]);
+
+  const sectionResult = (fields) => ({ type: "Section", ...fields });
+
+  return [
+    ...cardSections.map(sectionResult),
+
+    ...contentSections.map((doc) => {
+      const page = pageFor(doc.pageKey);
+      return sectionResult({
+        id: String(doc._id),
+        title: doc.heading || page.name,
+        description: doc.paragraphs?.[0] || "",
+        category: page.name,
+        url: page.url,
+        date: doc.updatedAt,
+      });
+    }),
+
+    ...conversations.map((doc) => ({
+      type: "Podcast",
+      id: String(doc._id),
+      title: doc.title,
+      description:
+        doc.shortDescription ||
+        [doc.expertName, doc.expertDesignation].filter(Boolean).join(" — "),
+      category: doc.industryVertical || "Podcast",
+      url: "/industry-insight",
+      image: doc.thumbnail || "",
+      date: doc.publishedAt,
+    })),
+
+    ...videos.map((doc) => ({
+      type: "Video",
+      id: String(doc._id),
+      title: doc.title,
+      description: doc.description || "Smart Factory video",
+      category: "Smart Factory",
+      url: "/",
+      image: doc.thumbnailUrl || doc.thumbnail || "",
+      date: doc.updatedAt,
+    })),
+
+    ...pillars.map((doc) => ({
+      type: "Pillar",
+      id: String(doc._id),
+      title: doc.title,
+      description: doc.description,
+      category: "Three Pillars of AIA",
+      url: "/about/aims-objectives",
+      image: doc.imageUrl || "",
+      date: doc.updatedAt,
+    })),
+
+    ...pillarSection.map((doc) =>
+      sectionResult({
+        id: String(doc._id),
+        title: doc.heading || "Three Pillars of AIA",
+        description: doc.description || "",
+        category: "Aims & Objectives",
+        url: "/about/aims-objectives",
+        date: doc.updatedAt,
+      })
+    ),
+
+    ...highlights.map((doc) => ({
+      type: "Member",
+      id: String(doc._id),
+      title: doc.name,
+      description: doc.headline || doc.description || "",
+      category: "Featured Company",
+      url: "/",
+      image: doc.bannerUrl || "",
+      date: doc.updatedAt,
+    })),
+
+    ...contactDetails.map((doc) => ({
+      type: "Contact",
+      id: String(doc._id),
+      title: `${doc.title}: ${doc.value}`,
+      description: doc.description || "",
+      category: "Contact Us",
+      url: "/contact-us",
+      date: doc.updatedAt,
+    })),
+
+    ...heroes.map((doc) => {
+      const page = pageFor(doc.pageKey);
+      return {
+        type: "Page",
+        id: String(doc._id),
+        title: doc.heading || page.name,
+        description: `${page.name} page`,
+        category: page.name,
+        url: page.url,
+        image: doc.bannerImage || "",
+        date: doc.updatedAt,
+      };
+    }),
+  ];
+};
 
 const WEBSITE_PAGES = [
   {
@@ -117,7 +443,25 @@ const WEBSITE_PAGES = [
       "Discover AIA's vision, mission, and strategic objectives driving smart manufacturing and industrial automation in India.",
     category: "About",
     url: "/about/aims-objectives",
-    keywords: "aims objectives vision mission goals strategy purpose",
+    keywords: "aims objectives vision mission goals strategy purpose three pillars footprint blended learning",
+  },
+  {
+    id: "page-smart-factory-videos",
+    title: "Smart Factory Videos",
+    description:
+      "Watch smart factory and smart shop floor videos showcasing automation in Indian manufacturing.",
+    category: "Overview",
+    url: "/",
+    keywords: "smart factory videos video shop floor youtube watch",
+  },
+  {
+    id: "page-podcasts",
+    title: "Podcasts & Conversations",
+    description:
+      "Listen to AIA podcast episodes and expert conversations on industrial automation and smart manufacturing.",
+    category: "Knowledge Hub",
+    url: "/industry-insight",
+    keywords: "podcast podcasts conversations audio episodes listen experts interviews",
   },
   {
     id: "page-council",
@@ -226,15 +570,6 @@ const WEBSITE_PAGES = [
     category: "Initiatives",
     url: "/iafsm",
     keywords: "iafsm ifsm smart manufacturing samarth udyog iit delhi cefc industry 4.0",
-  },
-  {
-    id: "page-campus-connect",
-    title: "Campus Connect",
-    description:
-      "Connecting academic institutions and students with industrial automation careers, campus events, and skill programs.",
-    category: "Programs",
-    url: "/campus-connect",
-    keywords: "campus connect students colleges universities workshops careers",
   },
   {
     id: "page-talent-connect",
@@ -370,14 +705,16 @@ export const globalSearch = async (req, res) => {
     const tokens = queryLower.split(/\s+/).filter(Boolean);
 
     const [
+      pageContent,
       articles,
       news,
       events,
       members,
       councilMembers,
       pastPresidents,
-      campusEvents,
     ] = await Promise.all([
+      searchPageContent(tokens),
+
       Article.find({
         isActive: true,
         ...makeMultiWordConditions(articleFields, tokens),
@@ -431,14 +768,6 @@ export const globalSearch = async (req, res) => {
         .select("name term role description imageUrl createdAt")
         .limit(20)
         .lean(),
-
-      CampusEvent.find({
-        isActive: true,
-        ...makeMultiWordConditions(campusEventFields, tokens),
-      })
-        .select("title imageUrl link createdAt")
-        .limit(20)
-        .lean(),
     ]);
 
     const matchingPages = WEBSITE_PAGES.filter((page) => {
@@ -462,6 +791,12 @@ export const globalSearch = async (req, res) => {
 
     const results = [
       ...matchingPages,
+
+      ...pageContent.map((entry) => {
+        const result = makeResult({ item: entry, ...entry });
+        result.score = scoreResult(result, queryLower, tokens);
+        return result;
+      }),
 
       ...articles.map((item) => {
         const result = makeResult({
@@ -567,21 +902,6 @@ export const globalSearch = async (req, res) => {
           image: item.imageUrl || "",
         });
         result.score = scoreResult(result, queryLower, tokens, item.term || "");
-        return result;
-      }),
-
-      ...campusEvents.map((item) => {
-        const result = makeResult({
-          item,
-          type: "Event",
-          title: item.title,
-          description: "Campus Connect Event",
-          category: "Campus Connect",
-          url: item.link && item.link !== "#" ? item.link : "/campus-connect",
-          date: item.createdAt,
-          image: item.imageUrl || "",
-        });
-        result.score = scoreResult(result, queryLower, tokens, "campus connect");
         return result;
       }),
     ];

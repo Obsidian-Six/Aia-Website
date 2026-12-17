@@ -28,6 +28,7 @@ import featuredCompanyHighlightRoutes from "./featuredCompanyHighlightRoutes.js"
 import cloudinarySignRoutes from "./cloudinarySignRoutes.js";
 import visitorRoutes from "./visitorRoutes.js";
 import contactDetailRouter from "./contactDetailRoutes.js";
+import contentSectionRouter from "./contentSectionRoutes.js";
 
 const apiRouter = Router();
 
@@ -62,5 +63,6 @@ apiRouter.use("/featured-highlights", featuredCompanyHighlightRoutes);
 apiRouter.use("/cloudinary-sign", cloudinarySignRoutes);
 apiRouter.use("/visitor", visitorRoutes);
 apiRouter.use("/contact-details", contactDetailRouter);
+apiRouter.use("/content-sections", contentSectionRouter);
 
 export default apiRouter;

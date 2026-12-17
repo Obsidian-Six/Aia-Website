@@ -34,7 +34,7 @@ const AimsObjectivesPage = () => {
   /> */}
       </div>
 
-       <BlendedLearning sampleUrl="/documents/blended-learning.pdf" />
+       <BlendedLearning />
     </main>
   );
 };

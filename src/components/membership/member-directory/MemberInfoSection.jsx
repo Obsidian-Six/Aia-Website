@@ -153,10 +153,6 @@ export default function MemberInfoSection({
               <h4 className="text-sm font-semibold text-[#263247]">
                 {previousMember.name}
               </h4>
-
-              <p className="mt-1 text-[10px] text-gray-500">
-                {previousMember.category}
-              </p>
             </Link>
           ) : (
             <div />
@@ -176,10 +172,6 @@ export default function MemberInfoSection({
               <h4 className="text-sm font-semibold text-[#263247]">
                 {nextMember.name}
               </h4>
-
-              <p className="mt-1 text-[10px] text-gray-500">
-                {nextMember.category}
-              </p>
             </Link>
           )}
         </div>

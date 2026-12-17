@@ -311,16 +311,6 @@ export default function AddMember({ editingMember, onNavigate }) {
             </div>
 
             <div>
-              <label className={labelClass}>Category</label>
-              <input
-                className={inputClass}
-                value={form.category}
-                onChange={(e) => updateField("category", e.target.value)}
-                placeholder="Engineering Solutions"
-              />
-            </div>
-
-            <div>
               <label className={labelClass}>Display Order</label>
               <input
                 type="number"

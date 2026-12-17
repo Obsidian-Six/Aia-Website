@@ -2836,11 +2836,11 @@ import {
   Calendar,
   Sparkles,
   Layers,
-  GraduationCap,
   BookOpen,
   BriefcaseBusiness,
   AudioLines,
   Phone,
+  Target,
 } from "lucide-react";
 
 import AddHomeBanner from "./AddHomeBanner.jsx";
@@ -2853,8 +2853,6 @@ import AddEvent from "./AddEvent.jsx";
 import AllEvents from "./AllEvents.jsx";
 import AddPillarFootprint from "./AddPillarFootprint.jsx";
 import AllPillarFootprints from "./AllPillarFootprints.jsx";
-import AddCampusEvent from "./AddCampusEvent.jsx";
-import AllCampusEvents from "./AllCampusEvents.jsx";
 import AdminDashboard from "./AdminDashboard.jsx";
 import AddWhatAIADoes from "./AddWhatAIADoes.jsx";
 import AllWhatAIADoes from "./AllWhatAIADoes.jsx";
@@ -2885,6 +2883,13 @@ import AllSelfAssessmentSubmissions from "./AllSelfAssessmentSubmissions.jsx";
 import ManageSelfAssessment from "./ManageSelfAssessment.jsx";
 import ManageFeaturedCompanyHighlights from "./ManageFeaturedCompanyHighlights.jsx";
 import ManageContactDetails from "./ManageContactDetails.jsx";
+import ManageContentSection from "./ManageContentSection.jsx";
+
+const AIMS_TABS = [
+  "add-pillar-footprint",
+  "all-pillar-footprints",
+  "blended-learning-cms",
+];
 
 export default function AdminLayout({ onExitAdmin }) {
   const router = useRouter();
@@ -2914,9 +2919,9 @@ export default function AdminLayout({ onExitAdmin }) {
 
   const [homeMenuOpen, setHomeMenuOpen] = useState(true);
   const [aboutMenuOpen, setAboutMenuOpen] = useState(true);
+  const [aimsMenuOpen, setAimsMenuOpen] = useState(true);
   const [eventMenuOpen, setEventMenuOpen] = useState(true);
 
-  const [campusConnectMenuOpen, setCampusConnectMenuOpen] = useState(true);
   const [publicationMenuOpen, setPublicationMenuOpen] = useState(true);
   const [membershipMenuOpen, setMembershipMenuOpen] = useState(true);
   const [membershipDirectoryOpen, setMembershipDirectoryOpen] = useState(true);
@@ -2983,24 +2988,17 @@ export default function AdminLayout({ onExitAdmin }) {
       setAboutMenuOpen(true);
     }
 
+    // Aims & Objectives section
+    if (AIMS_TABS.includes(urlTab)) {
+      setAimsMenuOpen(true);
+    }
+
     // Events section
     if (["add-event", "all-events"].includes(urlTab)) {
       setEventMenuOpen(true);
     }
 
 
-
-    // Campus Connect section
-    if (
-      [
-        "add-campus-event",
-        "all-campus-events",
-        "add-pillar-footprint",
-        "all-pillar-footprints",
-      ].includes(urlTab)
-    ) {
-      setCampusConnectMenuOpen(true);
-    }
 
     // Publications section
     if (
@@ -3116,16 +3114,9 @@ export default function AdminLayout({ onExitAdmin }) {
 
 
 
-    // Campus Connect section
-    if (
-      [
-        "add-campus-event",
-        "all-campus-events",
-        "add-pillar-footprint",
-        "all-pillar-footprints",
-      ].includes(tab)
-    ) {
-      setCampusConnectMenuOpen(true);
+    // Aims & Objectives section
+    if (AIMS_TABS.includes(tab)) {
+      setAimsMenuOpen(true);
     }
 
     // Publications section
@@ -3199,14 +3190,14 @@ export default function AdminLayout({ onExitAdmin }) {
       ========================================== */}
 
       <aside
-        className={`bg-[#F8FAFC] text-white border-r border-white/10 transition-all duration-300 z-40 flex flex-col justify-between ${sidebarWidthClass} fixed top-0 bottom-0 left-0 ${mobileSidebarOpen
+        className={`bg-[#F8FAFC] text-white border-r border-gray-200 transition-all duration-300 z-40 flex flex-col justify-between ${sidebarWidthClass} fixed top-0 bottom-0 left-0 ${mobileSidebarOpen
           ? "translate-x-0"
           : "-translate-x-full md:translate-x-0"
           }`}
       >
         <div className="p-4 space-y-6 overflow-y-auto max-h-[calc(100vh-80px)]">
           {/* Brand Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-white/10 relative">
+          <div className="flex items-center justify-between pb-4 border-b border-gray-200 relative">
             <div className="flex items-center gap-3 overflow-hidden">
               <div className="w-10 h-10 rounded-xl bg-[#E25238] text-white flex items-center justify-center shrink-0 shadow-md">
                 <Cpu className="w-5 h-5" />
@@ -3255,7 +3246,7 @@ export default function AdminLayout({ onExitAdmin }) {
               onClick={() => handleNavigate("dashboard")}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${currentTab === "dashboard"
                 ? "bg-[#E25238] text-white shadow-md"
-                : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                : "text-gray-500 hover:bg-gray-100 hover:text-[#FF6B55]"
                 }`}
             >
               <LayoutDashboard className="w-4 h-4 shrink-0" />
@@ -3267,7 +3258,7 @@ export default function AdminLayout({ onExitAdmin }) {
               onClick={() => handleNavigate("form-submissions")}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${currentTab === "form-submissions"
                 ? "bg-[#E25238] text-white shadow-md"
-                : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                : "text-gray-500 hover:bg-gray-100 hover:text-[#FF6B55]"
                 }`}
             >
               <Users className="w-4 h-4 shrink-0" />
@@ -3291,7 +3282,7 @@ export default function AdminLayout({ onExitAdmin }) {
               onClick={() => handleNavigate("contact-us-cms")}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${currentTab === "contact-us-cms"
                 ? "bg-[#E25238] text-white shadow-md"
-                : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                : "text-gray-500 hover:bg-gray-100 hover:text-[#FF6B55]"
                 }`}
             >
               <Phone className="w-4 h-4 shrink-0" />
@@ -3311,8 +3302,8 @@ export default function AdminLayout({ onExitAdmin }) {
                   "add-what-aia",
                   "all-what-aia",
                 ].includes(currentTab)
-                  ? "text-[#FF6B55] bg-white/5"
-                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  ? "text-[#FF6B55] bg-red-50"
+                  : "text-gray-500 hover:bg-gray-100 hover:text-[#FF6B55]"
                   }`}
               >
                 <div className="flex items-center gap-3">
@@ -3329,11 +3320,11 @@ export default function AdminLayout({ onExitAdmin }) {
               </button>
 
               {homeMenuOpen && !sidebarCollapsed && (
-                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
+                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-gray-200 ml-5 my-1">
                   <button
                     onClick={() => handleNavigate("add-banner")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-banner"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3343,7 +3334,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("all-banners")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-banners"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3354,7 +3345,7 @@ export default function AdminLayout({ onExitAdmin }) {
                     type="button"
                     onClick={() => handleNavigate("all-smart-factory-videos")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-smart-factory-videos"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3362,7 +3353,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   </button>
                   {/* Manufacturers Self-Assessment CMS */}
 
-                  <div className="pt-2 mt-2 border-t border-white/10">
+                  <div className="pt-2 mt-2 border-t border-gray-200">
                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
                       Manufacturers Self-Assessment
                     </span>
@@ -3372,7 +3363,7 @@ export default function AdminLayout({ onExitAdmin }) {
                     type="button"
                     onClick={() => handleNavigate("manage-self-assessment")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "manage-self-assessment"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3385,7 +3376,7 @@ export default function AdminLayout({ onExitAdmin }) {
                       handleNavigate("all-self-assessment-submissions")
                     }
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-self-assessment-submissions"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3395,7 +3386,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("add-what-aia")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-what-aia"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3405,7 +3396,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("all-what-aia")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-what-aia"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3415,7 +3406,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("slider-cms")}
                     className={`w-full rounded-lg px-2.5 py-1.5 text-left text-xs transition ${currentTab === "slider-cms"
-                      ? "bg-white/10 font-semibold text-[#FF6B55]"
+                      ? "bg-red-50 font-semibold text-[#FF6B55]"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3432,7 +3423,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("home-features-cms")}
                     className={`w-full rounded-lg px-3 py-2 text-left text-xs transition ${currentTab === "home-features-cms"
-                      ? "bg-white/10 font-semibold text-[#FF6B55]"
+                      ? "bg-red-50 font-semibold text-[#FF6B55]"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3443,7 +3434,7 @@ export default function AdminLayout({ onExitAdmin }) {
                     type="button"
                     onClick={() => handleNavigate("featured-highlights-cms")}
                     className={`w-full rounded-lg px-2.5 py-1.5 text-left text-xs transition ${currentTab === "featured-highlights-cms"
-                      ? "bg-white/10 font-semibold text-[#FF6B55]"
+                      ? "bg-red-50 font-semibold text-[#FF6B55]"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3453,7 +3444,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("iafsm-features-cms")}
                     className={`w-full rounded-lg px-3 py-2 text-left text-xs transition ${currentTab === "iafsm-features-cms"
-                      ? "bg-white/10 font-semibold text-[#FF6B55]"
+                      ? "bg-red-50 font-semibold text-[#FF6B55]"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3480,8 +3471,8 @@ export default function AdminLayout({ onExitAdmin }) {
                   "about-aia-why-join-cms",
                   "sticky-stack-about-cms",
                 ].includes(currentTab)
-                  ? "text-[#FF6B55] bg-white/5"
-                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  ? "text-[#FF6B55] bg-red-50"
+                  : "text-gray-500 hover:bg-gray-100 hover:text-[#FF6B55]"
                   }`}
               >
                 <div className="flex items-center gap-3">
@@ -3498,11 +3489,11 @@ export default function AdminLayout({ onExitAdmin }) {
               </button>
 
               {aboutMenuOpen && !sidebarCollapsed && (
-                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
+                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-gray-200 ml-5 my-1">
                   <button
                     onClick={() => handleNavigate("about-aia-slider-cms")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "about-aia-slider-cms"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3512,7 +3503,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("about-aia-slider-2-cms")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "about-aia-slider-2-cms"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3522,7 +3513,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("about-aia-why-join-cms")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "about-aia-why-join-cms"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3533,14 +3524,14 @@ export default function AdminLayout({ onExitAdmin }) {
                     type="button"
                     onClick={() => handleNavigate("sticky-stack-about-cms")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "sticky-stack-about-cms"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
                     About Sticky Stack CMS
                   </button>
 
-                  <div className="pt-1.5 pb-1 border-t border-white/10">
+                  <div className="pt-1.5 pb-1 border-t border-gray-200">
                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
                       Council Leadership
                     </span>
@@ -3549,7 +3540,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("add-council")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-council"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3559,14 +3550,14 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("all-council")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-council"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
                     All Council Members
                   </button>
 
-                  <div className="pt-1.5 pb-1 border-t border-white/10">
+                  <div className="pt-1.5 pb-1 border-t border-gray-200">
                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
                       Past Leadership
                     </span>
@@ -3575,7 +3566,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("add-past-president")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-past-president"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3585,14 +3576,44 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("all-past-presidents")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-past-presidents"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
                     All Past Presidents
                   </button>
+                </div>
+              )}
+            </div>
 
-                  <div className="pt-1.5 pb-1 border-t border-white/10">
+            {/* ==========================================
+                AIMS & OBJECTIVES SECTION
+            ========================================== */}
+
+            <div>
+              <button
+                onClick={() => setAimsMenuOpen(!aimsMenuOpen)}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${AIMS_TABS.includes(currentTab)
+                  ? "text-[#FF6B55] bg-red-50"
+                  : "text-gray-500 hover:bg-gray-100 hover:text-[#FF6B55]"
+                  }`}
+              >
+                <div className="flex items-center gap-3">
+                  <Target className="w-4 h-4 shrink-0" />
+                  {!sidebarCollapsed && <span>Aims &amp; Objectives</span>}
+                </div>
+
+                {!sidebarCollapsed &&
+                  (aimsMenuOpen ? (
+                    <ChevronUp className="w-3.5 h-3.5 text-gray-400" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
+                  ))}
+              </button>
+
+              {aimsMenuOpen && !sidebarCollapsed && (
+                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-gray-200 ml-5 my-1">
+                  <div className="pb-1">
                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
                       Pillar Footprints
                     </span>
@@ -3601,7 +3622,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("add-pillar-footprint")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-pillar-footprint"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3611,11 +3632,27 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("all-pillar-footprints")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-pillar-footprints"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
                     Show All Pillar Footprints
+                  </button>
+
+                  <div className="pt-1.5 pb-1 border-t border-gray-200">
+                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
+                      Blended Learning
+                    </span>
+                  </div>
+
+                  <button
+                    onClick={() => handleNavigate("blended-learning-cms")}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "blended-learning-cms"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
+                      : "text-gray-400 hover:text-[#FF6B55]"
+                      }`}
+                  >
+                    Blended Learning CMS
                   </button>
                 </div>
               )}
@@ -3634,8 +3671,8 @@ export default function AdminLayout({ onExitAdmin }) {
                   "membership-slider-cms",
                   "membership-why-join-cms",
                 ].includes(currentTab)
-                  ? "text-[#FF6B55] bg-white/5"
-                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  ? "text-[#FF6B55] bg-red-50"
+                  : "text-gray-500 hover:bg-gray-100 hover:text-[#FF6B55]"
                   }`}
               >
                 <div className="flex items-center gap-3">
@@ -3652,7 +3689,7 @@ export default function AdminLayout({ onExitAdmin }) {
               </button>
 
               {membershipMenuOpen && !sidebarCollapsed && (
-                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
+                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-gray-200 ml-5 my-1">
                   <div>
                     <button
                       type="button"
@@ -3660,7 +3697,7 @@ export default function AdminLayout({ onExitAdmin }) {
                         setMembershipDirectoryOpen(!membershipDirectoryOpen)
                       }
                       className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition ${["add-member", "all-members"].includes(currentTab)
-                        ? "text-[#FF6B55] font-semibold bg-white/10"
+                        ? "text-[#FF6B55] font-semibold bg-red-50"
                         : "text-gray-400 hover:text-[#FF6B55]"
                         }`}
                     >
@@ -3674,11 +3711,11 @@ export default function AdminLayout({ onExitAdmin }) {
                     </button>
 
                     {membershipDirectoryOpen && (
-                      <div className="ml-3 mt-1 pl-3 space-y-1 border-l border-white/10">
+                      <div className="ml-3 mt-1 pl-3 space-y-1 border-l border-gray-200">
                         <button
                           onClick={() => handleNavigate("add-member")}
                           className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-member"
-                            ? "text-[#FF6B55] font-semibold bg-white/10"
+                            ? "text-[#FF6B55] font-semibold bg-red-50"
                             : "text-gray-400 hover:text-[#FF6B55]"
                             }`}
                         >
@@ -3688,7 +3725,7 @@ export default function AdminLayout({ onExitAdmin }) {
                         <button
                           onClick={() => handleNavigate("all-members")}
                           className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-members"
-                            ? "text-[#FF6B55] font-semibold bg-white/10"
+                            ? "text-[#FF6B55] font-semibold bg-red-50"
                             : "text-gray-400 hover:text-[#FF6B55]"
                             }`}
                         >
@@ -3701,7 +3738,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("membership-slider-cms")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "membership-slider-cms"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3711,7 +3748,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("membership-why-join-cms")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "membership-why-join-cms"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3727,8 +3764,8 @@ export default function AdminLayout({ onExitAdmin }) {
                   [
                     "slider-cms"
                   ].includes(currentTab)
-                    ? "text-[#FF6B55] bg-white/5"
-                    : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                    ? "text-[#FF6B55] bg-red-50"
+                    : "text-gray-500 hover:bg-gray-100 hover:text-[#FF6B55]"
                 }`}
               >
                 
@@ -3747,10 +3784,10 @@ export default function AdminLayout({ onExitAdmin }) {
               </button>
 
                     {aimsObjectiveMenuOpen && !sidebarCollapsed && (
-                 <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
+                 <div className="pl-9 pr-2 py-1 space-y-1 border-l border-gray-200 ml-5 my-1">
                    <button
                      onClick={() => handleNavigate("aims-objectives-slider-cms")}
-                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "membership-slider-cms" ? "text-[#FF6B55] font-semibold bg-white/10" : "text-gray-400 hover:text-[#FF6B55]"}`}
+                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "membership-slider-cms" ? "text-[#FF6B55] font-semibold bg-red-50" : "text-gray-400 hover:text-[#FF6B55]"}`}
                    >
                      Slider CMS
                    </button>
@@ -3772,8 +3809,8 @@ export default function AdminLayout({ onExitAdmin }) {
                   "add-conversation",
                   "all-conversations",
                 ].includes(currentTab)
-                  ? "text-[#FF6B55] bg-white/5"
-                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  ? "text-[#FF6B55] bg-red-50"
+                  : "text-gray-500 hover:bg-gray-100 hover:text-[#FF6B55]"
                   }`}
               >
                 <div className="flex items-center gap-3">
@@ -3791,13 +3828,13 @@ export default function AdminLayout({ onExitAdmin }) {
 
               {/* All Industry Insight submenu items are inside this block */}
               {industryInsightMenuOpen && !sidebarCollapsed && (
-                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
+                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-gray-200 ml-5 my-1">
                   <button
                     onClick={() =>
                       handleNavigate("industry-insight-slider-cms")
                     }
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "industry-insight-slider-cms"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3808,7 +3845,7 @@ export default function AdminLayout({ onExitAdmin }) {
                     type="button"
                     onClick={() => handleNavigate("sticky-stack-industry-cms")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "sticky-stack-industry-cms"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3816,7 +3853,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   </button>
 
                   {/* Conversations CMS */}
-                  <div className="pt-2 mt-2 border-t border-white/10">
+                  <div className="pt-2 mt-2 border-t border-gray-200">
                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
                       Conversations CMS
                     </span>
@@ -3826,7 +3863,7 @@ export default function AdminLayout({ onExitAdmin }) {
                     type="button"
                     onClick={() => handleNavigate("add-conversation")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-conversation"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3840,7 +3877,7 @@ export default function AdminLayout({ onExitAdmin }) {
                     type="button"
                     onClick={() => handleNavigate("all-conversations")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-conversations"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3858,8 +3895,8 @@ export default function AdminLayout({ onExitAdmin }) {
               <button
                 onClick={() => setTalentConnectMenuOpen(!talentConnectMenuOpen)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${currentTab === "talent-connect-slider-cms"
-                  ? "text-[#FF6B55] bg-white/5"
-                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  ? "text-[#FF6B55] bg-red-50"
+                  : "text-gray-500 hover:bg-gray-100 hover:text-[#FF6B55]"
                   }`}
               >
                 <div className="flex items-center gap-3">
@@ -3876,11 +3913,11 @@ export default function AdminLayout({ onExitAdmin }) {
               </button>
 
               {talentConnectMenuOpen && !sidebarCollapsed && (
-                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
+                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-gray-200 ml-5 my-1">
                   <button
                     onClick={() => handleNavigate("talent-connect-slider-cms")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "talent-connect-slider-cms"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3898,8 +3935,8 @@ export default function AdminLayout({ onExitAdmin }) {
               <button
                 onClick={() => setEventMenuOpen(!eventMenuOpen)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${["add-event", "all-events"].includes(currentTab)
-                  ? "text-[#FF6B55] bg-white/5"
-                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  ? "text-[#FF6B55] bg-red-50"
+                  : "text-gray-500 hover:bg-gray-100 hover:text-[#FF6B55]"
                   }`}
               >
                 <div className="flex items-center gap-3">
@@ -3916,11 +3953,11 @@ export default function AdminLayout({ onExitAdmin }) {
               </button>
 
               {eventMenuOpen && !sidebarCollapsed && (
-                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
+                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-gray-200 ml-5 my-1">
                   <button
                     onClick={() => handleNavigate("add-event")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-event"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -3930,68 +3967,12 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("all-events")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-events"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
                     All Events
                   </button>
-                </div>
-              )}
-            </div>
-
-            {/* ==========================================
-                CAMPUS CONNECT SECTION
-            ========================================== */}
-
-            <div>
-              <button
-                onClick={() => setCampusConnectMenuOpen(!campusConnectMenuOpen)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${[
-                  "add-campus-event",
-                  "all-campus-events",
-                  "add-pillar-footprint",
-                  "all-pillar-footprints",
-                ].includes(currentTab)
-                  ? "text-[#FF6B55] bg-white/5"
-                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
-                  }`}
-              >
-                <div className="flex items-center gap-3">
-                  <GraduationCap className="w-4 h-4 shrink-0 text-[#FF6B55]" />
-                  {!sidebarCollapsed && <span>Campus Connect</span>}
-                </div>
-
-                {!sidebarCollapsed &&
-                  (campusConnectMenuOpen ? (
-                    <ChevronUp className="w-3.5 h-3.5 text-gray-400" />
-                  ) : (
-                    <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
-                  ))}
-              </button>
-
-              {campusConnectMenuOpen && !sidebarCollapsed && (
-                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
-                  <button
-                    onClick={() => handleNavigate("add-campus-event")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-campus-event"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    Add Campus Event
-                  </button>
-
-                  <button
-                    onClick={() => handleNavigate("all-campus-events")}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-campus-events"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
-                      : "text-gray-400 hover:text-[#FF6B55]"
-                      }`}
-                  >
-                    Show All Events
-                  </button>
-
                 </div>
               )}
             </div>
@@ -4010,8 +3991,8 @@ export default function AdminLayout({ onExitAdmin }) {
                   "add-news",
                   "all-news",
                 ].includes(currentTab)
-                  ? "text-[#FF6B55] bg-white/5"
-                  : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                  ? "text-[#FF6B55] bg-red-50"
+                  : "text-gray-500 hover:bg-gray-100 hover:text-[#FF6B55]"
                   }`}
               >
                 <div className="flex items-center gap-3">
@@ -4028,11 +4009,11 @@ export default function AdminLayout({ onExitAdmin }) {
               </button>
 
               {publicationMenuOpen && !sidebarCollapsed && (
-                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-white/10 ml-5 my-1">
+                <div className="pl-9 pr-2 py-1 space-y-1 border-l border-gray-200 ml-5 my-1">
                   <button
                     onClick={() => handleNavigate("all-entries")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-entries"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -4040,7 +4021,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   </button>
 
                   {/* Articles CMS */}
-                  <div className="pt-2 mt-2 border-t border-white/10">
+                  <div className="pt-2 mt-2 border-t border-gray-200">
                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
                       Articles CMS
                     </span>
@@ -4049,7 +4030,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("add-article")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-article"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -4059,7 +4040,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("all-articles")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-articles"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -4067,7 +4048,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   </button>
 
                   {/* News CMS */}
-                  <div className="pt-2 mt-2 border-t border-white/10">
+                  <div className="pt-2 mt-2 border-t border-gray-200">
                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider pl-1">
                       News CMS
                     </span>
@@ -4076,7 +4057,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("add-news")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "add-news"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -4086,7 +4067,7 @@ export default function AdminLayout({ onExitAdmin }) {
                   <button
                     onClick={() => handleNavigate("all-news")}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition ${currentTab === "all-news"
-                      ? "text-[#FF6B55] font-semibold bg-white/10"
+                      ? "text-[#FF6B55] font-semibold bg-red-50"
                       : "text-gray-400 hover:text-[#FF6B55]"
                       }`}
                   >
@@ -4099,10 +4080,11 @@ export default function AdminLayout({ onExitAdmin }) {
         </div>
 
         {/* Sidebar Footer */}
-        <div className="p-4 border-t border-white/10">
+        <div className="p-4 border-t border-gray-200">
           <button
             onClick={handleViewWebsite}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-[#E25238] transition shadow-sm"
+            title="View Live Website"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#E25238] hover:bg-[#C8432B] transition shadow-sm"
           >
             <Globe className="w-4 h-4 text-white shrink-0" />
             {!sidebarCollapsed && <span>View Live Website</span>}
@@ -4174,6 +4156,17 @@ export default function AdminLayout({ onExitAdmin }) {
 
             {/* Contact Us CMS */}
             {currentTab === "contact-us-cms" && <ManageContactDetails />}
+
+            {/* Aims & Objectives: Blended Learning */}
+            {currentTab === "blended-learning-cms" && (
+              <ManageContentSection
+                pageKey="aims-objectives"
+                sectionKey="blended-learning"
+                title="Blended Learning"
+                description="Edit the Blended Learning section on the Aims & Objectives page."
+                pageUrl="/about/aims-objectives"
+              />
+            )}
 
             {/* Home Banner */}
             {currentTab === "add-banner" && (
@@ -4367,15 +4360,6 @@ export default function AdminLayout({ onExitAdmin }) {
 
             {currentTab === "all-events" && (
               <AllEvents onNavigate={handleNavigate} />
-            )}
-
-            {/* Campus Connect */}
-            {currentTab === "add-campus-event" && (
-              <AddCampusEvent onNavigate={handleNavigate} />
-            )}
-
-            {currentTab === "all-campus-events" && (
-              <AllCampusEvents onNavigate={handleNavigate} />
             )}
 
             {/* Pillar Footprints */}

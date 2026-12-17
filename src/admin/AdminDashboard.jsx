@@ -206,7 +206,6 @@ import {
   Layers,
   ArrowUpRight,
   Database,
-  GraduationCap,
   FileText,
   BookOpen,
   Newspaper,
@@ -377,14 +376,6 @@ export default function AdminDashboard({ onNavigate }) {
       iconColor: "text-amber-600",
       tab: "all-pillar-footprints",
     },
-    {
-      title: "Campus Connect Events",
-      value: stats.campusEvents,
-      icon: GraduationCap,
-      iconBg: "bg-teal-50",
-      iconColor: "text-teal-600",
-      tab: "all-campus-events",
-    },
   ];
 
   const submissionCards = [
@@ -454,8 +445,8 @@ export default function AdminDashboard({ onNavigate }) {
           </h1>
 
           <p className="text-sm text-blue-100 max-w-xl leading-relaxed">
-            Manage your Articles, News, Events, Member Directory, Hero Banners,
-            Campus Connect and Form Submissions in real-time.
+            Manage your Articles, News, Events, Member Directory, Hero Banners
+            and Form Submissions in real-time.
           </p>
         </div>
 

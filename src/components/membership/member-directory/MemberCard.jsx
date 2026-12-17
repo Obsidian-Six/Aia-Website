@@ -24,10 +24,6 @@ export default function MemberCard({ member }) {
           <h3 className="text-xs font-semibold leading-relaxed text-[#243247] transition-colors group-hover:text-[#E87565] sm:text-sm">
             {member.name}
           </h3>
-
-          <p className="mt-1 text-[10px] leading-relaxed text-gray-500 sm:text-[11px]">
-            {member.category}
-          </p>
         </div>
 
         <ArrowUpRight

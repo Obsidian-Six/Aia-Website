@@ -282,7 +282,6 @@ function MemberCard({ member }) {
     member.location ||
     member.city ||
     member.address ||
-    member.category ||
     "";
 
   const detailUrl = member.slug
