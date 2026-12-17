@@ -227,7 +227,7 @@ export default function PublicationDetailLayout({
   registrationLoading = false,
 
   // AIA contribution email
-  contributionEmail = "aiateam@gmail.com",
+  contributionEmail = "director@aia-india.org",
 }) {
   const [helpful, setHelpful] = useState(null);
   const [comment, setComment] = useState("");

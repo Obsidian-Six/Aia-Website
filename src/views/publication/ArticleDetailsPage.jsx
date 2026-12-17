@@ -369,8 +369,10 @@ import {
 } from "../../services/api";
 
 import PublicationDetailLayout from "../../components/PublicationDetailLayout";
+import useContactEmail from "@/hooks/useContactEmail";
 
 export default function ArticleDetailsPage() {
+  const contactEmail = useContactEmail();
   const { slug } = useParams();
   const router = useRouter();
   const contentRef = useRef(null);
@@ -647,7 +649,7 @@ export default function ArticleDetailsPage() {
         onRegisterReader={handleReaderRegistration}
         registrationLoading={registrationLoading}
 
-        contributionEmail="aiateam@gmail.com"
+        contributionEmail={contactEmail}
       />
     </div>
   );

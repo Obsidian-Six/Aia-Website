@@ -358,6 +358,7 @@
 // }
 
 import React, { useEffect, useState } from "react";
+import useContactEmail from "@/hooks/useContactEmail";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -429,6 +430,7 @@ const navigation = [
 
 export default function Navbar() {
   const pathname = usePathname() || "/";
+  const contactEmail = useContactEmail();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileDropdown, setMobileDropdown] = useState(null);
@@ -515,11 +517,11 @@ export default function Navbar() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 sm:px-8 lg:px-12">
 
           <a
-            href="mailto:info@aia.org"
+            href={`mailto:${contactEmail}`}
             className="flex items-center gap-2 text-[11px] text-gray-300 transition hover:text-white"
           >
             <Mail size={14} />
-            <span>info@aia.org</span>
+            <span>{contactEmail}</span>
           </a>
 
           <div className="flex items-center gap-3 sm:gap-4">
@@ -547,7 +549,7 @@ export default function Navbar() {
 
 
               <Link
-  href="mailto:aiaautomation@gmail.com"
+  href={`mailto:${contactEmail}`}
   target="_blank"
   rel="noreferrer"
   aria-label="Send an email"
