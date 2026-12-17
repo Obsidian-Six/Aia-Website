@@ -7,110 +7,112 @@ const LAST_UPDATED = "December 2026";
 
 const policySections = [
   {
-    id: "overview",
-    title: "1. Overview",
+    id: "introduction",
+    title: "1. Introduction",
     paragraphs: [
-      "Automation Industry Association (\"AIA\", \"we\", \"our\", or \"us\") is committed to protecting the privacy and personal information of our members, event attendees, industry readers, students, and website visitors.",
-      "This Privacy Policy explains how we collect, use, store, and safeguard information when you browse our website, submit enquiry or membership forms, participate in self-assessments, or access protected publications and event resources.",
+      'The Automation Industry Association ("AIA", "we", "us") respects your privacy and handles personal information responsibly. This Policy explains what we collect through our website, forms and online activities, why we collect it, how we use and share it, and your choices. It applies to website visitors, people who contact us, member organisations and their representatives, event participants, speakers, office bearers, experts, and people who submit forms or download publications. A specific notice on a form or event registration page applies alongside it.',
+      "AIA's legal and trade name is Automation Industry Association, with its principal place of business at B-1, Panchsheel Enclave, New Delhi 110017. This Policy is written for AIA's activities in India and is governed by Indian law (Section 10).",
     ],
   },
   {
-    id: "information-collected",
-    title: "2. Information We Collect",
+    id: "information-we-collect",
+    title: "2. Information we collect",
     paragraphs: [
-      "We collect information that you voluntarily provide when interacting with AIA services and forms, as well as limited technical information necessary to keep the platform secure and reliable.",
+      "What we collect depends on how you interact with AIA; we do not collect every category from every visitor. The website currently includes the Connect with AIA form, contact and enquiry forms, event registration forms, newsletter subscription forms, and forms used to request or download publications, brochures and other resources. The information requested depends on the purpose of each form and may include contact, professional and organisation details, together with any other information voluntarily submitted. AIA uses this information to respond to enquiries, manage registrations, provide requested resources and communicate association updates.",
+      "Information you provide directly:",
     ],
     bullets: [
-      {
-        label: "Enquiry & Membership Forms:",
-        text: "Name, organization name, designation, email address, phone number, GSTIN (where applicable), and message details submitted via Contact Us, Membership, Campus Connect, Talent Connect, Samarth Community, and general enquiry forms.",
-      },
-      {
-        label: "Protected Resource & Brochure Downloads:",
-        text: "Name, phone number, email address, and enquiry message submitted to access event brochures, post-event session presentations, gallery documents, or sample resources.",
-      },
-      {
-        label: "Industry Insights & Self-Assessments:",
-        text: "Reader registration details, article feedback comments, and responses submitted through the Manufacturers Self-Assessment tool.",
-      },
-      {
-        label: "Technical & Log Information:",
-        text: "IP address, browser type, device information, and request timestamps processed automatically for security, rate-limiting, and performance diagnostics.",
-      },
+      { label: "Contact and identity details:", text: "name, email, telephone, designation, job title, organisation, and the contents of any message or enquiry." },
+      { label: "Organisation and membership details:", text: "company name, address, website, industry or category, technology and service streams, business activities and other membership or member-profile form information." },
+      { label: "Professional profile information:", text: "biographies, expertise, roles, photographs, nominations, committee or council positions, and details of current or former office bearers, speakers, experts or representatives." },
+      { label: "Event and download information:", text: "registrations, attendance, speaker details, dietary or accessibility requests (if asked), event communications, and the fields requested before you access a brochure, report, presentation or publication." },
+      { label: "Anything else:", text: "you voluntarily submit through a form, email, survey or other online interaction." },
+    ],
+    extraParagraphs: [
+      "Collected automatically. When you visit the website we may collect your IP address, browser and device type, operating system, approximate location from network information, pages viewed, referring pages, date and time, clicks, scrolling, and diagnostic or performance data, using cookies and similar technologies. What is collected depends on your browser settings, the website's technologies and your cookie choices.",
+      "From other sources. AIA may receive professional or organisational information from member organisations, authorised representatives, event organisers, nominations or public professional sources, where relevant to association activities. Where practical, we verify it before publishing it.",
+    ],
+  },
+  {
+    id: "public-profiles",
+    title: "3. Public profiles and event photographs",
+    paragraphs: [
+      "AIA may publish information about member organisations and nominated individuals in its member directory, leadership pages, council or committee listings, event pages, speaker profiles and publications. A profile may include an organisation's name, business description, category, location, website and logo, and the name, designation, role, photograph, biography or professional contact details of a nominated representative, expert, speaker, office bearer or president. AIA publishes only information that has been authorised, after confirmation or approval from the relevant organisation or individual. Public information can be seen by anyone and may be copied, indexed by search engines or shared; AIA cannot control independent copies or cached versions.",
+      "If a profile is inaccurate, outdated or should no longer be shown, contact us (Section 10). We will review the request and, where appropriate, correct or remove it, subject to legal and record-keeping requirements.",
+      "Event photographs and recordings. AIA may photograph or record audio or video at its events and publish them on the website, social media and in publications to report on and promote its activities. AIA provides on-site notification at events regarding photography and recordings. If you do not wish to appear in published event media, or want an image removed, contact us (Section 10).",
     ],
   },
   {
     id: "how-we-use",
-    title: "3. How We Use Your Information",
-    paragraphs: [
-      "AIA uses collected information strictly to deliver association services, respond to requests, and manage events and member programs:",
-    ],
+    title: "4. How we use information",
+    paragraphs: ["AIA uses personal information:"],
     bullets: [
-      {
-        label: "Responding to Requests:",
-        text: "Contacting you regarding membership applications, event participation, collaborations, and support enquiries.",
-      },
-      {
-        label: "Document & Resource Access:",
-        text: "Verifying access eligibility and delivering requested brochures, post-event PDFs/presentations, and gated articles.",
-      },
-      {
-        label: "Internal Operations & Reporting:",
-        text: "Recording submissions in AIA administrative dashboards and synchronized spreadsheets, and sending transactional confirmation emails.",
-      },
-      {
-        label: "Platform Integrity:",
-        text: "Preventing abuse, unauthorized access, and automated spam submissions across public endpoints.",
-      },
+      { label: "", text: "To respond to enquiries, requests and feedback." },
+      { label: "", text: "To assess and administer membership applications, which AIA handles through its own process outside the website (Section 6), and to maintain member records and approved directory entries and profiles." },
+      { label: "", text: "To organise conferences, seminars, workshops, training, webinars and meetings, and to send event details, confirmations, changes and follow-up material." },
+      { label: "", text: "To send newsletters, invitations and association updates to people who have subscribed or where the law permits. Visitors can subscribe through the newsletter subscription form on the website by submitting their email address. Subscribers may unsubscribe from future communications by contacting AIA directly and requesting removal from the mailing list (Section 8)." },
+      { label: "", text: "To provide the publications, brochures, reports and other resources you request." },
+      { label: "", text: "To operate, secure and improve the website, forms, content, accessibility and user experience, including through analytics and behavioural analysis." },
+      { label: "", text: "To keep administrative, governance, membership and audit records, comply with law, respond to lawful requests, enforce AIA's rights, and detect or prevent misuse, fraud or security incidents." },
+    ],
+    extraParagraphs: [
+      "AIA will not use personal information for a materially different purpose without appropriate notice and, where required, consent or another valid legal basis.",
     ],
   },
   {
-    id: "cookies-storage",
-    title: "4. Cookies & Session Tokens",
+    id: "cookies-analytics",
+    title: "5. Cookies, analytics and third-party services",
     paragraphs: [
-      "Our website uses strictly functional cookies and browser storage tokens rather than third-party advertising trackers:",
+      "The website uses cookies and similar technologies, set by AIA or third parties, for essential functions, preferences, traffic measurement and performance. The website uses Microsoft Clarity and Google Analytics, and includes or links to Google Maps, YouTube and LinkedIn. These services may collect technical, usage and interaction information as described below and under their respective privacy policies.",
+      "Microsoft Clarity. AIA uses Microsoft Clarity, a behavioural analytics service, to understand how visitors use the website and improve its design and usability. Clarity may use cookies to collect pages visited, clicks, mouse movements, scrolling, navigation patterns, device and browser information and interaction events, and may produce heatmaps and session recordings. A session recording redraws the page and visitor interactions rather than recording the visitor on video. AIA configures Clarity to mask information entered into forms and other sensitive content, and this masking has been configured and tested. Microsoft handles Clarity data under its own terms, including the Microsoft Privacy Statement, the Clarity FAQ and its privacy disclosure guidance.",
+      "Google Analytics. AIA uses Google Analytics to understand traffic and usage, such as pages viewed, how visitors arrive and how the website performs. It may use cookies or similar technologies and is subject to Google's terms: see the Google Privacy Policy and Google Analytics information.",
+      "Google Maps, YouTube and LinkedIn. When their content loads or you interact with it, these services may collect information directly from your browser or device, such as IP address, device or browser details and interaction data. They operate under their own policies and AIA does not control their practices: see the Google Privacy Policy above, YouTube privacy information and the LinkedIn Privacy Policy.",
+      "Cookie choices. AIA provides a cookie notice that allows visitors to accept, reject or customise their cookie preferences. Visitors can manage or update their preferences through the website's cookie settings. Non-essential cookies and tracking are activated in accordance with the visitor's selected preferences. Cookie consent preferences are retained for a period of 180 days.",
     ],
+  },
+  {
+    id: "how-we-share",
+    title: "6. How we share information",
+    paragraphs: ["AIA does not sell personal information as a standalone commercial product. We may share it with:"],
     bullets: [
-      {
-        label: "Download & Reader Access Cookies:",
-        text: "HTTP-only security cookies (such as brochure, event resource, and article access tokens) remember that you have already completed an access form so you do not need to re-enter your details on every download.",
-      },
-      {
-        label: "Administrative Authentication:",
-        text: "Authorized AIA administrators use secure session tokens solely to manage website content inside the CMS.",
-      },
+      { label: "", text: "AIA personnel, office bearers, committees and authorised representatives who need it for association work." },
+      { label: "", text: "Service providers (website developers, hosting, IT support, email, event-management and analytics), who are expected to use it only for authorised purposes and keep it confidential and secure." },
+      { label: "", text: "Member organisations or event partners, where necessary for a membership, event or programme and disclosed." },
+      { label: "", text: "The public, where information is approved for a directory, leadership page, speaker profile, event listing or publication." },
+      { label: "", text: "Government authorities, regulators, courts or law-enforcement agencies, where required by law or to establish, exercise or defend legal rights." },
+      { label: "", text: "A successor in a restructuring, merger or transfer, with appropriate safeguards." },
     ],
   },
   {
-    id: "data-sharing",
-    title: "5. Data Sharing & Third-Party Services",
+    id: "retention-security",
+    title: "7. Data retention and security",
     paragraphs: [
-      "AIA does not sell, rent, or trade your personal information to third parties.",
-      "To operate this website and deliver requested documents, data may be processed by trusted infrastructure providers under appropriate security controls — including cloud database hosting, media and document storage, email delivery services, spreadsheet synchronization, and serverless web hosting.",
-      "Our site also contains links to external websites (such as YouTube video recordings, LinkedIn posts, and member company portals). Once you leave our website, those third-party sites are governed by their own privacy policies.",
+      "Retention. AIA keeps personal information only as long as reasonably necessary for the purposes in this Policy, including membership administration, events, enquiries, approved public profiles, legal and accounting obligations, disputes and AIA's legitimate interests. Periods vary by type of information. When it is no longer needed, AIA takes reasonable steps to delete, anonymise or securely dispose of it, unless the law requires or permits it to be retained. Cookie consent preferences are retained for 180 days.",
+      "Security. The AIA website is an informational and association platform and does not provide member login facilities. Website maintenance includes regular software updates and routine technical upkeep. AIA is responsible for handling personal information submitted through the website and for assessing and responding to privacy or security concerns, including notifying affected individuals and the relevant authority where required by applicable law.",
     ],
   },
   {
-    id: "security-retention",
-    title: "6. Data Security & Retention",
-    paragraphs: [
-      "We apply technical and organizational safeguards including HTTPS encryption in transit, signed HTTP-only access tokens, role-restricted administrative APIs, and authenticated storage for gated event documents.",
-      "We retain submitted enquiry, assessment, and membership records only for as long as needed to fulfill the purpose for which they were collected or to comply with association and legal requirements.",
+    id: "your-choices",
+    title: "8. Your choices and privacy rights",
+    paragraphs: ["Subject to applicable law and AIA's systems, you may contact us to:"],
+    bullets: [
+      { label: "", text: "Access information you gave AIA or ask how it is used, and correct inaccurate or incomplete information." },
+      { label: "", text: "Request deletion where it is no longer needed or the law provides that right." },
+      { label: "", text: "Withdraw consent where AIA relies on it. Withdrawal does not affect earlier processing, and AIA may keep information where the law or record-keeping requires." },
+      { label: "", text: "Nominate another person to exercise your rights if you die or cannot act, as the law provides." },
+      { label: "", text: "Unsubscribe from newsletters or update emails by contacting AIA directly and requesting removal from the mailing list." },
+      { label: "", text: "Raise a concern or grievance about how AIA handles personal information." },
+    ],
+    extraParagraphs: [
+      "AIA may verify your identity or authority first, especially for requests about a member organisation or another person's profile, and will respond within the period the law requires. Some requests may be limited by law. You can also manage cookies through the website's cookie settings and your browser.",
     ],
   },
   {
-    id: "your-rights",
-    title: "7. Your Rights & Choices",
+    id: "children-external",
+    title: "9. Children and external websites",
     paragraphs: [
-      "You may contact AIA at any time to request access to the personal information you have submitted, ask us to correct inaccurate details, or request deletion of your enquiry records (subject to applicable legal or administrative obligations).",
-      "You can also clear or block cookies through your browser settings; however, blocking functional access cookies may require re-submitting a download form when accessing protected event documents or brochures.",
-    ],
-  },
-  {
-    id: "policy-updates",
-    title: "8. Changes to This Policy",
-    paragraphs: [
-      "AIA may update this Privacy Policy periodically to reflect changes in our website features, services, or legal obligations. Any updates will be posted on this page with a revised update date.",
+      "Children. AIA's website and activities are mainly for businesses, professionals and other adults, and AIA does not knowingly collect children's personal information through its general forms. If we learn that a child's information was collected without authorisation, we will review it and take appropriate steps.",
+      "External websites and social media. The website may link to third-party websites and social media pages. Once you follow a link, that site's privacy practices apply and AIA is not responsible for them. AIA may also share member, speaker or event information on its own social media channels, with the relevant approvals.",
     ],
   },
 ];
@@ -173,7 +175,7 @@ export default function PrivacyPolicyPage() {
                     href="#contact-privacy"
                     className="block rounded-md px-2 py-1 text-slate-600 transition-colors hover:bg-[#FFF1EE] hover:text-[#C9452E]"
                   >
-                    9. Contact Us
+                    10. Contact, Changes &amp; Applicable Law
                   </a>
                 </li>
               </ul>
@@ -204,21 +206,31 @@ export default function PrivacyPolicyPage() {
 
                 {section.bullets && (
                   <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
-                    {section.bullets.map((item) => (
-                      <li key={item.label} className="flex gap-2.5">
+                    {section.bullets.map((item, idx) => (
+                      <li key={item.label || idx} className="flex gap-2.5">
                         <span
                           className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E25238]"
                           aria-hidden="true"
                         />
                         <span>
-                          <strong className="font-semibold text-[#1E293B]">
-                            {item.label}{" "}
-                          </strong>
+                          {item.label && (
+                            <strong className="font-semibold text-[#1E293B]">
+                              {item.label}{" "}
+                            </strong>
+                          )}
                           {item.text}
                         </span>
                       </li>
                     ))}
                   </ul>
+                )}
+
+                {section.extraParagraphs && (
+                  <div className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+                    {section.extraParagraphs.map((paragraph, idx) => (
+                      <p key={idx}>{paragraph}</p>
+                    ))}
+                  </div>
                 )}
               </article>
             ))}

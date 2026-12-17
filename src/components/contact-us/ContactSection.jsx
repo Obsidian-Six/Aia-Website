@@ -19,20 +19,6 @@ const contactDetails = [
     value: "+91 011-41659981",
     href: "tel:+9101141659981",
   },
-  {
-    icon: MapPin,
-    title: "Office Pune",
-    description: "Come say hello at our office HQ.",
-    value: "100 Smith Street",
-    address: "Collingwood VIC 3066 AU",
-  },
-  {
-    icon: MapPin,
-    title: "Office Delhi",
-    description: "Come say hello at our office HQ.",
-    value: "100 Smith Street",
-    address: "Collingwood VIC 3066 AU",
-  },
 ];
 
 export default function ContactSection({ onSubmit }) {

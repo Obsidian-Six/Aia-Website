@@ -6,6 +6,7 @@ export const FORM_TYPES = [
   "aia-membership",
   "brochure-enquiry",
   "article-reader",
+  "newsletter",
 ];
 
 const googleSheetsSyncSchema = new mongoose.Schema(

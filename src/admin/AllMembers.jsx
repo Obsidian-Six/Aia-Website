@@ -526,10 +526,6 @@ export default function AllMembers({ onNavigate }) {
                   </th>
 
                   <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                    Category
-                  </th>
-
-                  <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wide text-gray-500">
                     Email
                   </th>
 
@@ -602,14 +598,6 @@ export default function AllMembers({ onNavigate }) {
 
                         </div>
 
-                      </td>
-
-                      {/* CATEGORY */}
-
-                      <td className="px-5 py-4">
-                        <span className="text-sm text-gray-600">
-                          {member.category || "—"}
-                        </span>
                       </td>
 
                       {/* EMAIL */}

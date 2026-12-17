@@ -168,6 +168,7 @@ import { Linkedin, ChevronUp } from "lucide-react";
 import Link from "next/link";
 import OptimizedImage from "@/components/common/OptimizedImage";
 import { openCookiePreferences } from "@/utils/cookieConsent";
+import NewsletterPopup, { openNewsletterPopup } from "@/components/common/NewsletterPopup";
 
 const footerLinks = [
   {
@@ -311,6 +312,16 @@ export default function Footer() {
               >
                 Cookie Preferences
               </button>
+              <span aria-hidden="true" className="text-white/40">
+                |
+              </span>
+              <button
+                type="button"
+                onClick={openNewsletterPopup}
+                className="text-white/85 transition-colors duration-300 hover:text-white hover:underline underline-offset-2"
+              >
+                Newsletter
+              </button>
             </div>
             <p className="text-xs font-normal tracking-wide text-white/75">
               Website Designed &amp; Developed by{" "}
@@ -350,6 +361,8 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      <NewsletterPopup />
+      <NewsletterPopup />
     </footer>
   );
 }

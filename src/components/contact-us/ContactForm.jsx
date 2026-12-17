@@ -186,8 +186,8 @@ export default function ContactForm({ onSubmit }) {
           } else {
             window.localStorage.removeItem(CONTACT_SUBMITTED_STORAGE_KEY);
           }
-        } else if (!cancelled) {
-          setEnquiryPromptMode("prompt");
+        } else {
+          window.localStorage.removeItem(CONTACT_SUBMITTED_STORAGE_KEY);
         }
       } catch {
         // Ignore storage or network errors
