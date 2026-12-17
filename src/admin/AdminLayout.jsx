@@ -2840,6 +2840,7 @@ import {
   BookOpen,
   BriefcaseBusiness,
   AudioLines,
+  Phone,
 } from "lucide-react";
 
 import AddHomeBanner from "./AddHomeBanner.jsx";
@@ -2883,6 +2884,7 @@ import AllConversations from "./AllConversations.jsx";
 import AllSelfAssessmentSubmissions from "./AllSelfAssessmentSubmissions.jsx";
 import ManageSelfAssessment from "./ManageSelfAssessment.jsx";
 import ManageFeaturedCompanyHighlights from "./ManageFeaturedCompanyHighlights.jsx";
+import ManageContactDetails from "./ManageContactDetails.jsx";
 
 export default function AdminLayout({ onExitAdmin }) {
   const router = useRouter();
@@ -3282,6 +3284,18 @@ export default function AdminLayout({ onExitAdmin }) {
             >
               <ImageIcon size={20} />
               {!sidebarCollapsed && <span>Page Hero CMS</span>}
+            </button>
+
+            {/* Contact Us CMS: email, phone numbers and addresses */}
+            <button
+              onClick={() => handleNavigate("contact-us-cms")}
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${currentTab === "contact-us-cms"
+                ? "bg-[#E25238] text-white shadow-md"
+                : "text-gray-500 hover:bg-white/5 hover:text-[#FF6B55]"
+                }`}
+            >
+              <Phone className="w-4 h-4 shrink-0" />
+              {!sidebarCollapsed && <span>Contact Us CMS</span>}
             </button>
 
             {/* ==========================================
@@ -4157,6 +4171,9 @@ export default function AdminLayout({ onExitAdmin }) {
 
             {/* Page Hero CMS */}
             {currentTab === "page-hero-cms" && <ManagePageHero />}
+
+            {/* Contact Us CMS */}
+            {currentTab === "contact-us-cms" && <ManageContactDetails />}
 
             {/* Home Banner */}
             {currentTab === "add-banner" && (

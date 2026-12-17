@@ -1,27 +1,55 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Mail, Phone, MapPin } from "lucide-react";
 import ContactForm from "./ContactForm";
 import OptimizedImage from "@/components/common/OptimizedImage";
 
-const contactDetails = [
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(/\/$/, "");
+
+const ICONS = { email: Mail, phone: Phone, address: MapPin };
+
+// Shown while the CMS data loads, or if the request fails.
+const FALLBACK_DETAILS = [
   {
-    icon: Mail,
+    _id: "fallback-email",
+    type: "email",
     title: "Email",
     description: "Our friendly team is here to help.",
     value: "director@aia-india.org",
-    href: "mailto:director@aia-india.org",
   },
   {
-    icon: Phone,
+    _id: "fallback-phone",
+    type: "phone",
     title: "Mobile",
-    description: "Mon–Fri from 8am to 5pm.",
+    description: "Mon–Fri from 10am to 5pm.",
     value: "+91 011-41659981",
-    href: "tel:+9101141659981",
   },
 ];
 
+const getHref = ({ type, value }) => {
+  if (type === "email") return `mailto:${value}`;
+  if (type === "phone") return `tel:${value.replace(/[^\d+]/g, "")}`;
+  return null;
+};
+
 export default function ContactSection({ onSubmit }) {
+  const [contactDetails, setContactDetails] = useState(FALLBACK_DETAILS);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${API_URL}/contact-details`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+      .then((result) => {
+        if (Array.isArray(result.data)) setContactDetails(result.data);
+      })
+      .catch((err) => {
+        if (!controller.signal.aborted) {
+          console.warn("Contact details: using fallback.", err);
+        }
+      });
+    return () => controller.abort();
+  }, []);
+
   return (
     <section
       id="contact-us"
@@ -60,10 +88,11 @@ export default function ContactSection({ onSubmit }) {
 
             <div className="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2">
               {contactDetails.map((item) => {
-                const Icon = item.icon;
+                const Icon = ICONS[item.type] || MapPin;
+                const href = getHref(item);
 
                 return (
-                  <div key={item.title}>
+                  <div key={item._id}>
                     <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-md bg-[#D92F1D] text-white">
                       <Icon size={19} strokeWidth={2} />
                     </div>
@@ -72,23 +101,22 @@ export default function ContactSection({ onSubmit }) {
                       {item.title}
                     </h3>
 
-                    <p className="mt-1.5 text-[11px] leading-relaxed text-gray-500">
-                      {item.description}
-                    </p>
+                    {item.description && (
+                      <p className="mt-1.5 text-[11px] leading-relaxed text-gray-500">
+                        {item.description}
+                      </p>
+                    )}
 
-                    <div className="mt-2 text-[12px] font-medium leading-relaxed text-[#D93C2D]">
-                      {item.href ? (
+                    <div className="mt-2 break-words text-[12px] font-medium leading-relaxed text-[#D93C2D]">
+                      {href ? (
                         <a
-                          href={item.href}
+                          href={href}
                           className="transition-colors hover:text-[#A92318]"
                         >
                           {item.value}
                         </a>
                       ) : (
-                        <>
-                          <p>{item.value}</p>
-                          <p>{item.address}</p>
-                        </>
+                        <p className="whitespace-pre-line">{item.value}</p>
                       )}
                     </div>
                   </div>

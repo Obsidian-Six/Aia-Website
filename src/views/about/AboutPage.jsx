@@ -1,6 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import { getMembers } from "../../services/api";
+import React from "react";
 import AboutHero from "../../components/AboutHero.jsx";
 
 
@@ -9,8 +8,7 @@ import CurrentExecutiveCouncil from "../../components/CurrentExecutiveCouncil.js
 import AutomationEcosystem from "../../components/AutomationEcosystem.jsx";
 import WhyJoinCmsSection from "../../components/why-join/WhyJoinCmsSection.jsx";
 import CmsSliderSection from "../../components/sliders/CmsSliderSection.jsx";
-import MembersCarousel from "../../components/MembersCarousel.jsx";
-import { membersData } from "../../data/membersData.js";
+import CmsMembersCarousel from "../../components/CmsMembersCarousel.jsx";
 import StickyStackCards from "../../components/industry-insight/StickyStackCards.jsx";
 import { editorialItems } from "../../data/editorialData.js";
 import StickyStackCmsSection from "../../components/StickyStackCmsSection.jsx";
@@ -20,33 +18,6 @@ import AutomationEcosystemData from "../../data/aboutpagedata/AutomationEcosyste
 
 
 export default function AboutPage() {
-  const [cmsMembers, setCmsMembers] = useState([]);
-
-  useEffect(() => {
-    let active = true;
-    getMembers({ limit: 100 })
-      .then((res) => {
-        if (!active) return;
-        const list = Array.isArray(res?.data) ? res.data : Array.isArray(res) ? res : [];
-        const mapped = list
-          .map((item) => ({
-            id: item._id || item.slug || item.name,
-            name: item.name || item.shortName || "Member",
-            logo: item.logo?.url || (typeof item.logo === "string" ? item.logo : ""),
-            alt: item.logo?.alt || item.name || "Member logo",
-          }))
-          .filter((item) => Boolean(item.logo));
-        if (mapped.length > 0) {
-          setCmsMembers(mapped);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const carouselMembers = cmsMembers.length > 0 ? cmsMembers : membersData;
 
   const automationItems = [
     {
@@ -137,15 +108,7 @@ export default function AboutPage() {
 
       {/* 6. Automation Ecosystem */}
       {/* <AutomationEcosystem /> */}
-      <MembersCarousel
-        title="Our Members"
-        members={carouselMembers}
-        slidesPerView={5}
-        autoplay
-        autoplayDelay={3500}
-        pauseOnHover
-        indicatorCount={Math.max(1, Math.ceil(carouselMembers.length / 5))}
-      />
+      <CmsMembersCarousel title="Our Members" />
     </div>
   );
 }

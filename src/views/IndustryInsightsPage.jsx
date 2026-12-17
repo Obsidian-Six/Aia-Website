@@ -4,8 +4,7 @@ import IndustryInsightHero from "../components/industry-insight/IndustryInsightH
 import ContentIntroSection from "../components/ContentIntroSection";
 import StickyStackCards from "../components/industry-insight/StickyStackCards";
 import { editorialItems } from "../data/editorialData";
-import MembersCarousel from "../components/MembersCarousel";
-import { membersData } from "../data/membersData";
+import CmsMembersCarousel from "../components/CmsMembersCarousel";
 import { insightSlides } from "../data/industryInsightData";
 import CmsSliderSection from "../components/sliders/CmsSliderSection";
 import StickyStackCmsSection from "../components/StickyStackCmsSection";
@@ -55,15 +54,7 @@ export default function IndustryInsightPage() {
       </section>
        {/* Podcasts Section */}
       <PodcastsSection />
-      <MembersCarousel
-        title="Our Members"
-        members={membersData}
-        slidesPerView={5}
-        autoplay
-        autoplayDelay={3500}
-        pauseOnHover
-        indicatorCount={3}
-      />
+      <CmsMembersCarousel title="Our Members" />
       {/* 2. Dynamic 3-Card Membership Overview */}
       {/* <MemberShipPara />
       <WhyJoinSlider/>

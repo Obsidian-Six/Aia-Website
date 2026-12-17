@@ -27,6 +27,7 @@ import selfAssessmentRoutes from "./selfAssessmentRoutes.js";
 import featuredCompanyHighlightRoutes from "./featuredCompanyHighlightRoutes.js";
 import cloudinarySignRoutes from "./cloudinarySignRoutes.js";
 import visitorRoutes from "./visitorRoutes.js";
+import contactDetailRouter from "./contactDetailRoutes.js";
 
 const apiRouter = Router();
 
@@ -60,5 +61,6 @@ apiRouter.use("/self-assessment", selfAssessmentRoutes);
 apiRouter.use("/featured-highlights", featuredCompanyHighlightRoutes);
 apiRouter.use("/cloudinary-sign", cloudinarySignRoutes);
 apiRouter.use("/visitor", visitorRoutes);
+apiRouter.use("/contact-details", contactDetailRouter);
 
 export default apiRouter;
