@@ -18,6 +18,8 @@ function createExpressApp() {
     "http://localhost:3000",
     "http://localhost:5173",
     "https://aia-website-rose.vercel.app",
+    "https://www.aia-india.org",
+    "https://aia-india.org",
   ].filter(Boolean);
 
   app.use(

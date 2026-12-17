@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import CookieConsentBanner from "./common/CookieConsentBanner";
+import ClarityTracker from "./common/ClarityTracker";
 
 export default function PublicLayoutShell({ children }) {
   const pathname = usePathname() || "/";
@@ -28,6 +29,7 @@ export default function PublicLayoutShell({ children }) {
       <>
         {children}
         {!isAdminPage && <CookieConsentBanner />}
+        {!isAdminPage && <ClarityTracker />}
       </>
     );
   }
@@ -40,6 +42,7 @@ export default function PublicLayoutShell({ children }) {
       <div className="flex-1">{children}</div>
       {!hideHeaderFooter && <Footer />}
       <CookieConsentBanner />
+      <ClarityTracker />
     </div>
   );
 }
