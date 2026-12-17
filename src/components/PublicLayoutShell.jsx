@@ -6,6 +6,7 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import CookieConsentBanner from "./common/CookieConsentBanner";
 import ClarityTracker from "./common/ClarityTracker";
+import VisitorResetHandler from "./common/VisitorResetHandler";
 
 export default function PublicLayoutShell({ children }) {
   const pathname = usePathname() || "/";
@@ -30,6 +31,7 @@ export default function PublicLayoutShell({ children }) {
         {children}
         {!isAdminPage && <CookieConsentBanner />}
         {!isAdminPage && <ClarityTracker />}
+        {!isAdminPage && <VisitorResetHandler />}
       </>
     );
   }
@@ -43,6 +45,7 @@ export default function PublicLayoutShell({ children }) {
       {!hideHeaderFooter && <Footer />}
       <CookieConsentBanner />
       <ClarityTracker />
+      <VisitorResetHandler />
     </div>
   );
 }

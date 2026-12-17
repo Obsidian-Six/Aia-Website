@@ -4,6 +4,7 @@ const CONSENT_MAX_AGE_SECONDS = 180 * 24 * 60 * 60;
 
 export const CONSENT_UPDATED_EVENT = "aia:cookie-consent-updated";
 export const OPEN_COOKIE_PREFERENCES_EVENT = "aia:open-cookie-preferences";
+export const CONSENT_RESET_EVENT = "aia:cookie-consent-reset";
 
 export function normalizeConsent(value) {
   if (!value || typeof value !== "object") return null;
@@ -86,4 +87,26 @@ export function hasAnalyticsConsent() {
 export function openCookiePreferences() {
   if (typeof window === "undefined") return;
   window.dispatchEvent(new Event(OPEN_COOKIE_PREFERENCES_EVENT));
+}
+
+// Forget the visitor's cookie choice so the banner asks again (used when the
+// admin deleted this visitor). Analytics trackers are told consent is off.
+export function clearCookieConsent() {
+  if (typeof window === "undefined") return;
+
+  try {
+    window.localStorage.removeItem(CONSENT_STORAGE_KEY);
+  } catch {
+  }
+
+  try {
+    document.cookie = `${CONSENT_COOKIE_NAME}=; Path=/; Max-Age=0; SameSite=Lax`;
+  } catch {
+  }
+
+  window.aiaCookieConsent = null;
+  window.dispatchEvent(
+    new CustomEvent(CONSENT_UPDATED_EVENT, { detail: { analytics: false } })
+  );
+  window.dispatchEvent(new Event(CONSENT_RESET_EVENT));
 }

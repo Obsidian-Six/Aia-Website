@@ -1,12 +1,30 @@
 import { Router } from "express";
 import VisitorProfile from "../models/VisitorProfile.js";
-import { hasBrochureAccess } from "../utils/brochureAccess.js";
+import {
+  hasBrochureAccess,
+  isDeletedVisitor,
+  markDeletedVisitor,
+} from "../utils/brochureAccess.js";
 import {
   getVisitorIdFromRequest,
   recordVisitorActivity,
 } from "../utils/visitorTracking.js";
 
 const router = Router();
+
+// Checked on every page load: if the admin deleted this visitor, clear the
+// visitor cookies and tell the browser to reset its local data.
+router.get("/status", async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  try {
+    const deleted = await isDeletedVisitor(req);
+    if (deleted) markDeletedVisitor(res);
+    return res.json({ success: true, reset: deleted });
+  } catch (error) {
+    console.warn("Visitor status warning:", error.message);
+    return res.json({ success: true, reset: false });
+  }
+});
 
 router.get("/access", async (req, res) => {
   res.setHeader("Cache-Control", "no-store");

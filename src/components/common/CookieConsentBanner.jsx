@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Cookie, Settings2, ShieldCheck, X } from "lucide-react";
 import {
+  CONSENT_RESET_EVENT,
   getStoredCookieConsent,
   OPEN_COOKIE_PREFERENCES_EVENT,
   saveCookieConsent,
@@ -32,9 +33,18 @@ export default function CookieConsentBanner() {
       setPreferencesOpen(true);
     };
 
+    // Visitor was deleted by the admin: ask for cookie consent again
+    const handleConsentReset = () => {
+      setAnalyticsEnabled(false);
+      setPreferencesOpen(false);
+      setBannerVisible(true);
+    };
+
     window.addEventListener(OPEN_COOKIE_PREFERENCES_EVENT, handleOpenPreferences);
+    window.addEventListener(CONSENT_RESET_EVENT, handleConsentReset);
     return () => {
       window.removeEventListener(OPEN_COOKIE_PREFERENCES_EVENT, handleOpenPreferences);
+      window.removeEventListener(CONSENT_RESET_EVENT, handleConsentReset);
     };
   }, []);
 
