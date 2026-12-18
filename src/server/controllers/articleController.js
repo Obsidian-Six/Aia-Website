@@ -1443,6 +1443,7 @@ import {
   recordVisitorActivity,
   getVisitorIdFromRequest,
 } from "../utils/visitorTracking.js";
+import { SITE_URL } from "../../utils/seo.js";
 
 const ARTICLE_FOLDER = "AIA-Project-Assets/Articles";
 
@@ -2350,10 +2351,7 @@ export const submitArticleFeedback = async (req, res) => {
       });
     }
 
-    const frontendUrl = (
-      process.env.FRONTEND_URL ||
-      "http://localhost:3000"
-    ).replace(/\/+$/, "");
+    const frontendUrl = SITE_URL;
 
     const articleSlug = article.slug || "";
 
@@ -2365,7 +2363,7 @@ export const submitArticleFeedback = async (req, res) => {
     }
 
     const articleUrl =
-      `${frontendUrl}/publication/articles/${articleSlug}`;
+      `${frontendUrl}/industry-insight/articles/${articleSlug}`;
 
     // Save feedback and queue Google Sheets sync
     const feedbackRecord = await ArticleFeedback.create({

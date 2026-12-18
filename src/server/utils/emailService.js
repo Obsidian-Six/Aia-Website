@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { SITE_URL } from "../../utils/seo.js";
 import path from "node:path";
 import dotenv from "dotenv";
 import nodemailer from "nodemailer";
@@ -119,13 +120,8 @@ const getEmailConfig = () => {
     ? readEnv("AIA_REPLY_TO")
     : fromEmail;
 
-  const rawWebsite = readEnv("AIA_WEBSITE_URL");
-  const fallbackWebsite = readEnv("FRONTEND_URL");
-  const websiteUrl = !isPlaceholderValue(rawWebsite)
-    ? rawWebsite.replace(/\/+$/, "")
-    : !isPlaceholderValue(fallbackWebsite)
-      ? fallbackWebsite.replace(/\/+$/, "")
-      : "";
+  // Emails always link to the official website, never a preview/staging host.
+  const websiteUrl = SITE_URL;
 
   const rawContact = readEnv("AIA_CONTACT_DETAILS");
   const contactDetails = !isPlaceholderValue(rawContact) ? rawContact : "";
