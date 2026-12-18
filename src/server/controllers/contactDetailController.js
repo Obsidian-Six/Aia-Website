@@ -10,7 +10,7 @@ const DEFAULT_CONTACT_DETAILS = [
     type: "email",
     title: "Email",
     description: "Our friendly team is here to help.",
-    value: "director@aia-india.org",
+    value: "aiateam@gmail.com",
     order: 1,
     isActive: true,
   },

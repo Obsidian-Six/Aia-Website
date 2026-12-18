@@ -16,7 +16,7 @@ const FALLBACK_DETAILS = [
     type: "email",
     title: "Email",
     description: "Our friendly team is here to help.",
-    value: "director@aia-india.org",
+    value: "aiateam@gmail.com",
   },
   {
     _id: "fallback-phone",

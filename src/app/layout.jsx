@@ -64,7 +64,7 @@ const STRUCTURED_DATA = {
       alternateName: ["AIA India", "AIA"],
       url: SITE_URL,
       logo: `${SITE_URL}/aia-logo.png`,
-      email: "director@aia-india.org",
+      email: "aiateam@gmail.com",
       telephone: "+91-11-41659981",
       sameAs: [
         "https://www.linkedin.com/company/automation-industry-association",

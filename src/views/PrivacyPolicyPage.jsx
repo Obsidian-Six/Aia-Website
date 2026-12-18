@@ -255,11 +255,11 @@ export default function PrivacyPolicyPage() {
 
               <div className="mt-5 flex flex-wrap items-center gap-4 text-sm">
                 <a
-                  href="mailto:director@aia-india.org"
+                  href="mailto:aiateam@gmail.com"
                   className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2.5 font-medium text-white transition hover:bg-white/20"
                 >
                   <Mail size={16} aria-hidden="true" />
-                  director@aia-india.org
+                  aiateam@gmail.com
                 </a>
                 <a
                   href="tel:+911141659981"

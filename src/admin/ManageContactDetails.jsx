@@ -150,7 +150,7 @@ export default function ManageContactDetails() {
   };
 
   const valuePlaceholder = {
-    email: "director@aia-india.org",
+    email: "aiateam@gmail.com",
     phone: "+91 11-41659981",
     address: "Street, City\nState PIN",
   }[form.type];

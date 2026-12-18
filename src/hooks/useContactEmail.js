@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 // Same email the Contact Us page shows (Contact Details CMS). Used in the header
 // and article pages so changing it in the CMS changes it everywhere.
-export const DEFAULT_CONTACT_EMAIL = "director@aia-india.org";
+export const DEFAULT_CONTACT_EMAIL = "aiateam@gmail.com";
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(/\/$/, "");
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
